@@ -15,16 +15,11 @@
 <div class="nav-links"><a href="/my-blogs/">🏠 首页</a></div>
 <button class="theme-toggle" id="themeToggle">🌙</button>
 </div></nav>
-<main class="article-page">
-<article class="article-content-wrapper">
-<header class="article-header">
-<div class="article-meta-top">
-<span class="article-category-badge" style="background:#E67E2220;color:#E67E22">🚀 运维部署</span>
-<span class="article-date">📅 2025-04-25</span>
-</div>
-<h1 class="article-title">📊 集群部署MongoDB和Kafka</h1>
-</header>
-<div class="toc-wrapper"><div class="toc-title">目录</div><div class="toc">
+<main class="article-page-layout">
+<aside class="article-sidebar">
+<div class="sidebar-inner">
+<div class="toc-title">目录</div>
+<div class="toc">
 <ul>
 <li><a href="#dockermongodb">docker部署MongoDB集群</a><ul>
 <li><a href="#1">1、环境准备</a><ul>
@@ -79,7 +74,18 @@
 </li>
 </ul>
 </div>
+
 </div>
+</aside>
+<div class="article-main">
+<article class="article-content-wrapper">
+<header class="article-header">
+<div class="article-meta-top">
+<span class="article-category-badge" style="background:#E67E2220;color:#E67E22">🚀 运维部署</span>
+<span class="article-date">📅 2025-04-25</span>
+</div>
+<h1 class="article-title">📊 集群部署MongoDB和Kafka</h1>
+</header>
 <div class="article-body markdown-body"><h1 id="dockermongodb">docker部署MongoDB集群</h1>
 <p>基于你的三台服务器 10.10.2.191、10.10.2.192、10.10.2.193，使用物理机 IP 的完整部署步骤：</p>
 <h2 id="1">1、环境准备</h2>
@@ -347,6 +353,7 @@ http://10.10.2.191:9001/
 <span class="article-category-badge" style="background:#E67E2220;color:#E67E22">🚀 运维部署</span>
 </div>
 </article>
+</div>
 </main>
 <footer class="site-footer"><p>© 2025 AnRan的博客 · Built with ❤️</p></footer>
 </div>
