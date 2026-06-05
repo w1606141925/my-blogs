@@ -558,7 +558,7 @@ touch /root/data/mysql/conf/my.cnf        ---linux
 ### 4.创建容器,将数据,日志,配置文件映射到本机
 
 ```java
-docker run -p 3306:3306 --name mysql -v E:/Mapping/root/mysql/conf:/etc/mysql/conf.d -v E:/Mapping/root/mysql/logs:/logs -v E:/Mapping/root/mysql/data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root  -d swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/mysql:8.0
+docker run -p 3306:3306 --name mysql -v D:/Path/mysql/conf:/etc/mysql/conf.d -v D:/Path/mysql/logs:/logs -v D:/Path/mysql/data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root  -d mysql:latest
 
 docker run -p 3306:3306 --name mysql-docker -v /root/data/mysql/conf:/etc/mysql/conf.d -v /root/data/mysql/logs:/logs -v /root/data/mysql/data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root  -d mysql:latest
 ```

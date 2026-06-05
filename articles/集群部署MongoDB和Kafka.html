@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>集群部署MongoDB和Kafka - AnRan的博客</title>
+<meta name="description" content="Docker环境下三台服务器集群部署MongoDB与Kafka完整步骤">
+<link rel="stylesheet" href="/my-blogs/style.css">
+<link rel="icon" href="/my-blogs/favicon.svg">
+</head>
+<body>
+<div class="page-wrapper">
+<nav class="top-nav"><div class="nav-inner">
+<a href="/my-blogs/" class="nav-logo">AnRan的博客</a>
+<div class="nav-links"><a href="/my-blogs/">🏠 首页</a></div>
+<button class="theme-toggle" id="themeToggle">🌙</button>
+</div></nav>
+<main class="article-page">
+<article class="article-content-wrapper">
+<header class="article-header">
+<div class="article-meta-top">
+<span class="article-category-badge" style="background:#E67E2220;color:#E67E22">🚀 运维部署</span>
+<span class="article-date">📅 2025-04-25</span>
+</div>
+<h1 class="article-title">📊 集群部署MongoDB和Kafka</h1>
+</header>
+<div class="article-body markdown-body"><h1>docker部署MongoDB集群</h1>
+<p>基于你的三台服务器 10.10.2.191、10.10.2.192、10.10.2.193，使用物理机 IP 的完整部署步骤：</p>
+<h2>1、环境准备</h2>
+<h3>1.1 在所有三台服务器上创建数据目录</h3>
+<pre class="codehilite"><code class="language-sh">sudo mkdir -p /data/mongodb/db
+sudo chmod -R 777 /data/mongodb
+</code></pre>
+
+<h3>1.2 检查防火墙设置----------确保三台服务器的 27017 端口可以互相访问 -------很重要，端口已经要开放</h3>
+<pre class="codehilite"><code class="language-sh">sudo firewall-cmd --add-port=27017/tcp --permanent
+sudo firewall-cmd --reload
+</code></pre>
+
+<h2>2、docker命令--------在每一个服务器上创建容器</h2>
+<pre class="codehilite"><code class="language-sh">docker run -d \
+  --name mongodb \
+  -p 27017:27017 \
+  -v /data/mongodb/db:/data/db \
+  mongo:4.4.0 \
+  mongod --replSet rs0 --bind_ip_all
+</code></pre>
+
+<h2>3、配置副本集</h2>
+<h3>3.1 连接到任意 MongoDB 节点</h3>
+<pre class="codehilite"><code class="language-sh"># 连接到 10.10.2.191 的 MongoDB
+docker exec -it mongodb mongo
+</code></pre>
+
+<h3>3.2 初始化副本集</h3>
+<pre class="codehilite"><code class="language-sh">##在 MongoDB shell 中执行：
+##初始化副本集
+rs.initiate({
+  _id: &quot;rs0&quot;,
+  members: [
+    {
+      _id: 0,
+      host: &quot;10.10.2.191:27017&quot;,
+      priority: 2
+    },
+    {
+      _id: 1,
+      host: &quot;10.10.2.192:27017&quot;,
+      priority: 1
+    },
+    {
+      _id: 2,
+      host: &quot;10.10.2.193:27017&quot;,
+      priority: 1
+    }
+  ]
+})
+</code></pre>
+
+<h2>3.3 等待副本集初始化完成</h2>
+<p>初始化后会自动切换到 rs0:PRIMARY&gt; 或 rs0:SECONDARY&gt; 提示符。</p>
+<h2>3.4 检查副本集状态</h2>
+<pre class="codehilite"><code class="language-sh">## 查看副本集状态
+rs.status()
+
+## 查看副本集配置
+rs.conf()
+
+## 查看主节点信息
+rs.isMaster()
+</code></pre>
+
+<h2>4、验证集群功能</h2>
+<h3>4.1 测试数据复制</h3>
+<pre class="codehilite"><code class="language-sh">## 插入测试数据
+use testdb
+db.testcollection.insertMany([
+  { name: &quot;document1&quot;, value: 100, created: new Date() },
+  { name: &quot;document2&quot;, value: 200, created: new Date() },
+  { name: &quot;document3&quot;, value: 300, created: new Date() }
+])
+## 查询确认数据
+db.testcollection.find()
+</code></pre>
+
+<h3>4.2 验证从节点数据同步</h3>
+<pre class="codehilite"><code class="language-sh">## 连接到 10.10.2.192（192（假设是从节点）
+docker exec -it mongodb mongo
+
+## 允许从节点读取
+rs.slaveOk()
+
+## 查询数据，应该能看到主节点插入的数据
+use testdb
+db.testcollection.find()
+</code></pre>
+
+<h2>5、添加用户</h2>
+<pre class="codehilite"><code class="language-sh">docker exec -it mongodb mongo
+
+db.createUser(
+    {
+        user: &quot;admin&quot;, //用户名
+        pwd: &quot;admin123&quot;, //密码
+        roles: [
+            {role: &quot;root&quot;,db: &quot;admin&quot;},
+            {role: &quot;clusterAdmin&quot;,db: &quot;admin&quot;},
+        ]
+    }
+)
+</code></pre>
+
+<h1>docker部署kafka集群，使用KRaft 模式</h1>
+<h2>1. 准备工作-------- 生成集群 ID（在第一台服务器 10.10.2.191 上执行）</h2>
+<pre class="codehilite"><code class="language-sh"># 生成集群 ID
+CLUSTER_ID=$(docker run --rm bitnami/kafka:latest kafka-storage.sh random-uuid)
+echo &quot;生成的集群 ID: $CLUSTER_ID&quot;
+
+# 记录下这个 CLUSTER_ID，后续在两台服务器上都要使用相同的值
+# 例如：CLUSTER_ID=&quot;yO5XkX1xTSKKgSXH4zrOyQ&quot;
+</code></pre>
+
+<h2>2. 在三台服务器上分别部署 Kafka 节点</h2>
+<h3>2.1 服务器 1 (10.10.2.191) - Node ID 1</h3>
+<pre class="codehilite"><code class="language-sh"># 设置集群 ID（替换为实际生成的 ID）
+CLUSTER_ID=&quot;yO5XkX1xTSKKgSXH4zrOyQ&quot;
+
+# 部署 Kafka 节点 1
+docker run -d \
+  --name kafka-node1 \
+  --restart unless-stopped \
+  --network host \
+  -e ALLOW_PLAINTEXT_LISTENER=yes \
+  -e KAFKA_ENABLE_KRAFT=yes \
+  -e KAFKA_CFG_NODE_ID=1 \
+  -e KAFKA_CFG_PROCESS_ROLES=controller,broker \
+  -e KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=&quot;1@10.10.2.191:9093,2@10.10.2.192:9093,3@10.10.2.193:9093&quot; \
+  -e KAFKA_CFG_LISTENERS=&quot;PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093&quot; \
+  -e KAFKA_CFG_ADVERTISED_LISTENERS=&quot;PLAINTEXT://10.10.2.191:9092&quot; \
+  -e KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=&quot;CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT&quot; \
+  -e KAFKA_CFG_CONTROLLER_LISTENER_NAMES=&quot;CONTROLLER&quot; \
+  -e KAFKA_CFG_INTER_BROKER_LISTENER_NAME=&quot;PLAINTEXT&quot; \
+  -e KAFKA_KRAFT_CLUSTER_ID=&quot;yO5XkX1xTSKKgSXH4zrOyQ&quot; \
+  -v kafka_data_1:/bitnami/kafka \
+  bitnami/kafka:latest
+</code></pre>
+
+<h3>2.2 服务器 2 (10.10.2.192) - Node ID 2</h3>
+<pre class="codehilite"><code class="language-sh">Bash# 使用相同的集群 ID
+CLUSTER_ID=&quot;yO5XkX1xTSKKgSXH4zrOyQ&quot;
+
+# 部署 Kafka 节点 2
+docker run -d \
+  --name kafka-node2 \
+  --restart unless-stopped \
+  --network host \
+  -e ALLOW_PLAINTEXT_LISTENER=yes \
+  -e KAFKA_ENABLE_KRAFT=yes \
+  -e KAFKA_CFG_NODE_ID=2 \
+  -e KAFKA_CFG_PROCESS_ROLES=controller,broker \
+  -e KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=&quot;1@10.10.2.191:9093,2@10.10.2.192:9093,3@10.10.2.193:9093&quot; \
+  -e KAFKA_CFG_LISTENERS=&quot;PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093&quot; \
+  -e KAFKA_CFG_ADVERTISED_LISTENERS=&quot;PLAINTEXT://10.10.2.192:9092&quot; \
+  -e KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=&quot;CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT&quot; \
+  -e KAFKA_CFG_CONTROLLER_LISTENER_NAMES=&quot;CONTROLLER&quot; \
+  -e KAFKA_CFG_INTER_BROKER_LISTENER_NAME=&quot;PLAINTEXT&quot; \
+  -e KAFKA_KRAFT_CLUSTER_ID=&quot;yO5XkX1xTSKKgSXH4zrOyQ&quot; \
+  -v kafka_data_2:/bitnami/kafka \
+  bitnami/kafka:latest
+</code></pre>
+
+<h3>2.3 服务器 3 (10.10.2.193) - Node ID 3</h3>
+<pre class="codehilite"><code class="language-sh">Bash# 使用相同的集群 ID
+CLUSTER_ID=&quot;yO5XkX1xTSKKgSXH4zrOyQ&quot;
+
+# 部署 Kafka 节点 3
+docker run -d \
+  --name kafka-node3 \
+  --restart unless-stopped \
+  --network host \
+  -e ALLOW_PLAINTEXT_LISTENER=yes \
+  -e KAFKA_ENABLE_KRAFT=yes \
+  -e KAFKA_CFG_NODE_ID=3 \
+  -e KAFKA_CFG_PROCESS_ROLES=controller,broker \
+  -e KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=&quot;1@10.10.2.191:9093,2@10.10.2.192:9093,3@10.10.2.193:9093&quot; \
+  -e KAFKA_CFG_LISTENERS=&quot;PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093&quot; \
+  -e KAFKA_CFG_ADVERTISED_LISTENERS=&quot;PLAINTEXT://10.10.2.193:9092&quot; \
+  -e KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=&quot;CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT&quot; \
+  -e KAFKA_CFG_CONTROLLER_LISTENER_NAMES=&quot;CONTROLLER&quot; \
+  -e KAFKA_CFG_INTER_BROKER_LISTENER_NAME=&quot;PLAINTEXT&quot; \
+  -e KAFKA_KRAFT_CLUSTER_ID=&quot;yO5XkX1xTSKKgSXH4zrOyQ&quot; \
+  -v kafka_data_3:/bitnami/kafka \
+  bitnami/kafka:latest
+</code></pre>
+
+<h2>3. 配置防火墙</h2>
+<p>根据您的系统选择合适的防火墙配置：</p>
+<h3>CentOS/RHEL (firewalld) -------很重要，端口已经要开放</h3>
+<pre class="codehilite"><code class="language-sh">sudo firewall-cmd --permanent --add-port=9092/tcp
+sudo firewall-cmd --permanent --add-port=9093/tcp
+sudo firewall-cmd --reload
+</code></pre>
+
+<h3>Ubuntu/Debian (ufw)</h3>
+<pre class="codehilite"><code class="language-sh">sudo ufw allow 9092/tcp
+sudo ufw allow 9093/tcp
+</code></pre>
+
+<h3>通用 (iptables)</h3>
+<pre class="codehilite"><code class="language-sh">sudo iptables -A INPUT -p tcp --dport 9092 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 9093 -j ACCEPT
+</code></pre>
+
+<h2>4. 验证部署</h2>
+<h3>检查容器状态（在每个服务器上执行）</h3>
+<pre class="codehilite"><code class="language-sh">docker ps | grep kafka
+docker logs kafka-node1 --tail 20
+</code></pre>
+
+<h3>测试集群功能（在任何一台服务器上执行）</h3>
+<pre class="codehilite"><code class="language-sh"># 进入 Kafka 容器
+docker exec -it kafka-node1 bash
+
+# 创建测试主题
+kafka-topics.sh --create --topic test-topic \
+  --bootstrap-server 10.10.2.191:9092 \
+  --partitions 3 --replication-factor 3
+
+# 列出所有主题
+kafka-topics.sh --list --bootstrap-server 10.10.2.191:9092
+
+# 查看主题详情
+kafka-topics.sh --describe --topic test-topic \
+  --bootstrap-server 10.10.2.191:9092
+</code></pre>
+
+<h3>检查集群元数据状态</h3>
+<pre class="codehilite"><code class="language-sh">Bashdocker exec kafka-node1 kafka-metadata-quorum.sh \
+  --bootstrap-server 10.10.2.191:9092 describe --status
+</code></pre>
+
+<h2>5. 管理命令</h2>
+<h3>停止和启动节点</h3>
+<pre class="codehilite"><code class="language-sh"># 停止节点
+docker stop kafka-node1
+
+# 启动节点
+docker start kafka-node1
+
+# 重启节点
+docker restart kafka-node1
+</code></pre>
+
+<h3>查看节点详细信息</h3>
+<pre class="codehilite"><code class="language-sh">docker exec kafka-node1 kafka-broker-api-versions.sh \
+  --bootstrap-server 10.10.2.191:9092
+</code></pre>
+
+<h2>6、注意</h2>
+<pre class="codehilite"><code class="language-sh">## 当多次在同一服务器上部署容器、检查CLUSTER_ID是否一致。清除容器时，记得执行
+docker volume -f kafka-node1
+</code></pre>
+
+<h2>7、Kafka-Map</h2>
+<pre class="codehilite"><code class="language-sh">kafka界面管理可以用这个：
+http://10.10.2.191:9001/
+账号/密码：  admin/admin
+</code></pre></div>
+<div class="article-footer">
+<a href="/my-blogs/" class="back-home">← 返回首页</a>
+<span class="article-category-badge" style="background:#E67E2220;color:#E67E22">🚀 运维部署</span>
+</div>
+</article>
+</main>
+<footer class="site-footer"><p>© 2025 AnRan的博客 · Built with ❤️</p></footer>
+</div>
+<script src="/my-blogs/js/theme.js"></script>
+</body>
+</html>

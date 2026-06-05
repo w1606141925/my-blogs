@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MySQL笔记 - AnRan的博客</title>
+<meta name="description" content="MySQL + Spring Boot 集成教程，涵盖JPA和MyBatis-Plus实战用法">
+<link rel="stylesheet" href="/my-blogs/style.css">
+<link rel="icon" href="/my-blogs/favicon.svg">
+</head>
+<body>
+<div class="page-wrapper">
+<nav class="top-nav"><div class="nav-inner">
+<a href="/my-blogs/" class="nav-logo">AnRan的博客</a>
+<div class="nav-links"><a href="/my-blogs/">🏠 首页</a></div>
+<button class="theme-toggle" id="themeToggle">🌙</button>
+</div></nav>
+<main class="article-page">
+<article class="article-content-wrapper">
+<header class="article-header">
+<div class="article-meta-top">
+<span class="article-category-badge" style="background:#4A90D920;color:#4A90D9">🗄️ 数据库技术</span>
+<span class="article-date">📅 2025-06-01</span>
+</div>
+<h1 class="article-title">🐬 MySQL笔记</h1>
+</header>
+<div class="article-body markdown-body"><p>﻿# MySQL + Spring Boot 集成与常见使用教程</p>
+<h2>1. 目标与版本建议</h2>
+<ul>
+<li>JDK: <code>17+</code></li>
+<li>Spring Boot: <code>3.x</code></li>
+<li>MySQL: <code>8.x</code></li>
+<li>驱动: <code>com.mysql:mysql-connector-j</code></li>
+</ul>
+<h2>2. 引入依赖（JPA 方案，最快上手）</h2>
+<pre class="codehilite"><code class="language-xml">&lt;dependencies&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;
+</code></pre>
+
+<h2>3. application.yml 配置</h2>
+<pre class="codehilite"><code class="language-yaml">spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/demo?useUnicode=true&amp;characterEncoding=utf8&amp;serverTimezone=Asia/Shanghai&amp;useSSL=false
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+server:
+  port: 8080
+</code></pre>
+
+<h2>4. 基础 CRUD 示例</h2>
+<h3>4.1 实体类</h3>
+<pre class="codehilite"><code class="language-java">package com.example.demo.user;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Data
+@Entity
+@Table(name = &quot;users&quot;)
+public class User {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @Column(nullable = false, length = 64)
+  private String username;
+
+  @Column(nullable = false, unique = true, length = 128)
+  private String email;
+
+  private Integer status = 1;
+
+  private LocalDateTime createdAt = LocalDateTime.now();
+}
+</code></pre>
+
+<h3>4.2 Repository</h3>
+<pre class="codehilite"><code class="language-java">package com.example.demo.user;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
+  Optional&lt;User&gt; findByEmail(String email);
+}
+</code></pre>
+
+<h3>4.3 Service</h3>
+<pre class="codehilite"><code class="language-java">package com.example.demo.user;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+  private final UserRepository userRepository;
+
+  public List&lt;User&gt; list() {
+    return userRepository.findAll();
+  }
+
+  @Transactional
+  public User create(User user) {
+    return userRepository.save(user);
+  }
+
+  @Transactional
+  public void delete(Long id) {
+    userRepository.deleteById(id);
+  }
+}
+</code></pre>
+
+<h3>4.4 Controller</h3>
+<pre class="codehilite"><code class="language-java">package com.example.demo.user;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/users&quot;)
+@RequiredArgsConstructor
+public class UserController {
+  private final UserService userService;
+
+  @GetMapping
+  public List&lt;User&gt; list() {
+    return userService.list();
+  }
+
+  @PostMapping
+  public User create(@RequestBody User user) {
+    return userService.create(user);
+  }
+
+  @DeleteMapping(&quot;/{id}&quot;)
+  public void delete(@PathVariable Long id) {
+    userService.delete(id);
+  }
+}
+</code></pre>
+
+<h2>5. 常见使用场景</h2>
+<h3>5.1 分页查询</h3>
+<pre class="codehilite"><code class="language-java">@GetMapping(&quot;/page&quot;)
+public Page&lt;User&gt; page(@RequestParam int page, @RequestParam int size) {
+  return userRepository.findAll(PageRequest.of(page, size, Sort.by(&quot;id&quot;).descending()));
+}
+</code></pre>
+
+<h3>5.2 事务控制</h3>
+<ul>
+<li>涉及多表写入必须加 <code>@Transactional</code>。</li>
+<li>只读查询可用 <code>@Transactional(readOnly = true)</code>。</li>
+</ul>
+<h3>5.3 唯一约束防重复</h3>
+<ul>
+<li>DB 层加唯一索引（如 <code>email</code>），优先于业务层判断。</li>
+</ul>
+<h2>6. 常见问题与排查</h2>
+<ol>
+<li><code>Communications link failure</code></li>
+<li>
+<p>检查 MySQL 是否启动、端口和防火墙。</p>
+</li>
+<li>
+<p>时区报错</p>
+</li>
+<li>
+<p>URL 增加 <code>serverTimezone=Asia/Shanghai</code>。</p>
+</li>
+<li>
+<p>中文乱码</p>
+</li>
+<li>
+<p>URL 增加 <code>useUnicode=true&amp;characterEncoding=utf8</code>，表字符集用 <code>utf8mb4</code>。</p>
+</li>
+<li>
+<p>连接池不足</p>
+</li>
+<li>调整 <code>hikari.maximum-pool-size</code>，并排查慢 SQL。</li>
+</ol>
+<h2>7. 生产实践建议</h2>
+<ul>
+<li>禁止 <code>ddl-auto: update</code> 在生产自动改表，改用 Flyway/Liquibase。</li>
+<li>开启慢查询日志，定期做索引审计。</li>
+<li>关键 SQL 用 <code>EXPLAIN</code> 验证。</li>
+<li>大促前压测连接池、慢 SQL、锁冲突。</li>
+</ul>
+<h2>8. 可选：如果你用 MyBatis</h2>
+<ul>
+<li>依赖换为 <code>mybatis-spring-boot-starter</code>。</li>
+<li>保留同样的数据源配置。</li>
+<li>用 Mapper XML 或注解写 SQL，复杂查询可读性更高。</li>
+</ul></div>
+<div class="article-footer">
+<a href="/my-blogs/" class="back-home">← 返回首页</a>
+<span class="article-category-badge" style="background:#4A90D920;color:#4A90D9">🗄️ 数据库技术</span>
+</div>
+</article>
+</main>
+<footer class="site-footer"><p>© 2025 AnRan的博客 · Built with ❤️</p></footer>
+</div>
+<script src="/my-blogs/js/theme.js"></script>
+</body>
+</html>

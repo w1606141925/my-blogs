@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Redis笔记-教学版 - AnRan的博客</title>
+<meta name="description" content="Redis + Spring Boot 集成指南，缓存、分布式锁、集群等核心用法">
+<link rel="stylesheet" href="/my-blogs/style.css">
+<link rel="icon" href="/my-blogs/favicon.svg">
+</head>
+<body>
+<div class="page-wrapper">
+<nav class="top-nav"><div class="nav-inner">
+<a href="/my-blogs/" class="nav-logo">AnRan的博客</a>
+<div class="nav-links"><a href="/my-blogs/">🏠 首页</a></div>
+<button class="theme-toggle" id="themeToggle">🌙</button>
+</div></nav>
+<main class="article-page">
+<article class="article-content-wrapper">
+<header class="article-header">
+<div class="article-meta-top">
+<span class="article-category-badge" style="background:#4A90D920;color:#4A90D9">🗄️ 数据库技术</span>
+<span class="article-date">📅 2025-05-15</span>
+</div>
+<h1 class="article-title">🔴 Redis笔记-教学版</h1>
+</header>
+<div class="article-body markdown-body"><p>﻿# Redis + Spring Boot 集成与常见使用教程</p>
+<h2>1. 目标与版本建议</h2>
+<ul>
+<li>JDK: <code>17+</code></li>
+<li>Spring Boot: <code>3.x</code></li>
+<li>Redis: <code>6.x/7.x</code></li>
+<li>客户端: Spring Data Redis（默认 Lettuce）</li>
+</ul>
+<h2>2. 引入依赖</h2>
+<pre class="codehilite"><code class="language-xml">&lt;dependencies&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-data-redis&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-cache&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.fasterxml.jackson.core&lt;/groupId&gt;
+    &lt;artifactId&gt;jackson-databind&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;
+</code></pre>
+
+<h2>3. application.yml 配置</h2>
+<pre class="codehilite"><code class="language-yaml">spring:
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: 123456
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+          max-wait: 3000ms
+  cache:
+    type: redis
+</code></pre>
+
+<h2>4. 配置 RedisTemplate（推荐 JSON 序列化）</h2>
+<pre class="codehilite"><code class="language-java">package com.example.demo.config;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.connection.RedisConnectionFactory;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
+import org.springframework.data.redis.serializer.StringRedisSerializer;
+
+@Configuration
+public class RedisConfig {
+
+  @Bean
+  public RedisTemplate&lt;String, Object&gt; redisTemplate(RedisConnectionFactory factory) {
+    RedisTemplate&lt;String, Object&gt; template = new RedisTemplate&lt;&gt;();
+    template.setConnectionFactory(factory);
+
+    ObjectMapper mapper = new ObjectMapper();
+    mapper.registerModule(new JavaTimeModule());
+    GenericJackson2JsonRedisSerializer serializer = new GenericJackson2JsonRedisSerializer(mapper);
+
+    template.setKeySerializer(new StringRedisSerializer());
+    template.setHashKeySerializer(new StringRedisSerializer());
+    template.setValueSerializer(serializer);
+    template.setHashValueSerializer(serializer);
+    template.afterPropertiesSet();
+    return template;
+  }
+}
+</code></pre>
+
+<h2>5. 常见使用方式</h2>
+<h3>5.1 String 缓存</h3>
+<pre class="codehilite"><code class="language-java">@Service
+@RequiredArgsConstructor
+public class CodeService {
+  private final StringRedisTemplate stringRedisTemplate;
+
+  public void saveCode(String phone, String code) {
+    stringRedisTemplate.opsForValue().set(&quot;sms:code:&quot; + phone, code, Duration.ofMinutes(5));
+  }
+
+  public String getCode(String phone) {
+    return stringRedisTemplate.opsForValue().get(&quot;sms:code:&quot; + phone);
+  }
+}
+</code></pre>
+
+<h3>5.2 对象缓存</h3>
+<pre class="codehilite"><code class="language-java">@Service
+@RequiredArgsConstructor
+public class UserCacheService {
+  private final RedisTemplate&lt;String, Object&gt; redisTemplate;
+
+  public void putUser(UserDTO user) {
+    redisTemplate.opsForValue().set(&quot;user:info:&quot; + user.getId(), user, Duration.ofMinutes(30));
+  }
+
+  public UserDTO getUser(Long id) {
+    return (UserDTO) redisTemplate.opsForValue().get(&quot;user:info:&quot; + id);
+  }
+}
+</code></pre>
+
+<h3>5.3 注解缓存</h3>
+<p>先开启：</p>
+<pre class="codehilite"><code class="language-java">@EnableCaching
+@SpringBootApplication
+public class DemoApplication {}
+</code></pre>
+
+<p>使用：</p>
+<pre class="codehilite"><code class="language-java">@Cacheable(cacheNames = &quot;user&quot;, key = &quot;#id&quot;)
+public UserDTO getById(Long id) { ... }
+
+@CacheEvict(cacheNames = &quot;user&quot;, key = &quot;#id&quot;)
+public void deleteById(Long id) { ... }
+</code></pre>
+
+<h3>5.4 分布式锁（基础版）</h3>
+<pre class="codehilite"><code class="language-java">Boolean ok = stringRedisTemplate.opsForValue()
+    .setIfAbsent(&quot;lock:order:&quot; + orderId, requestId, Duration.ofSeconds(10));
+if (Boolean.TRUE.equals(ok)) {
+  // do business
+}
+</code></pre>
+
+<p>解锁建议使用 Lua 脚本，先比对 <code>requestId</code> 再删除，避免误删。</p>
+<h2>6. 常见业务场景</h2>
+<ul>
+<li>登录验证码（TTL）</li>
+<li>热点数据缓存</li>
+<li>计数器（浏览量、点赞）</li>
+<li>排行榜（ZSet）</li>
+<li>限流（计数器 + 过期时间）</li>
+</ul>
+<h2>7. 常见坑与规避</h2>
+<ol>
+<li>序列化不统一</li>
+<li>
+<p>明确 key/value 序列化方案，避免乱码和反序列化失败。</p>
+</li>
+<li>
+<p>缓存雪崩</p>
+</li>
+<li>
+<p>过期时间加随机值，如 <code>30m + random(0~5m)</code>。</p>
+</li>
+<li>
+<p>缓存穿透</p>
+</li>
+<li>
+<p>空值缓存 + 布隆过滤器。</p>
+</li>
+<li>
+<p>大 key 问题</p>
+</li>
+<li>
+<p>拆分数据结构，避免单 key 过大导致阻塞。</p>
+</li>
+<li>
+<p>线上禁用 <code>KEYS *</code></p>
+</li>
+<li>用 <code>SCAN</code> 迭代。</li>
+</ol>
+<h2>8. 排查命令</h2>
+<pre class="codehilite"><code class="language-bash">redis-cli ping
+redis-cli info memory
+redis-cli info stats
+redis-cli slowlog get 10
+redis-cli monitor
+</code></pre>
+
+<h2>9. 生产建议</h2>
+<ul>
+<li>Redis 只做缓存，不做强一致主存储。</li>
+<li>重要数据配合 MySQL 落库。</li>
+<li>设计统一 key 命名规范：<code>业务:模块:主键</code>。</li>
+<li>设置合理 TTL，避免永久 key 泛滥。</li>
+</ul></div>
+<div class="article-footer">
+<a href="/my-blogs/" class="back-home">← 返回首页</a>
+<span class="article-category-badge" style="background:#4A90D920;color:#4A90D9">🗄️ 数据库技术</span>
+</div>
+</article>
+</main>
+<footer class="site-footer"><p>© 2025 AnRan的博客 · Built with ❤️</p></footer>
+</div>
+<script src="/my-blogs/js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>技术问题记录 - AnRan的博客</title>
+<meta name="description" content="日常开发与运维中遇到的技术问题及解决方案归档">
+<link rel="stylesheet" href="/my-blogs/style.css">
+<link rel="icon" href="/my-blogs/favicon.svg">
+</head>
+<body>
+<div class="page-wrapper">
+<nav class="top-nav"><div class="nav-inner">
+<a href="/my-blogs/" class="nav-logo">AnRan的博客</a>
+<div class="nav-links"><a href="/my-blogs/">🏠 首页</a></div>
+<button class="theme-toggle" id="themeToggle">🌙</button>
+</div></nav>
+<main class="article-page">
+<article class="article-content-wrapper">
+<header class="article-header">
+<div class="article-meta-top">
+<span class="article-category-badge" style="background:#8E44AD20;color:#8E44AD">📝 编程随笔</span>
+<span class="article-date">📅 2025-06-05</span>
+</div>
+<h1 class="article-title">🔍 技术问题记录</h1>
+</header>
+<div class="article-body markdown-body"><h1>技术问题记录</h1>
+<blockquote>
+<p>用途：按技术主题归类记录学长哥哥日常提出的开发/技术相关问题，以及对应解决办法。<br />
+规则：后续凡是与开发、编程、部署、调试、数据库、接口、系统配置、自动化、OpenClaw/Agent、脚本等相关的问题，均按技术主题追加到本文件相应章节。</p>
+</blockquote>
+<hr />
+<h2>记录规范</h2>
+<h3>模板</h3>
+<ul>
+<li>时间：YYYY-MM-DD HH:mm</li>
+<li>问题：</li>
+<li>场景/背景：</li>
+<li>解决办法：</li>
+<li>结果/结论：</li>
+<li>关键词：</li>
+</ul>
+<h3>归类规则</h3>
+<ul>
+<li>同一技术主题的问题放在同一个章节下</li>
+<li>优先按技术栈归类，例如：WebSocket、Spring Boot、Java、MySQL、Nginx、Docker、OpenClaw</li>
+<li>如果一个问题涉及多个技术点，优先归入最核心的主题</li>
+<li>新主题首次出现时，再新增章节</li>
+</ul>
+<hr />
+<h2>Agent / 知识沉淀机制</h2>
+<h3>1. 建立技术问题记录机制</h3>
+<ul>
+<li>时间：2026-03-12 22:17</li>
+<li>问题：希望搭建一个新的 agent，用于专门记录平常提出的技术问题，以及对应解决办法。</li>
+<li>场景/背景：希望在 <code>D:\MarkDown</code> 目录下创建一个 Markdown 文件；以后只要提到开发、技术相关问题，都自动记录到同一层级，并给出解决办法。</li>
+<li>解决办法：已创建 <code>D:\MarkDown\技术问题记录.md</code> 作为统一记录文件；后续在当前助手工作流中，把开发/技术类问题自动追加记录到该文件。</li>
+<li>结果/结论：记录机制已建立，后续可持续追加。</li>
+<li>关键词：agent、知识沉淀、技术问题、markdown、自动记录</li>
+</ul>
+<hr />
+<h2>WebSocket</h2>
+<h3>1. WebSocket 连接一段时间后自动断开</h3>
+<ul>
+<li>时间：2026-03-12 22:19</li>
+<li>问题：连接 WebSocket 后，过一会会自己断开连接，原因是什么，如何解决？</li>
+<li>场景/背景：开发过程中，WebSocket 已成功建立，但运行一段时间后连接被动断开。</li>
+<li>解决办法：重点排查 1）服务端/网关空闲超时；2）客户端未做心跳保活；3）Nginx、SLB、网关或防火墙对长连接超时关闭；4）服务端异常或线程阻塞导致连接关闭；5）网络抖动后客户端没有自动重连。常见修复方式包括：增加 ping/pong 心跳；延长反向代理和网关超时时间；补充断线重连机制；在服务端记录 close code 和异常日志；避免业务线程长时间阻塞事件循环。</li>
+<li>结果/结论：优先从“心跳 + 超时配置 + 重连机制 + close code 日志”四个方向排查，通常都能定位。</li>
+<li>关键词：WebSocket、长连接、断线、心跳、超时、重连、Nginx、网关</li>
+</ul>
+<h3>2. 指令状态偶发闪烁：执行中又变回未开始</h3>
+<ul>
+<li>时间：2026-03-12 22:28</li>
+<li>问题：指令状态有“未开始、执行中、已完成”三种。点击开始后，数据库更新为执行中，再查询数据库并通过 WebSocket 推给前端；同时前端进入页面后每 15 秒发送一次 type=2 请求，后端也查询数据库并推送状态。现在前端偶发出现状态闪烁，例如“未开始 -&gt; 执行中 -&gt; 未开始”。如何解决？</li>
+<li>场景/背景：前端既有主动操作触发的状态刷新，也有定时轮询/心跳式 WebSocket 查询，多个异步返回可能先后覆盖页面状态。</li>
+<li>解决办法：核心排查“并发更新顺序错乱”和“旧消息覆盖新状态”。建议：1）服务端状态更新与查询放在同一事务/同一提交后执行，避免查到旧值；2）每条状态消息增加 version、updateTime 或 sequence，前端仅接受最新版本；3）前端避免本地被旧轮询结果覆盖，收到较老状态直接丢弃；4）为状态流转建立单向规则（未开始-&gt;执行中-&gt;已完成，不允许旧状态回滚覆盖）；5）点击开始后短时间内暂停轮询或给本次操作加 requestId，避免操作响应与轮询响应打架；6）后端若存在缓存、读写分离、异步提交，也要确认查询是否读到了旧库/旧缓存。</li>
+<li>结果/结论：本质通常不是 WebSocket 本身，而是“多个异步查询结果返回顺序不一致，导致旧状态覆盖新状态”。</li>
+<li>关键词：状态闪烁、并发覆盖、旧消息覆盖新消息、事务、版本号、轮询、WebSocket</li>
+</ul>
+<hr />
+<h2>Spring Boot / 动态数据源</h2>
+<h3>1. <code>DynamicDataSourceContextHolder.setDataSourceType</code> 临时切换数据库在 <code>@Transactional</code> 下不生效</h3>
+<ul>
+<li>时间：2026-03-20 20:07</li>
+<li>问题：调用 <code>DynamicDataSourceContextHolder.setDataSourceType(...)</code> 想临时切换数据库，但实际没有切库成功；方法上开启了 <code>@Transactional</code>。</li>
+<li>场景/背景：项目使用动态数据源，业务代码希望在运行过程中临时切换到另一个数据源执行查询或更新；但由于事务已经提前开启，连接在事务开始时就已从默认数据源获取，后续再切换 ThreadLocal 中的数据源标识，已经无法影响当前事务里已绑定的连接。</li>
+<li>解决办法：1）核心原则：<strong>先切库，再开启事务</strong>；2）如果必须切换数据源，推荐把不同数据源的操作拆到不同方法，并让“切库方法”在事务边界之外执行，或使用 <code>REQUIRES_NEW</code> 开新事务；3）更推荐使用基于 AOP/注解的方式（如 <code>@DS("slave")</code>）让数据源切换发生在事务创建之前；4）不要在同一个已开启事务的方法内部，依赖 <code>DynamicDataSourceContextHolder</code> 手工切换数据源后继续复用当前事务连接；5）如果确实需要手工切换，务必配合 <code>try/finally</code> 清理上下文，避免串库。</li>
+<li>结果/结论：问题根因不是 <code>DynamicDataSourceContextHolder</code> 失效，而是 <strong>事务先获取连接，导致后续切库不再生效</strong>。正确做法是让数据源切换发生在事务创建之前，或拆分为独立事务。</li>
+<li>关键词：Spring Boot、动态数据源、事务、@Transactional、DynamicDataSourceContextHolder、切库失败、REQUIRES_NEW、@DS</li>
+<li>代码实现：</li>
+</ul>
+<pre class="codehilite"><code class="language-java">@Service
+public class SwitchDataSourceService {
+
+    @Autowired
+    private SlaveQueryService slaveQueryService;
+
+    /**
+     * 正确示例：先切换数据源，再进入带事务的方法
+     */
+    public List&lt;Order&gt; queryFromSlave() {
+        DynamicDataSourceContextHolder.setDataSourceType(&quot;slave&quot;);
+        try {
+            return slaveQueryService.doQuery();
+        } finally {
+            DynamicDataSourceContextHolder.clearDataSourceType();
+        }
+    }
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-java">@Service
+public class SlaveQueryService {
+
+    @Autowired
+    private OrderMapper orderMapper;
+
+    @Transactional(rollbackFor = Exception.class)
+    public List&lt;Order&gt; doQuery() {
+        return orderMapper.selectList();
+    }
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-java">@Service
+public class WrongExampleService {
+
+    @Autowired
+    private OrderMapper orderMapper;
+
+    /**
+     * 错误示例：事务已经开启后再切库，通常不会生效
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public List&lt;Order&gt; wrongQuery() {
+        DynamicDataSourceContextHolder.setDataSourceType(&quot;slave&quot;);
+        try {
+            return orderMapper.selectList();
+        } finally {
+            DynamicDataSourceContextHolder.clearDataSourceType();
+        }
+    }
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-java">@Service
+public class DsAnnotationService {
+
+    @Autowired
+    private OrderMapper orderMapper;
+
+    /**
+     * 推荐方式：使用 @DS，让切库先于事务生效
+     */
+    @DS(&quot;slave&quot;)
+    @Transactional(rollbackFor = Exception.class)
+    public List&lt;Order&gt; queryByDs() {
+        return orderMapper.selectList();
+    }
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-java">@Service
+public class MultiDataSourceService {
+
+    @Autowired
+    private SlaveService slaveService;
+
+    @Autowired
+    private MasterService masterService;
+
+    public void execute() {
+        slaveService.querySlave();
+        masterService.saveMaster();
+    }
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-java">@Service
+public class SlaveService {
+
+    @Autowired
+    private OrderMapper orderMapper;
+
+    @DS(&quot;slave&quot;)
+    @Transactional(propagation = Propagation.REQUIRES_NEW, rollbackFor = Exception.class)
+    public List&lt;Order&gt; querySlave() {
+        return orderMapper.selectList();
+    }
+}
+</code></pre>
+
+<pre class="codehilite"><code class="language-java">@Service
+public class MasterService {
+
+    @Autowired
+    private OrderMapper orderMapper;
+
+    @DS(&quot;master&quot;)
+    @Transactional(propagation = Propagation.REQUIRES_NEW, rollbackFor = Exception.class)
+    public void saveMaster() {
+        orderMapper.insert(new Order());
+    }
+}
+</code></pre>
+
+<ul>
+<li>补充说明：<code>DynamicDataSourceContextHolder</code> 手工切换时，一定要用 <code>try/finally</code> 清理；如果同类方法内部直接调用，<code>@Transactional</code> 和 <code>@DS</code> 可能因 Spring AOP 代理失效而不生效，建议拆到不同 <code>Service</code> 中。</li>
+</ul></div>
+<div class="article-footer">
+<a href="/my-blogs/" class="back-home">← 返回首页</a>
+<span class="article-category-badge" style="background:#8E44AD20;color:#8E44AD">📝 编程随笔</span>
+</div>
+</article>
+</main>
+<footer class="site-footer"><p>© 2025 AnRan的博客 · Built with ❤️</p></footer>
+</div>
+<script src="/my-blogs/js/theme.js"></script>
+</body>
+</html>
