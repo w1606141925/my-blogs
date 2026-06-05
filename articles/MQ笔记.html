@@ -24,15 +24,43 @@
 </div>
 <h1 class="article-title">📨 MQ笔记</h1>
 </header>
+<div class="toc-wrapper"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 先选型</a></li>
+<li><a href="#2-rabbitmq">2. RabbitMQ 集成</a><ul>
+<li><a href="#21">2.1 引入依赖</a></li>
+<li><a href="#22-applicationyml">2.2 application.yml</a></li>
+<li><a href="#23">2.3 声明交换机、队列、绑定</a></li>
+<li><a href="#24">2.4 生产者发送消息</a></li>
+<li><a href="#25-ack">2.5 消费者（手动 ACK）</a></li>
+</ul>
+</li>
+<li><a href="#3">3. 常见实战能力</a><ul>
+<li><a href="#31">3.1 消息可靠投递</a></li>
+<li><a href="#32">3.2 幂等消费</a></li>
+<li><a href="#33">3.3 延迟消息</a></li>
+</ul>
+</li>
+<li><a href="#4">4. 常见问题排查</a></li>
+<li><a href="#5-kafka">5. Kafka 最小集成（可选）</a><ul>
+<li><a href="#51">5.1 依赖</a></li>
+<li><a href="#52">5.2 配置</a></li>
+<li><a href="#53">5.3 发送/消费</a></li>
+</ul>
+</li>
+<li><a href="#6">6. 生产建议</a></li>
+</ul>
+</div>
+</div>
 <div class="article-body markdown-body"><p>﻿# MQ + Spring Boot 集成与常见使用教程</p>
-<h2>1. 先选型</h2>
+<h2 id="1">1. 先选型</h2>
 <ul>
 <li>业务异步、路由灵活、上手快：RabbitMQ</li>
 <li>高吞吐日志流、事件流：Kafka</li>
 </ul>
 <p>本笔记先讲 RabbitMQ（Spring Boot 业务项目最常见），最后附 Kafka 最小模板。</p>
-<h2>2. RabbitMQ 集成</h2>
-<h3>2.1 引入依赖</h3>
+<h2 id="2-rabbitmq">2. RabbitMQ 集成</h2>
+<h3 id="21">2.1 引入依赖</h3>
 <pre class="codehilite"><code class="language-xml">&lt;dependencies&gt;
   &lt;dependency&gt;
     &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
@@ -41,7 +69,7 @@
 &lt;/dependencies&gt;
 </code></pre>
 
-<h3>2.2 application.yml</h3>
+<h3 id="22-applicationyml">2.2 application.yml</h3>
 <pre class="codehilite"><code class="language-yaml">spring:
   rabbitmq:
     host: 127.0.0.1
@@ -59,7 +87,7 @@
           initial-interval: 1s
 </code></pre>
 
-<h3>2.3 声明交换机、队列、绑定</h3>
+<h3 id="23">2.3 声明交换机、队列、绑定</h3>
 <pre class="codehilite"><code class="language-java">@Configuration
 public class RabbitConfig {
   public static final String EXCHANGE = &quot;order.exchange&quot;;
@@ -83,7 +111,7 @@ public class RabbitConfig {
 }
 </code></pre>
 
-<h3>2.4 生产者发送消息</h3>
+<h3 id="24">2.4 生产者发送消息</h3>
 <pre class="codehilite"><code class="language-java">@Service
 @RequiredArgsConstructor
 public class OrderProducer {
@@ -95,7 +123,7 @@ public class OrderProducer {
 }
 </code></pre>
 
-<h3>2.5 消费者（手动 ACK）</h3>
+<h3 id="25-ack">2.5 消费者（手动 ACK）</h3>
 <pre class="codehilite"><code class="language-java">@Component
 public class OrderConsumer {
 
@@ -113,24 +141,24 @@ public class OrderConsumer {
 }
 </code></pre>
 
-<h2>3. 常见实战能力</h2>
-<h3>3.1 消息可靠投递</h3>
+<h2 id="3">3. 常见实战能力</h2>
+<h3 id="31">3.1 消息可靠投递</h3>
 <ul>
 <li>生产端确认（publisher confirm）</li>
 <li>消费端手动 ACK</li>
 <li>失败重试 + 死信队列（DLQ）</li>
 </ul>
-<h3>3.2 幂等消费</h3>
+<h3 id="32">3.2 幂等消费</h3>
 <ul>
 <li>使用业务唯一 ID（如 <code>orderId</code>）去重。</li>
 <li>落库时加唯一索引，防重复处理。</li>
 </ul>
-<h3>3.3 延迟消息</h3>
+<h3 id="33">3.3 延迟消息</h3>
 <ul>
 <li>RabbitMQ 常用方案：<code>TTL + DLX</code>。</li>
 <li>场景：订单 30 分钟未支付自动取消。</li>
 </ul>
-<h2>4. 常见问题排查</h2>
+<h2 id="4">4. 常见问题排查</h2>
 <ol>
 <li>消息发送成功但没消费</li>
 <li>
@@ -153,15 +181,15 @@ public class OrderConsumer {
 </li>
 <li>检查是否持久化、是否开启 confirm、是否异常退出未处理。</li>
 </ol>
-<h2>5. Kafka 最小集成（可选）</h2>
-<h3>5.1 依赖</h3>
+<h2 id="5-kafka">5. Kafka 最小集成（可选）</h2>
+<h3 id="51">5.1 依赖</h3>
 <pre class="codehilite"><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;org.springframework.kafka&lt;/groupId&gt;
   &lt;artifactId&gt;spring-kafka&lt;/artifactId&gt;
 &lt;/dependency&gt;
 </code></pre>
 
-<h3>5.2 配置</h3>
+<h3 id="52">5.2 配置</h3>
 <pre class="codehilite"><code class="language-yaml">spring:
   kafka:
     bootstrap-servers: 127.0.0.1:9092
@@ -170,7 +198,7 @@ public class OrderConsumer {
       auto-offset-reset: earliest
 </code></pre>
 
-<h3>5.3 发送/消费</h3>
+<h3 id="53">5.3 发送/消费</h3>
 <pre class="codehilite"><code class="language-java">@Service
 @RequiredArgsConstructor
 public class KafkaProducer {
@@ -190,7 +218,7 @@ public class KafkaConsumer {
 }
 </code></pre>
 
-<h2>6. 生产建议</h2>
+<h2 id="6">6. 生产建议</h2>
 <ul>
 <li>先保证可靠性（不丢、不乱、不重）再追求吞吐。</li>
 <li>消费逻辑必须幂等。</li>

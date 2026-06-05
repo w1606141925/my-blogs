@@ -24,14 +24,40 @@
 </div>
 <h1 class="article-title">🔍 技术问题记录</h1>
 </header>
-<div class="article-body markdown-body"><h1>技术问题记录</h1>
+<div class="toc-wrapper"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#_1">技术问题记录</a><ul>
+<li><a href="#_2">记录规范</a><ul>
+<li><a href="#_3">模板</a></li>
+<li><a href="#_4">归类规则</a></li>
+</ul>
+</li>
+<li><a href="#agent">Agent / 知识沉淀机制</a><ul>
+<li><a href="#1">1. 建立技术问题记录机制</a></li>
+</ul>
+</li>
+<li><a href="#websocket">WebSocket</a><ul>
+<li><a href="#1-websocket">1. WebSocket 连接一段时间后自动断开</a></li>
+<li><a href="#2">2. 指令状态偶发闪烁：执行中又变回未开始</a></li>
+</ul>
+</li>
+<li><a href="#spring-boot">Spring Boot / 动态数据源</a><ul>
+<li><a href="#1-dynamicdatasourcecontextholdersetdatasourcetype-transactional">1. DynamicDataSourceContextHolder.setDataSourceType 临时切换数据库在 @Transactional 下不生效</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="article-body markdown-body"><h1 id="_1">技术问题记录</h1>
 <blockquote>
 <p>用途：按技术主题归类记录学长哥哥日常提出的开发/技术相关问题，以及对应解决办法。<br />
 规则：后续凡是与开发、编程、部署、调试、数据库、接口、系统配置、自动化、OpenClaw/Agent、脚本等相关的问题，均按技术主题追加到本文件相应章节。</p>
 </blockquote>
 <hr />
-<h2>记录规范</h2>
-<h3>模板</h3>
+<h2 id="_2">记录规范</h2>
+<h3 id="_3">模板</h3>
 <ul>
 <li>时间：YYYY-MM-DD HH:mm</li>
 <li>问题：</li>
@@ -40,7 +66,7 @@
 <li>结果/结论：</li>
 <li>关键词：</li>
 </ul>
-<h3>归类规则</h3>
+<h3 id="_4">归类规则</h3>
 <ul>
 <li>同一技术主题的问题放在同一个章节下</li>
 <li>优先按技术栈归类，例如：WebSocket、Spring Boot、Java、MySQL、Nginx、Docker、OpenClaw</li>
@@ -48,8 +74,8 @@
 <li>新主题首次出现时，再新增章节</li>
 </ul>
 <hr />
-<h2>Agent / 知识沉淀机制</h2>
-<h3>1. 建立技术问题记录机制</h3>
+<h2 id="agent">Agent / 知识沉淀机制</h2>
+<h3 id="1">1. 建立技术问题记录机制</h3>
 <ul>
 <li>时间：2026-03-12 22:17</li>
 <li>问题：希望搭建一个新的 agent，用于专门记录平常提出的技术问题，以及对应解决办法。</li>
@@ -59,8 +85,8 @@
 <li>关键词：agent、知识沉淀、技术问题、markdown、自动记录</li>
 </ul>
 <hr />
-<h2>WebSocket</h2>
-<h3>1. WebSocket 连接一段时间后自动断开</h3>
+<h2 id="websocket">WebSocket</h2>
+<h3 id="1-websocket">1. WebSocket 连接一段时间后自动断开</h3>
 <ul>
 <li>时间：2026-03-12 22:19</li>
 <li>问题：连接 WebSocket 后，过一会会自己断开连接，原因是什么，如何解决？</li>
@@ -69,7 +95,7 @@
 <li>结果/结论：优先从“心跳 + 超时配置 + 重连机制 + close code 日志”四个方向排查，通常都能定位。</li>
 <li>关键词：WebSocket、长连接、断线、心跳、超时、重连、Nginx、网关</li>
 </ul>
-<h3>2. 指令状态偶发闪烁：执行中又变回未开始</h3>
+<h3 id="2">2. 指令状态偶发闪烁：执行中又变回未开始</h3>
 <ul>
 <li>时间：2026-03-12 22:28</li>
 <li>问题：指令状态有“未开始、执行中、已完成”三种。点击开始后，数据库更新为执行中，再查询数据库并通过 WebSocket 推给前端；同时前端进入页面后每 15 秒发送一次 type=2 请求，后端也查询数据库并推送状态。现在前端偶发出现状态闪烁，例如“未开始 -&gt; 执行中 -&gt; 未开始”。如何解决？</li>
@@ -79,8 +105,8 @@
 <li>关键词：状态闪烁、并发覆盖、旧消息覆盖新消息、事务、版本号、轮询、WebSocket</li>
 </ul>
 <hr />
-<h2>Spring Boot / 动态数据源</h2>
-<h3>1. <code>DynamicDataSourceContextHolder.setDataSourceType</code> 临时切换数据库在 <code>@Transactional</code> 下不生效</h3>
+<h2 id="spring-boot">Spring Boot / 动态数据源</h2>
+<h3 id="1-dynamicdatasourcecontextholdersetdatasourcetype-transactional">1. <code>DynamicDataSourceContextHolder.setDataSourceType</code> 临时切换数据库在 <code>@Transactional</code> 下不生效</h3>
 <ul>
 <li>时间：2026-03-20 20:07</li>
 <li>问题：调用 <code>DynamicDataSourceContextHolder.setDataSourceType(...)</code> 想临时切换数据库，但实际没有切库成功；方法上开启了 <code>@Transactional</code>。</li>

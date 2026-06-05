@@ -24,15 +24,35 @@
 </div>
 <h1 class="article-title">🔴 Redis笔记-教学版</h1>
 </header>
+<div class="toc-wrapper"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#1">1. 目标与版本建议</a></li>
+<li><a href="#2">2. 引入依赖</a></li>
+<li><a href="#3-applicationyml">3. application.yml 配置</a></li>
+<li><a href="#4-redistemplate-json">4. 配置 RedisTemplate（推荐 JSON 序列化）</a></li>
+<li><a href="#5">5. 常见使用方式</a><ul>
+<li><a href="#51-string">5.1 String 缓存</a></li>
+<li><a href="#52">5.2 对象缓存</a></li>
+<li><a href="#53">5.3 注解缓存</a></li>
+<li><a href="#54">5.4 分布式锁（基础版）</a></li>
+</ul>
+</li>
+<li><a href="#6">6. 常见业务场景</a></li>
+<li><a href="#7">7. 常见坑与规避</a></li>
+<li><a href="#8">8. 排查命令</a></li>
+<li><a href="#9">9. 生产建议</a></li>
+</ul>
+</div>
+</div>
 <div class="article-body markdown-body"><p>﻿# Redis + Spring Boot 集成与常见使用教程</p>
-<h2>1. 目标与版本建议</h2>
+<h2 id="1">1. 目标与版本建议</h2>
 <ul>
 <li>JDK: <code>17+</code></li>
 <li>Spring Boot: <code>3.x</code></li>
 <li>Redis: <code>6.x/7.x</code></li>
 <li>客户端: Spring Data Redis（默认 Lettuce）</li>
 </ul>
-<h2>2. 引入依赖</h2>
+<h2 id="2">2. 引入依赖</h2>
 <pre class="codehilite"><code class="language-xml">&lt;dependencies&gt;
   &lt;dependency&gt;
     &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
@@ -49,7 +69,7 @@
 &lt;/dependencies&gt;
 </code></pre>
 
-<h2>3. application.yml 配置</h2>
+<h2 id="3-applicationyml">3. application.yml 配置</h2>
 <pre class="codehilite"><code class="language-yaml">spring:
   data:
     redis:
@@ -68,7 +88,7 @@
     type: redis
 </code></pre>
 
-<h2>4. 配置 RedisTemplate（推荐 JSON 序列化）</h2>
+<h2 id="4-redistemplate-json">4. 配置 RedisTemplate（推荐 JSON 序列化）</h2>
 <pre class="codehilite"><code class="language-java">package com.example.demo.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -102,8 +122,8 @@ public class RedisConfig {
 }
 </code></pre>
 
-<h2>5. 常见使用方式</h2>
-<h3>5.1 String 缓存</h3>
+<h2 id="5">5. 常见使用方式</h2>
+<h3 id="51-string">5.1 String 缓存</h3>
 <pre class="codehilite"><code class="language-java">@Service
 @RequiredArgsConstructor
 public class CodeService {
@@ -119,7 +139,7 @@ public class CodeService {
 }
 </code></pre>
 
-<h3>5.2 对象缓存</h3>
+<h3 id="52">5.2 对象缓存</h3>
 <pre class="codehilite"><code class="language-java">@Service
 @RequiredArgsConstructor
 public class UserCacheService {
@@ -135,7 +155,7 @@ public class UserCacheService {
 }
 </code></pre>
 
-<h3>5.3 注解缓存</h3>
+<h3 id="53">5.3 注解缓存</h3>
 <p>先开启：</p>
 <pre class="codehilite"><code class="language-java">@EnableCaching
 @SpringBootApplication
@@ -150,7 +170,7 @@ public UserDTO getById(Long id) { ... }
 public void deleteById(Long id) { ... }
 </code></pre>
 
-<h3>5.4 分布式锁（基础版）</h3>
+<h3 id="54">5.4 分布式锁（基础版）</h3>
 <pre class="codehilite"><code class="language-java">Boolean ok = stringRedisTemplate.opsForValue()
     .setIfAbsent(&quot;lock:order:&quot; + orderId, requestId, Duration.ofSeconds(10));
 if (Boolean.TRUE.equals(ok)) {
@@ -159,7 +179,7 @@ if (Boolean.TRUE.equals(ok)) {
 </code></pre>
 
 <p>解锁建议使用 Lua 脚本，先比对 <code>requestId</code> 再删除，避免误删。</p>
-<h2>6. 常见业务场景</h2>
+<h2 id="6">6. 常见业务场景</h2>
 <ul>
 <li>登录验证码（TTL）</li>
 <li>热点数据缓存</li>
@@ -167,7 +187,7 @@ if (Boolean.TRUE.equals(ok)) {
 <li>排行榜（ZSet）</li>
 <li>限流（计数器 + 过期时间）</li>
 </ul>
-<h2>7. 常见坑与规避</h2>
+<h2 id="7">7. 常见坑与规避</h2>
 <ol>
 <li>序列化不统一</li>
 <li>
@@ -196,7 +216,7 @@ if (Boolean.TRUE.equals(ok)) {
 </li>
 <li>用 <code>SCAN</code> 迭代。</li>
 </ol>
-<h2>8. 排查命令</h2>
+<h2 id="8">8. 排查命令</h2>
 <pre class="codehilite"><code class="language-bash">redis-cli ping
 redis-cli info memory
 redis-cli info stats
@@ -204,7 +224,7 @@ redis-cli slowlog get 10
 redis-cli monitor
 </code></pre>
 
-<h2>9. 生产建议</h2>
+<h2 id="9">9. 生产建议</h2>
 <ul>
 <li>Redis 只做缓存，不做强一致主存储。</li>
 <li>重要数据配合 MySQL 落库。</li>

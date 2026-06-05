@@ -24,8 +24,28 @@
 </div>
 <h1 class="article-title">⚙️ 功能记录</h1>
 </header>
-<div class="article-body markdown-body"><h1>功能记录</h1>
-<h2>1、将多个文件编成压缩包ZIP</h2>
+<div class="toc-wrapper"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#_1">功能记录</a><ul>
+<li><a href="#1zip">1、将多个文件编成压缩包ZIP</a></li>
+<li><a href="#2word">2、替换占位符Word模板导出</a><ul>
+<li><a href="#_2">依赖</a></li>
+<li><a href="#_3">实现</a></li>
+</ul>
+</li>
+<li><a href="#3">3、校验经纬度是否在台湾</a><ul>
+<li><a href="#areacityqueryutils">AreaCityQueryUtils：</a></li>
+</ul>
+</li>
+<li><a href="#4-">4、物资装载方法-根据物资体积、重量，容器大小进行装载。</a></li>
+<li><a href="#5">5、获取区域内的机构及物资</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="article-body markdown-body"><h1 id="_1">功能记录</h1>
+<h2 id="1zip">1、将多个文件编成压缩包ZIP</h2>
 <pre class="codehilite"><code class="language-java">/**
      * 将多个文件变为压缩包
      *
@@ -73,8 +93,8 @@
     }
 </code></pre>
 
-<h2>2、替换占位符Word模板导出</h2>
-<h3>依赖</h3>
+<h2 id="2word">2、替换占位符Word模板导出</h2>
+<h3 id="_2">依赖</h3>
 <pre class="codehilite"><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;cn.afterturn&lt;/groupId&gt;
     &lt;artifactId&gt;easypoi-spring-boot-starter&lt;/artifactId&gt;
@@ -82,7 +102,7 @@
 &lt;/dependency&gt;
 </code></pre>
 
-<h3>实现</h3>
+<h3 id="_3">实现</h3>
 <pre class="codehilite"><code class="language-java">String bzName = bzbzService.getCombatMissionTroopsInfo(rwgh.getZxdw()).getBzName();
             List&lt;SbInfoVO.SbVO&gt; sbVOS = this.getSbVOS(rwgh, null, &quot;1&quot;);
             sbVOS.forEach(sbVO -&gt; {
@@ -121,7 +141,7 @@
             }
 </code></pre>
 
-<h2>3、校验经纬度是否在台湾</h2>
+<h2 id="3">3、校验经纬度是否在台湾</h2>
 <pre class="codehilite"><code class="language-java">// 校验经纬度是否在台湾
 AreaCityQueryUtils.QueryResult areaCity = AreaCityQueryUtils.getAreaCity(Double.parseDouble(param.getJd()), Double.parseDouble(param.getWd()));
 if (!areaCity.Result.isEmpty()) {
@@ -136,7 +156,7 @@ if (!areaCity.Result.isEmpty()) {
 }
 </code></pre>
 
-<h3>AreaCityQueryUtils：</h3>
+<h3 id="areacityqueryutils">AreaCityQueryUtils：</h3>
 <pre class="codehilite"><code class="language-java">package com.hykc.hqgy.model.utils;
 
 import lombok.extern.slf4j.Slf4j;
@@ -1972,7 +1992,7 @@ public class AreaCityQueryUtils {
 }
 </code></pre>
 
-<h2>4、物资装载方法-根据物资体积、重量，容器大小进行装载。</h2>
+<h2 id="4-">4、物资装载方法-根据物资体积、重量，容器大小进行装载。</h2>
 <pre class="codehilite"><code class="language-java">package com.hykc.hqgy.model.controller.rwgh;
 
 import java.util.*;
@@ -2361,7 +2381,7 @@ public class Main {
 }
 </code></pre>
 
-<h2>5、获取区域内的机构及物资</h2>
+<h2 id="5">5、获取区域内的机构及物资</h2>
 <pre class="codehilite"><code class="language-java"> public Object findInstitutionsInArea(List&lt;List&lt;Double&gt;&gt; coordinateArray) {
         //转换
         List&lt;BoundaryPoint&gt; areaBoundary = convertToBoundaryPoints(coordinateArray);

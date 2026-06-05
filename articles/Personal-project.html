@@ -24,20 +24,101 @@
 </div>
 <h1 class="article-title">🔧 Personal project</h1>
 </header>
-<div class="article-body markdown-body"><h1>一、夸克自动转存</h1>
+<div class="toc-wrapper"><div class="toc-title">目录</div><div class="toc">
+<ul>
+<li><a href="#_1">一、夸克自动转存</a><ul>
+<li><a href="#1">1、拉取镜像</a></li>
+<li><a href="#2">2、启动镜像</a></li>
+<li><a href="#3httpyourhost5005">3、管理地址：http://yourhost:5005</a><ul>
+<li><a href="#_2">一键更新</a></li>
+<li><a href="#_3">配置</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#openlist">二、openList部署</a><ul>
+<li><a href="#1_1">1、官方文档</a></li>
+<li><a href="#2_1">2、下载地址</a></li>
+<li><a href="#3">3、运行</a><ul>
+<li><a href="#1_2">1、解压文件并进入文件夹；</a></li>
+<li><a href="#2cmdalistexe-server">2、运行CMD，并输入.\alist.exe server，运行程序；</a></li>
+<li><a href="#3_1">3.重新设置账号密码。</a></li>
+</ul>
+</li>
+<li><a href="#4-">4、添加云盘-存储</a></li>
+<li><a href="#5">5、设置开启自启脚本</a><ul>
+<li><a href="#winrshellstartupvbs">win+R输入shell:startup，将快捷方式.vbs放进去</a></li>
+</ul>
+</li>
+<li><a href="#6potplayeralist">6、PotPlayer挂载Alist</a></li>
+</ul>
+</li>
+<li><a href="#sub-store">三、部署sub-store</a><ul>
+<li><a href="#1_3">1、地址</a></li>
+<li><a href="#2_2">2、容器地址</a></li>
+<li><a href="#3_2">3、配置</a><ul>
+<li><a href="#_4">节点测速脚本</a></li>
+<li><a href="#_5">节点排序脚本</a></li>
+<li><a href="#_6">节点筛选脚本</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#subconverter-rs-">四、部署subconverter-rs--有问题</a><ul>
+<li><a href="#1_4">1、地址</a></li>
+<li><a href="#2-rswasm">2、容器地址-一键部署rs/wasm版前后端</a></li>
+</ul>
+</li>
+<li><a href="#v2raya">五、部署V2rayA</a><ul>
+<li><a href="#1_5">1、地址</a></li>
+<li><a href="#2_3">2、容器地址</a></li>
+<li><a href="#3_3">3、配置</a></li>
+<li><a href="#4quark-auto-save-x">4、与quark-auto-save-x协作</a></li>
+</ul>
+</li>
+<li><a href="#cloud-saver">六、部署Cloud Saver</a><ul>
+<li><a href="#1_6">1、地址</a></li>
+<li><a href="#2_4">2、创建容器</a></li>
+<li><a href="#3_4">3、配置</a></li>
+<li><a href="#4quark-auto-save-x_1">4、与quark-auto-save-x协作</a></li>
+</ul>
+</li>
+<li><a href="#_7">七、一键部署宝塔</a><ul>
+<li><a href="#1_7">1、地址</a></li>
+<li><a href="#2_5">2、一键部署命令</a></li>
+<li><a href="#3_5">3、命令</a><ul>
+<li><a href="#a">a.查看宝塔用户名密码</a></li>
+<li><a href="#b">b.查看宝塔面板</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#smartstrm">八、部署SmartStrm</a></li>
+<li><a href="#_8"></a><ul>
+<li><a href="#1_8">1、拉取镜像</a></li>
+<li><a href="#2_6">2、启动镜像</a></li>
+<li><a href="#_9"></a></li>
+</ul>
+</li>
+<li><a href="#rclone">九、部署rclone</a></li>
+<li><a href="#lxmusic-sync-server">十、部署lxmusic-sync-server</a></li>
+</ul>
+</div>
+</div>
+<div class="article-body markdown-body"><h1 id="_1">一、夸克自动转存</h1>
 <pre class="codehilite"><code class="language-json">原版：
 https://github.com/Cp0204/quark-auto-save
 二开版本：内容较丰富
 https://github.com/x1ao4/quark-auto-save-x
 </code></pre>
 
-<h2>1、拉取镜像</h2>
+<h2 id="1">1、拉取镜像</h2>
 <pre class="codehilite"><code>docker pull registry.cn-shenzhen.aliyuncs.com/cp0204/quark-auto-save:latest
 
 docker pull x1ao4/quark-auto-save-x:latest
 </code></pre>
 
-<h2>2、启动镜像</h2>
+<h2 id="2">2、启动镜像</h2>
 <pre class="codehilite"><code class="language-json">//原版
 docker run -d --name quark-auto-save -p 5006:5005 -e WEBUI_USERNAME=admin -e WEBUI_PASSWORD=admin123 -v /root/quark-auto-save/config:/app/config -v /root/quark-auto-save/media:/media --restart unless-stopped registry.cn-shenzhen.aliyuncs.com/cp0204/quark-auto-save:latest
 
@@ -57,7 +138,7 @@ services:
     restart: unless-stopped
 </code></pre>
 
-<h2>3、管理地址：<a href="http://yourhost:5005/">http://yourhost:5005</a></h2>
+<h2 id="3httpyourhost5005">3、管理地址：<a href="http://yourhost:5005/">http://yourhost:5005</a></h2>
 <pre class="codehilite"><code class="language-json">可进入映射的配置文件中查看用户名密码。quark_config.json中
 &quot;webui&quot;: {
     &quot;username&quot;: &quot;admin&quot;,
@@ -67,20 +148,20 @@ services:
 密码：admin123
 </code></pre>
 
-<h3>一键更新</h3>
+<h3 id="_2">一键更新</h3>
 <pre class="codehilite"><code class="language-json">docker run --rm -v /var/run/docker.sock:/var/run/docker.sock containrrr/watchtower -cR quark-auto-save
 </code></pre>
 
-<h3>配置</h3>
+<h3 id="_3">配置</h3>
 <pre class="codehilite"><code class="language-json">打开夸克；获取cookie
 </code></pre>
 
-<h1>二、openList部署</h1>
-<h2>1、官方文档</h2>
+<h1 id="openlist">二、openList部署</h1>
+<h2 id="1_1">1、官方文档</h2>
 <pre class="codehilite"><code class="language-json">https://doc.oplist.org.cn/ecosystem
 </code></pre>
 
-<h2>2、下载地址</h2>
+<h2 id="2_1">2、下载地址</h2>
 <pre class="codehilite"><code class="language-json">docker run -d --restart=unless-stopped -v /root/openlist:/opt/openlist/data -p 5244:5244 -e PUID=0 -e PGID=0 -e UMASK=022 --name=&quot;openlist&quot; openlistteam/openlist:latest
 
 
@@ -99,9 +180,9 @@ services:
     restart: unless-stopped
 </code></pre>
 
-<h2>3、运行</h2>
-<h5>1、解压文件并进入文件夹；</h5>
-<h5>2、运行CMD，并输入<code>.\alist.exe server</code>，运行程序；</h5>
+<h2 id="3">3、运行</h2>
+<h5 id="1_2">1、解压文件并进入文件夹；</h5>
+<h5 id="2cmdalistexe-server">2、运行CMD，并输入<code>.\alist.exe server</code>，运行程序；</h5>
 <p><strong>注：</strong> <code>start server@0.0.0.0:5244</code> 的输出，之后没有报错，说明操作成功，最后也可以看到初始密码，保存。</p>
 <ul>
 <li>
@@ -111,16 +192,16 @@ services:
 <p><code>127.0.0.1:5244</code></p>
 </li>
 </ul>
-<h5>3.重新设置账号密码。</h5>
-<h2>4、添加云盘-存储</h2>
-<h2>5、设置开启自启脚本</h2>
+<h5 id="3_1">3.重新设置账号密码。</h5>
+<h2 id="4-">4、添加云盘-存储</h2>
+<h2 id="5">5、设置开启自启脚本</h2>
 <pre class="codehilite"><code class="language-json">Set ws = CreateObject(&quot;Wscript.Shell&quot;) 
 ws.run &quot;cmd /c .\alist.exe server&quot;,vbhide
 </code></pre>
 
 <p>创建快捷方式.vbs</p>
-<h5>win+R输入shell:startup，将快捷方式.vbs放进去</h5>
-<h2>6、PotPlayer挂载Alist</h2>
+<h5 id="winrshellstartupvbs">win+R输入shell:startup，将快捷方式.vbs放进去</h5>
+<h2 id="6potplayeralist">6、PotPlayer挂载Alist</h2>
 <p>在Alist-管理-用户-编辑-开启WebDav权限</p>
 <pre class="codehilite"><code class="language-json">WEBDAV
 
@@ -131,12 +212,12 @@ admin
 admin123
 </code></pre>
 
-<h1>三、部署sub-store</h1>
-<h2>1、地址</h2>
+<h1 id="sub-store">三、部署sub-store</h1>
+<h2 id="1_3">1、地址</h2>
 <pre class="codehilite"><code class="language-json">https://github.com/sub-store-org/Sub-Store
 </code></pre>
 
-<h2>2、容器地址</h2>
+<h2 id="2_2">2、容器地址</h2>
 <pre class="codehilite"><code class="language-json">docker run -it -d \
 --restart=always \
 -e &quot;SUB_STORE_CRON=55 23 * * *&quot; \
@@ -171,20 +252,20 @@ networks: {}
 http://123.57.14.102:3001?api=http://123.57.14.102:3001/taec2VmpMcQewBEcNHfh
 </code></pre>
 
-<h2>3、配置</h2>
+<h2 id="3_2">3、配置</h2>
 <p>a.将订阅添加到远程订阅中、然后将所有单个订阅组合成一个新的订阅，可选择节点去重。</p>
 <p>b.文件覆写clash。文件中选择Mihomo配置，选择组合订阅名称，脚本操作选择连接。</p>
 <pre class="codehilite"><code>https://proxy.api.030101.xyz/https://raw.githubusercontent.com/mihomo-party-org/override-hub/refs/heads/main/yaml/ACL4SSR_Online_Full_WithIcon.yaml
 </code></pre>
 
-<h3>节点测速脚本</h3>
+<h3 id="_4">节点测速脚本</h3>
 <pre class="codehilite"><code class="language-json">链接
 https://raw.githubusercontent.com/xream/scripts/main/surge/modules/sub-store-scripts/check/http_meta_availability.js#cache=true&amp;concurrency=10&amp;http_meta_host=127.0.0.1&amp;http_meta_port=9876&amp;http_meta_protocol=http&amp;http_meta_proxy_timeout=10000&amp;http_meta_start_delay=3000&amp;keep_incompatible=true&amp;retries=1&amp;retry_delay=1000&amp;show_latency=true&amp;status=204&amp;timeout=1000&amp;url=http%3A%2F%2Fconnectivitycheck.platform.hicloud.com%2Fgenerate_204
 
 cache=true为开启缓存
 </code></pre>
 
-<h3>节点排序脚本</h3>
+<h3 id="_5">节点排序脚本</h3>
 <pre class="codehilite"><code class="language-json">function operator(proxies) {
   const withLatency = proxies.filter(p =&gt; p._latency !== undefined)
   const withoutLatency = proxies.filter(p =&gt; p._latency === undefined)
@@ -195,7 +276,7 @@ cache=true为开启缓存
 }
 </code></pre>
 
-<h3>节点筛选脚本</h3>
+<h3 id="_6">节点筛选脚本</h3>
 <pre class="codehilite"><code class="language-json">function operator(proxies) {
   const topn = 30; // 你想筛选前 多少 个节点
 
@@ -203,15 +284,15 @@ cache=true为开启缓存
 }
 </code></pre>
 
-<h1>四、部署subconverter-rs--有问题</h1>
+<h1 id="subconverter-rs-">四、部署subconverter-rs--有问题</h1>
 <pre class="codehilite"><code>https://leafy-frangollo-61d72d.netlify.app/links        ----老王的订阅获取点
 </code></pre>
 
-<h2>1、地址</h2>
+<h2 id="1_4">1、地址</h2>
 <pre class="codehilite"><code class="language-json">https://github.com/lonelam/subconverter-rs
 </code></pre>
 
-<h2>2、容器地址-一键部署rs/wasm版前后端</h2>
+<h2 id="2-rswasm">2、容器地址-一键部署rs/wasm版前后端</h2>
 <pre class="codehilite"><code class="language-json">curl -sSL https://raw.githubusercontent.com/lonelam/subconverter-rs/main/scripts/setup_and_run_subconverter.sh | bash
 </code></pre>
 
@@ -219,12 +300,12 @@ cache=true为开启缓存
 docker run -d -p 25500:25500 lonelam/subconverter-rs
 </code></pre>
 
-<h1>五、部署V2rayA</h1>
-<h2>1、地址</h2>
+<h1 id="v2raya">五、部署V2rayA</h1>
+<h2 id="1_5">1、地址</h2>
 <pre class="codehilite"><code class="language-json">https://v2raya.org/docs/prologue/installation/docker/
 </code></pre>
 
-<h2>2、容器地址</h2>
+<h2 id="2_3">2、容器地址</h2>
 <pre class="codehilite"><code class="language-json">docker run -d \
   --name v2raya \
   --restart always \
@@ -274,16 +355,16 @@ services:
       - /data/service/v2ray/v2raya:/etc/v2raya
 </code></pre>
 
-<h2>3、配置</h2>
+<h2 id="3_3">3、配置</h2>
 <p>a.导入订阅、选择节点。</p>
 <p>b.打开设置、开启端口转发，关闭IP转发；开启GFWList模式；地址与端口转发设置一下。</p>
-<h2>4、与quark-auto-save-x协作</h2>
-<h1>六、部署Cloud Saver</h1>
-<h2>1、地址</h2>
+<h2 id="4quark-auto-save-x">4、与quark-auto-save-x协作</h2>
+<h1 id="cloud-saver">六、部署Cloud Saver</h1>
+<h2 id="1_6">1、地址</h2>
 <pre class="codehilite"><code class="language-json">https://github.com/jiangrui1994/CloudSaver
 </code></pre>
 
-<h2>2、创建容器</h2>
+<h2 id="2_4">2、创建容器</h2>
 <pre class="codehilite"><code class="language-json">docker run -d --name cloudsaver \
   -p 8008:8008 \
   -v /root/cloudsaver/data:/app/data \
@@ -304,26 +385,26 @@ services:
     restart: unless-stopped
 </code></pre>
 
-<h2>3、配置</h2>
+<h2 id="3_4">3、配置</h2>
 <pre class="codehilite"><code>https://www.yuque.com/xiaoruihenbangde/ggogn3/ga6gaaiy5fsyw62l?#《CloudSaver部署与使用常见问题》 密码：me16
 </code></pre>
 
 <p>首次需要注册，管理员注册码为230713，普通用户注册码为9527。成功后可修改。</p>
 <p>a.进入找到频道配置，赋值json，在项目上设置-批量导入。</p>
 <p>b.设置代理服务器，将V2rayA搭好的IP和开放的端口填到这里，测试通过即可。</p>
-<h2>4、与quark-auto-save-x协作</h2>
+<h2 id="4quark-auto-save-x_1">4、与quark-auto-save-x协作</h2>
 <p>将IP和服务端口填到quark-auto-save-x上，输入用户名和密码。</p>
-<h1>七、一键部署宝塔</h1>
-<h2>1、地址</h2>
+<h1 id="_7">七、一键部署宝塔</h1>
+<h2 id="1_7">1、地址</h2>
 <pre class="codehilite"><code class="language-json">https://www.bt.cn/new/download.html
 </code></pre>
 
-<h2>2、一键部署命令</h2>
+<h2 id="2_5">2、一键部署命令</h2>
 <pre class="codehilite"><code>if [ -f /usr/bin/curl ];then curl -sSO https://download.bt.cn/install/install_panel.sh;else wget -O install_panel.sh https://download.bt.cn/install/install_panel.sh;fi;bash install_panel.sh ed8484bec
 </code></pre>
 
-<h2>3、命令</h2>
-<h3>a.查看宝塔用户名密码</h3>
+<h2 id="3_5">3、命令</h2>
+<h3 id="a">a.查看宝塔用户名密码</h3>
 <pre class="codehilite"><code>/etc/init.d/bt default
 
 外网ipv4面板地址: https://121.43.199.222:27639/4e71ce57
@@ -332,7 +413,7 @@ username: AnRan
 password: ********
 </code></pre>
 
-<h3>b.查看宝塔面板</h3>
+<h3 id="b">b.查看宝塔面板</h3>
 <pre class="codehilite"><code>bt
 
 ==================================宝塔面板命令行====================================
@@ -354,18 +435,18 @@ password: ********
 ====================================================================================
 </code></pre>
 
-<h1>八、部署SmartStrm</h1>
-<h1></h1>
+<h1 id="smartstrm">八、部署SmartStrm</h1>
+<h1 id="_8"></h1>
 <pre class="codehilite"><code class="language-json">https://github.com/Cp0204/SmartStrm
 </code></pre>
 
-<h2>1、拉取镜像</h2>
+<h2 id="1_8">1、拉取镜像</h2>
 <pre class="codehilite"><code>docker pull registry.cn-shenzhen.aliyuncs.com/cp0204/quark-auto-save:latest
 
 docker pull x1ao4/quark-auto-save-x:latest
 </code></pre>
 
-<h2>2、启动镜像</h2>
+<h2 id="2_6">2、启动镜像</h2>
 <pre class="codehilite"><code class="language-json">docker run -d \
   --name smartstrm \
   --restart unless-stopped \
@@ -399,12 +480,12 @@ services:
       - LICENSE= # 许可证字符串（如有）
 </code></pre>
 
-<h2></h2>
-<h1>九、部署rclone</h1>
+<h2 id="_9"></h2>
+<h1 id="rclone">九、部署rclone</h1>
 <pre class="codehilite"><code class="language-sh">rclone mount openList: Z: --network-mode --header &quot;Referer:https://pan.baidu.com/&quot; --header &quot;User-Agent:pan.baidu.com&quot; --file-perms 0777 --vfs-cache-mode full --vfs-fast-fingerprint --vfs-cache-max-size 10G --vfs-cache-max-age 168h --vfs-read-ahead 1G --buffer-size 512M --multi-thread-streams 32 --dir-cache-time 45s --log-level ERROR --cache-dir D:\RcloneCache
 </code></pre>
 
-<h1>十、部署lxmusic-sync-server</h1>
+<h1 id="lxmusic-sync-server">十、部署lxmusic-sync-server</h1>
 <p>LX-Music落雪音乐播放器-数据同步的服务</p>
 <pre class="codehilite"><code class="language-sh">version: &quot;3.8&quot;
 services:
