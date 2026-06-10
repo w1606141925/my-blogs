@@ -9,10 +9,14 @@
 <link rel="icon" href="/my-blogs/favicon.svg">
 </head>
 <body>
+<div id="reading-progress"></div>
 <div class="page-wrapper">
 <nav class="top-nav"><div class="nav-inner">
 <a href="/my-blogs/" class="nav-logo">AnRan的博客</a>
-<div class="nav-links"><a href="/my-blogs/">🏠 首页</a></div>
+<div class="nav-links">
+<button class="search-btn" id="searchBtn">🔍 <kbd>Ctrl+K</kbd></button>
+<a href="/my-blogs/">🏠 首页</a>
+</div>
 <button class="theme-toggle" id="themeToggle">🌙</button>
 </div></nav>
 <main class="article-page-layout">
@@ -108,83 +112,84 @@
 <div class="article-meta-top">
 <span class="article-category-badge" style="background:#27AE6020;color:#27AE60">💻 项目实战</span>
 <span class="article-date">📅 2025-03-01</span>
+<span class="article-reading-time">🕒 88 分钟</span>
 </div>
 <h1 class="article-title">🔧 Personal project</h1>
 </header>
 <div class="article-body markdown-body"><h1 id="_1">一、夸克自动转存</h1>
-<pre class="codehilite"><code class="language-json">原版：
-https://github.com/Cp0204/quark-auto-save
-二开版本：内容较丰富
-https://github.com/x1ao4/quark-auto-save-x
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">原版：</span>
+<span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//github.com/Cp0204/quark-auto-save</span>
+<span class="err">二开版本：内容较丰富</span>
+<span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//github.com/x1ao4/quark-auto-save-x</span>
+</code></pre></div>
 
 <h2 id="1">1、拉取镜像</h2>
-<pre class="codehilite"><code>docker pull registry.cn-shenzhen.aliyuncs.com/cp0204/quark-auto-save:latest
+<div class="codehilite"><pre><span></span><code><span class="n">docker</span><span class="w"> </span><span class="n">pull</span><span class="w"> </span><span class="n">registry</span><span class="p">.</span><span class="n">cn</span><span class="o">-</span><span class="n">shenzhen</span><span class="p">.</span><span class="n">aliyuncs</span><span class="p">.</span><span class="n">com</span><span class="o">/</span><span class="n">cp0204</span><span class="o">/</span><span class="n">quark</span><span class="o">-</span><span class="n">auto</span><span class="o">-</span><span class="nl">save:</span><span class="n">latest</span>
 
-docker pull x1ao4/quark-auto-save-x:latest
-</code></pre>
+<span class="n">docker</span><span class="w"> </span><span class="n">pull</span><span class="w"> </span><span class="n">x1ao4</span><span class="o">/</span><span class="n">quark</span><span class="o">-</span><span class="n">auto</span><span class="o">-</span><span class="n">save</span><span class="o">-</span><span class="nl">x:</span><span class="n">latest</span>
+</code></pre></div>
 
 <h2 id="2">2、启动镜像</h2>
-<pre class="codehilite"><code class="language-json">//原版
-docker run -d --name quark-auto-save -p 5006:5005 -e WEBUI_USERNAME=admin -e WEBUI_PASSWORD=admin123 -v /root/quark-auto-save/config:/app/config -v /root/quark-auto-save/media:/media --restart unless-stopped registry.cn-shenzhen.aliyuncs.com/cp0204/quark-auto-save:latest
+<div class="codehilite"><pre><span></span><code><span class="c1">//原版</span>
+<span class="err">docker</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="mi">-</span><span class="err">d</span><span class="w"> </span><span class="mi">--</span><span class="kc">na</span><span class="err">me</span><span class="w"> </span><span class="err">quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span><span class="w"> </span><span class="mi">-</span><span class="err">p</span><span class="w"> </span><span class="mi">5006</span><span class="p">:</span><span class="mi">5005</span><span class="w"> </span><span class="mf">-e</span><span class="w"> </span><span class="err">WEBUI_USERNAME=admi</span><span class="kc">n</span><span class="w"> </span><span class="mf">-e</span><span class="w"> </span><span class="err">WEBUI_PASSWORD=admi</span><span class="kc">n</span><span class="mi">123</span><span class="w"> </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save/co</span><span class="kc">nf</span><span class="err">ig</span><span class="p">:</span><span class="err">/app/co</span><span class="kc">nf</span><span class="err">ig</span><span class="w"> </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save/media</span><span class="p">:</span><span class="err">/media</span><span class="w"> </span><span class="mi">--</span><span class="err">res</span><span class="kc">tart</span><span class="w"> </span><span class="err">u</span><span class="kc">nless</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">opped</span><span class="w"> </span><span class="err">regis</span><span class="kc">tr</span><span class="err">y.c</span><span class="kc">n</span><span class="mi">-</span><span class="err">she</span><span class="kc">n</span><span class="err">zhe</span><span class="kc">n</span><span class="err">.aliyu</span><span class="kc">n</span><span class="err">cs.com/cp</span><span class="mi">0204</span><span class="err">/quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span><span class="p">:</span><span class="err">la</span><span class="kc">test</span>
 
-//二开版本
-docker run -d --name quark-auto-save-x -p 5005:5005 -v /root/quark-auto-save-x/config:/app/config -v /root:/media --restart unless-stopped x1ao4/quark-auto-save-x:latest
+<span class="c1">//二开版本</span>
+<span class="err">docker</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="mi">-</span><span class="err">d</span><span class="w"> </span><span class="mi">--</span><span class="kc">na</span><span class="err">me</span><span class="w"> </span><span class="err">quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span><span class="mi">-</span><span class="err">x</span><span class="w"> </span><span class="mi">-</span><span class="err">p</span><span class="w"> </span><span class="mi">5005</span><span class="p">:</span><span class="mi">5005</span><span class="w"> </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span><span class="mi">-</span><span class="err">x/co</span><span class="kc">nf</span><span class="err">ig</span><span class="p">:</span><span class="err">/app/co</span><span class="kc">nf</span><span class="err">ig</span><span class="w"> </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="p">:</span><span class="err">/media</span><span class="w"> </span><span class="mi">--</span><span class="err">res</span><span class="kc">tart</span><span class="w"> </span><span class="err">u</span><span class="kc">nless</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">opped</span><span class="w"> </span><span class="err">x</span><span class="mi">1</span><span class="err">ao</span><span class="mi">4</span><span class="err">/quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span><span class="mi">-</span><span class="err">x</span><span class="p">:</span><span class="err">la</span><span class="kc">test</span>
 
-//docker-compose -二开
-services:
-  quark-auto-save-x:
-    image: x1ao4/quark-auto-save-x:latest
-    container_name: quark-auto-save-x
-    ports:
-      - 5005:5005
-    volumes:
-      - /data/service/quark-auto-save-x/config:/app/config
-      - /data/service/quark-auto-save-x/media:/media # 可选，插件 alist_strm_gen 生成 strm 使用
-    restart: unless-stopped
-</code></pre>
+<span class="c1">//docker-compose -二开</span>
+<span class="err">services</span><span class="p">:</span>
+<span class="w">  </span><span class="err">quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span><span class="mi">-</span><span class="err">x</span><span class="p">:</span>
+<span class="w">    </span><span class="err">image</span><span class="p">:</span><span class="w"> </span><span class="err">x</span><span class="mi">1</span><span class="err">ao</span><span class="mi">4</span><span class="err">/quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span><span class="mi">-</span><span class="err">x</span><span class="p">:</span><span class="err">la</span><span class="kc">test</span>
+<span class="w">    </span><span class="err">co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ner</span><span class="err">_</span><span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="err">quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span><span class="mi">-</span><span class="err">x</span>
+<span class="w">    </span><span class="err">por</span><span class="kc">ts</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="mi">5005</span><span class="p">:</span><span class="mi">5005</span>
+<span class="w">    </span><span class="err">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span><span class="mi">-</span><span class="err">x/co</span><span class="kc">nf</span><span class="err">ig</span><span class="p">:</span><span class="err">/app/co</span><span class="kc">nf</span><span class="err">ig</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span><span class="mi">-</span><span class="err">x/media</span><span class="p">:</span><span class="err">/media</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">可选，插件</span><span class="w"> </span><span class="err">alis</span><span class="kc">t</span><span class="err">_s</span><span class="kc">tr</span><span class="err">m_ge</span><span class="kc">n</span><span class="w"> </span><span class="err">生成</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">m</span><span class="w"> </span><span class="err">使用</span>
+<span class="w">    </span><span class="err">res</span><span class="kc">tart</span><span class="p">:</span><span class="w"> </span><span class="err">u</span><span class="kc">nless</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">opped</span>
+</code></pre></div>
 
 <h2 id="3httpyourhost5005">3、管理地址：<a href="http://yourhost:5005/">http://yourhost:5005</a></h2>
-<pre class="codehilite"><code class="language-json">可进入映射的配置文件中查看用户名密码。quark_config.json中
-&quot;webui&quot;: {
-    &quot;username&quot;: &quot;admin&quot;,
-    &quot;password&quot;: &quot;admin&quot;
-  },
-账号：admin
-密码：admin123
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">可进入映射的配置文件中查看用户名密码。quark_co</span><span class="kc">nf</span><span class="err">ig.jso</span><span class="kc">n</span><span class="err">中</span>
+<span class="nt">&quot;webui&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;username&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;password&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="err">账号：admi</span><span class="kc">n</span>
+<span class="err">密码：admi</span><span class="kc">n</span><span class="mi">123</span>
+</code></pre></div>
 
 <h3 id="_2">一键更新</h3>
-<pre class="codehilite"><code class="language-json">docker run --rm -v /var/run/docker.sock:/var/run/docker.sock containrrr/watchtower -cR quark-auto-save
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">docker</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="mi">--</span><span class="err">rm</span><span class="w"> </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/var/ru</span><span class="kc">n</span><span class="err">/docker.sock</span><span class="p">:</span><span class="err">/var/ru</span><span class="kc">n</span><span class="err">/docker.sock</span><span class="w"> </span><span class="err">co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">nrrr</span><span class="err">/wa</span><span class="kc">t</span><span class="err">ch</span><span class="kc">t</span><span class="err">ower</span><span class="w"> </span><span class="mi">-</span><span class="err">cR</span><span class="w"> </span><span class="err">quark</span><span class="mi">-</span><span class="err">au</span><span class="kc">t</span><span class="err">o</span><span class="mi">-</span><span class="err">save</span>
+</code></pre></div>
 
 <h3 id="_3">配置</h3>
-<pre class="codehilite"><code class="language-json">打开夸克；获取cookie
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">打开夸克；获取cookie</span>
+</code></pre></div>
 
 <h1 id="openlist">二、openList部署</h1>
 <h2 id="1_1">1、官方文档</h2>
-<pre class="codehilite"><code class="language-json">https://doc.oplist.org.cn/ecosystem
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//doc.oplist.org.cn/ecosystem</span>
+</code></pre></div>
 
 <h2 id="2_1">2、下载地址</h2>
-<pre class="codehilite"><code class="language-json">docker run -d --restart=unless-stopped -v /root/openlist:/opt/openlist/data -p 5244:5244 -e PUID=0 -e PGID=0 -e UMASK=022 --name=&quot;openlist&quot; openlistteam/openlist:latest
+<div class="codehilite"><pre><span></span><code><span class="err">docker</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="mi">-</span><span class="err">d</span><span class="w"> </span><span class="mi">--</span><span class="err">res</span><span class="kc">tart</span><span class="err">=u</span><span class="kc">nless</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">opped</span><span class="w"> </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/ope</span><span class="kc">nl</span><span class="err">is</span><span class="kc">t</span><span class="p">:</span><span class="err">/op</span><span class="kc">t</span><span class="err">/ope</span><span class="kc">nl</span><span class="err">is</span><span class="kc">t</span><span class="err">/da</span><span class="kc">ta</span><span class="w"> </span><span class="mi">-</span><span class="err">p</span><span class="w"> </span><span class="mi">5244</span><span class="p">:</span><span class="mi">5244</span><span class="w"> </span><span class="mf">-e</span><span class="w"> </span><span class="err">PUID=</span><span class="mi">0</span><span class="w"> </span><span class="mf">-e</span><span class="w"> </span><span class="err">PGID=</span><span class="mi">0</span><span class="w"> </span><span class="mf">-e</span><span class="w"> </span><span class="err">UMASK=</span><span class="mi">022</span><span class="w"> </span><span class="mi">--</span><span class="kc">na</span><span class="err">me=</span><span class="s2">&quot;openlist&quot;</span><span class="w"> </span><span class="err">ope</span><span class="kc">nl</span><span class="err">is</span><span class="kc">ttea</span><span class="err">m/ope</span><span class="kc">nl</span><span class="err">is</span><span class="kc">t</span><span class="p">:</span><span class="err">la</span><span class="kc">test</span>
 
 
-# docker-compose.yml
-services:
-  openlist:
-    image: openlistteam/openlist:latest
-    container_name: openlist
-    user: 0:0 # Please replace `0:0` with the actual user ID and group ID you want to use to run OpenList.
-    volumes:
-      - /data/service/openList/data:/opt/openlist/data
-    ports:
-      - 5244:5244
-    environment:
-      - UMASK=022
-    restart: unless-stopped
-</code></pre>
+<span class="err">#</span><span class="w"> </span><span class="err">docker</span><span class="mi">-</span><span class="err">compose.yml</span>
+<span class="err">services</span><span class="p">:</span>
+<span class="w">  </span><span class="err">ope</span><span class="kc">nl</span><span class="err">is</span><span class="kc">t</span><span class="p">:</span>
+<span class="w">    </span><span class="err">image</span><span class="p">:</span><span class="w"> </span><span class="err">ope</span><span class="kc">nl</span><span class="err">is</span><span class="kc">ttea</span><span class="err">m/ope</span><span class="kc">nl</span><span class="err">is</span><span class="kc">t</span><span class="p">:</span><span class="err">la</span><span class="kc">test</span>
+<span class="w">    </span><span class="err">co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ner</span><span class="err">_</span><span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="err">ope</span><span class="kc">nl</span><span class="err">is</span><span class="kc">t</span>
+<span class="w">    </span><span class="err">user</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="mi">0</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">Please</span><span class="w"> </span><span class="err">replace</span><span class="w"> </span><span class="err">`</span><span class="mi">0</span><span class="p">:</span><span class="mi">0</span><span class="err">`</span><span class="w"> </span><span class="err">wi</span><span class="kc">t</span><span class="err">h</span><span class="w"> </span><span class="kc">t</span><span class="err">he</span><span class="w"> </span><span class="err">ac</span><span class="kc">tual</span><span class="w"> </span><span class="err">user</span><span class="w"> </span><span class="err">ID</span><span class="w"> </span><span class="err">a</span><span class="kc">n</span><span class="err">d</span><span class="w"> </span><span class="err">group</span><span class="w"> </span><span class="err">ID</span><span class="w"> </span><span class="err">you</span><span class="w"> </span><span class="err">wa</span><span class="kc">nt</span><span class="w"> </span><span class="kc">t</span><span class="err">o</span><span class="w"> </span><span class="err">use</span><span class="w"> </span><span class="kc">t</span><span class="err">o</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="err">Ope</span><span class="kc">n</span><span class="err">Lis</span><span class="kc">t</span><span class="err">.</span>
+<span class="w">    </span><span class="err">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/ope</span><span class="kc">n</span><span class="err">Lis</span><span class="kc">t</span><span class="err">/da</span><span class="kc">ta</span><span class="p">:</span><span class="err">/op</span><span class="kc">t</span><span class="err">/ope</span><span class="kc">nl</span><span class="err">is</span><span class="kc">t</span><span class="err">/da</span><span class="kc">ta</span>
+<span class="w">    </span><span class="err">por</span><span class="kc">ts</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="mi">5244</span><span class="p">:</span><span class="mi">5244</span>
+<span class="w">    </span><span class="err">e</span><span class="kc">n</span><span class="err">viro</span><span class="kc">n</span><span class="err">me</span><span class="kc">nt</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">UMASK=</span><span class="mi">022</span>
+<span class="w">    </span><span class="err">res</span><span class="kc">tart</span><span class="p">:</span><span class="w"> </span><span class="err">u</span><span class="kc">nless</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">opped</span>
+</code></pre></div>
 
 <h2 id="3">3、运行</h2>
 <h5 id="1_2">1、解压文件并进入文件夹；</h5>
@@ -201,165 +206,165 @@ services:
 <h5 id="3_1">3.重新设置账号密码。</h5>
 <h2 id="4-">4、添加云盘-存储</h2>
 <h2 id="5">5、设置开启自启脚本</h2>
-<pre class="codehilite"><code class="language-json">Set ws = CreateObject(&quot;Wscript.Shell&quot;) 
-ws.run &quot;cmd /c .\alist.exe server&quot;,vbhide
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">Se</span><span class="kc">t</span><span class="w"> </span><span class="err">ws</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">Crea</span><span class="kc">te</span><span class="err">Objec</span><span class="kc">t</span><span class="err">(</span><span class="s2">&quot;Wscript.Shell&quot;</span><span class="err">)</span><span class="w"> </span>
+<span class="err">ws.ru</span><span class="kc">n</span><span class="w"> </span><span class="s2">&quot;cmd /c .\alist.exe server&quot;</span><span class="p">,</span><span class="err">vbhide</span>
+</code></pre></div>
 
 <p>创建快捷方式.vbs</p>
 <h5 id="winrshellstartupvbs">win+R输入shell:startup，将快捷方式.vbs放进去</h5>
 <h2 id="6potplayeralist">6、PotPlayer挂载Alist</h2>
 <p>在Alist-管理-用户-编辑-开启WebDav权限</p>
-<pre class="codehilite"><code class="language-json">WEBDAV
+<div class="codehilite"><pre><span></span><code><span class="err">WEBDAV</span>
 
-127.0.0.1/dav 5244
+<span class="mf">127.0.0.1</span><span class="err">/dav</span><span class="w"> </span><span class="mi">5244</span>
 
-admin
+<span class="err">admi</span><span class="kc">n</span>
 
-admin123
-</code></pre>
+<span class="err">admi</span><span class="kc">n</span><span class="mi">123</span>
+</code></pre></div>
 
 <h1 id="sub-store">三、部署sub-store</h1>
 <h2 id="1_3">1、地址</h2>
-<pre class="codehilite"><code class="language-json">https://github.com/sub-store-org/Sub-Store
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//github.com/sub-store-org/Sub-Store</span>
+</code></pre></div>
 
 <h2 id="2_2">2、容器地址</h2>
-<pre class="codehilite"><code class="language-json">docker run -it -d \
---restart=always \
--e &quot;SUB_STORE_CRON=55 23 * * *&quot; \
--e SUB_STORE_FRONTEND_BACKEND_PATH=/taec2VmpMcQewBEcNHfh \
--p 3001:3001 \
--v /root/substore:/opt/app/data \
---name sub-store \
-xream/sub-store
+<div class="codehilite"><pre><span></span><code><span class="err">docker</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="mi">-</span><span class="err">i</span><span class="kc">t</span><span class="w"> </span><span class="mi">-</span><span class="err">d</span><span class="w"> </span><span class="err">\</span>
+<span class="mi">--</span><span class="err">res</span><span class="kc">tart</span><span class="err">=always</span><span class="w"> </span><span class="err">\</span>
+<span class="mf">-e</span><span class="w"> </span><span class="s2">&quot;SUB_STORE_CRON=55 23 * * *&quot;</span><span class="w"> </span><span class="err">\</span>
+<span class="mf">-e</span><span class="w"> </span><span class="err">SUB_STORE_FRONTEND_BACKEND_PATH=/</span><span class="kc">tae</span><span class="err">c</span><span class="mi">2</span><span class="err">VmpMcQewBEcNH</span><span class="kc">f</span><span class="err">h</span><span class="w"> </span><span class="err">\</span>
+<span class="mi">-</span><span class="err">p</span><span class="w"> </span><span class="mi">3001</span><span class="p">:</span><span class="mi">3001</span><span class="w"> </span><span class="err">\</span>
+<span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/subs</span><span class="kc">t</span><span class="err">ore</span><span class="p">:</span><span class="err">/op</span><span class="kc">t</span><span class="err">/app/da</span><span class="kc">ta</span><span class="w"> </span><span class="err">\</span>
+<span class="mi">--</span><span class="kc">na</span><span class="err">me</span><span class="w"> </span><span class="err">sub</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">ore</span><span class="w"> </span><span class="err">\</span>
+<span class="err">xream/sub</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">ore</span>
 
-docker run -it -d --restart=always -e &quot;SUB_STORE_BACKEND_SYNC_CRON=55 23 * * *&quot; -e SUB_STORE_FRONTEND_BACKEND_PATH=/taec2VmpMcQewBEcNHfh -p 127.0.0.1:3001:3001 -v /root/sub-store-data:/opt/app/data --name sub-store xream/sub-store:http-meta
-
-
-
-services:
-  sub-store:
-    stdin_open: true
-    tty: true
-    restart: always
-    environment:
-      - SUB_STORE_BACKEND_SYNC_CRON=55 23 * * *
-      - SUB_STORE_FRONTEND_BACKEND_PATH=/taec2VmpMcQewBEcNHfh
-    ports:
-      - 3001:3001
-    volumes:
-      - /data/service/sub-store-data:/opt/app/data
-    container_name: sub-store
-    image: xream/sub-store:http-meta
-networks: {}
+<span class="err">docker</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="mi">-</span><span class="err">i</span><span class="kc">t</span><span class="w"> </span><span class="mi">-</span><span class="err">d</span><span class="w"> </span><span class="mi">--</span><span class="err">res</span><span class="kc">tart</span><span class="err">=always</span><span class="w"> </span><span class="mf">-e</span><span class="w"> </span><span class="s2">&quot;SUB_STORE_BACKEND_SYNC_CRON=55 23 * * *&quot;</span><span class="w"> </span><span class="mf">-e</span><span class="w"> </span><span class="err">SUB_STORE_FRONTEND_BACKEND_PATH=/</span><span class="kc">tae</span><span class="err">c</span><span class="mi">2</span><span class="err">VmpMcQewBEcNH</span><span class="kc">f</span><span class="err">h </span><span class="mi">-</span><span class="err">p</span><span class="w"> </span><span class="mf">127.0.0.1</span><span class="p">:</span><span class="mi">3001</span><span class="p">:</span><span class="mi">3001</span><span class="w"> </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/sub</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">ore</span><span class="mi">-</span><span class="err">da</span><span class="kc">ta</span><span class="p">:</span><span class="err">/op</span><span class="kc">t</span><span class="err">/app/da</span><span class="kc">ta</span><span class="w"> </span><span class="mi">--</span><span class="kc">na</span><span class="err">me</span><span class="w"> </span><span class="err">sub</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">ore</span><span class="w"> </span><span class="err">xream/sub</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">ore</span><span class="p">:</span><span class="err">h</span><span class="kc">tt</span><span class="err">p</span><span class="mi">-</span><span class="err">me</span><span class="kc">ta</span>
 
 
 
-http://123.57.14.102:3001?api=http://123.57.14.102:3001/taec2VmpMcQewBEcNHfh
-</code></pre>
+<span class="err">services</span><span class="p">:</span>
+<span class="w">  </span><span class="err">sub</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">ore</span><span class="p">:</span>
+<span class="w">    </span><span class="err">s</span><span class="kc">t</span><span class="err">di</span><span class="kc">n</span><span class="err">_ope</span><span class="kc">n</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="kc">tt</span><span class="err">y</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="err">res</span><span class="kc">tart</span><span class="p">:</span><span class="w"> </span><span class="err">always</span>
+<span class="w">    </span><span class="err">e</span><span class="kc">n</span><span class="err">viro</span><span class="kc">n</span><span class="err">me</span><span class="kc">nt</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">SUB_STORE_BACKEND_SYNC_CRON=</span><span class="mi">55</span><span class="w"> </span><span class="mi">23</span><span class="w"> </span><span class="err">*</span><span class="w"> </span><span class="err">*</span><span class="w"> </span><span class="err">*</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">SUB_STORE_FRONTEND_BACKEND_PATH=/</span><span class="kc">tae</span><span class="err">c</span><span class="mi">2</span><span class="err">VmpMcQewBEcNH</span><span class="kc">f</span><span class="err">h</span>
+<span class="w">    </span><span class="err">por</span><span class="kc">ts</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="mi">3001</span><span class="p">:</span><span class="mi">3001</span>
+<span class="w">    </span><span class="err">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/sub</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">ore</span><span class="mi">-</span><span class="err">da</span><span class="kc">ta</span><span class="p">:</span><span class="err">/op</span><span class="kc">t</span><span class="err">/app/da</span><span class="kc">ta</span>
+<span class="w">    </span><span class="err">co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ner</span><span class="err">_</span><span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="err">sub</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">ore</span>
+<span class="w">    </span><span class="err">image</span><span class="p">:</span><span class="w"> </span><span class="err">xream/sub</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">ore</span><span class="p">:</span><span class="err">h</span><span class="kc">tt</span><span class="err">p</span><span class="mi">-</span><span class="err">me</span><span class="kc">ta</span>
+<span class="kc">net</span><span class="err">works</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+
+
+
+<span class="err">h</span><span class="kc">tt</span><span class="err">p</span><span class="p">:</span><span class="c1">//123.57.14.102:3001?api=http://123.57.14.102:3001/taec2VmpMcQewBEcNHfh</span>
+</code></pre></div>
 
 <h2 id="3_2">3、配置</h2>
 <p>a.将订阅添加到远程订阅中、然后将所有单个订阅组合成一个新的订阅，可选择节点去重。</p>
 <p>b.文件覆写clash。文件中选择Mihomo配置，选择组合订阅名称，脚本操作选择连接。</p>
-<pre class="codehilite"><code>https://proxy.api.030101.xyz/https://raw.githubusercontent.com/mihomo-party-org/override-hub/refs/heads/main/yaml/ACL4SSR_Online_Full_WithIcon.yaml
-</code></pre>
+<div class="codehilite"><pre><span></span><code>https://proxy.api.030101.xyz/https://raw.githubusercontent.com/mihomo-party-org/override-hub/refs/heads/main/yaml/ACL4SSR_Online_Full_WithIcon.yaml
+</code></pre></div>
 
 <h3 id="_4">节点测速脚本</h3>
-<pre class="codehilite"><code class="language-json">链接
-https://raw.githubusercontent.com/xream/scripts/main/surge/modules/sub-store-scripts/check/http_meta_availability.js#cache=true&amp;concurrency=10&amp;http_meta_host=127.0.0.1&amp;http_meta_port=9876&amp;http_meta_protocol=http&amp;http_meta_proxy_timeout=10000&amp;http_meta_start_delay=3000&amp;keep_incompatible=true&amp;retries=1&amp;retry_delay=1000&amp;show_latency=true&amp;status=204&amp;timeout=1000&amp;url=http%3A%2F%2Fconnectivitycheck.platform.hicloud.com%2Fgenerate_204
+<div class="codehilite"><pre><span></span><code><span class="err">链接</span>
+<span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//raw.githubusercontent.com/xream/scripts/main/surge/modules/sub-store-scripts/check/http_meta_availability.js#cache=true&amp;concurrency=10&amp;http_meta_host=127.0.0.1&amp;http_meta_port=9876&amp;http_meta_protocol=http&amp;http_meta_proxy_timeout=10000&amp;http_meta_start_delay=3000&amp;keep_incompatible=true&amp;retries=1&amp;retry_delay=1000&amp;show_latency=true&amp;status=204&amp;timeout=1000&amp;url=http%3A%2F%2Fconnectivitycheck.platform.hicloud.com%2Fgenerate_204</span>
 
-cache=true为开启缓存
-</code></pre>
+<span class="err">cache=</span><span class="kc">true</span><span class="err">为开启缓存</span>
+</code></pre></div>
 
 <h3 id="_5">节点排序脚本</h3>
-<pre class="codehilite"><code class="language-json">function operator(proxies) {
-  const withLatency = proxies.filter(p =&gt; p._latency !== undefined)
-  const withoutLatency = proxies.filter(p =&gt; p._latency === undefined)
+<div class="codehilite"><pre><span></span><code><span class="kc">fun</span><span class="err">c</span><span class="kc">t</span><span class="err">io</span><span class="kc">n</span><span class="w"> </span><span class="err">opera</span><span class="kc">t</span><span class="err">or(proxies)</span><span class="w"> </span><span class="p">{</span>
+<span class="err"> </span><span class="w"> </span><span class="err">co</span><span class="kc">nst</span><span class="w"> </span><span class="err">wi</span><span class="kc">t</span><span class="err">hLa</span><span class="kc">ten</span><span class="err">cy</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">proxies.</span><span class="kc">f</span><span class="err">il</span><span class="kc">ter</span><span class="err">(p</span><span class="w"> </span><span class="err">=&gt;</span><span class="w"> </span><span class="err">p._la</span><span class="kc">ten</span><span class="err">cy</span><span class="w"> </span><span class="err">!==</span><span class="w"> </span><span class="err">u</span><span class="kc">n</span><span class="err">de</span><span class="kc">f</span><span class="err">i</span><span class="kc">ne</span><span class="err">d)</span>
+<span class="err"> </span><span class="w"> </span><span class="err">co</span><span class="kc">nst</span><span class="w"> </span><span class="err">wi</span><span class="kc">t</span><span class="err">hou</span><span class="kc">t</span><span class="err">La</span><span class="kc">ten</span><span class="err">cy</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="err">proxies.</span><span class="kc">f</span><span class="err">il</span><span class="kc">ter</span><span class="err">(p</span><span class="w"> </span><span class="err">=&gt;</span><span class="w"> </span><span class="err">p._la</span><span class="kc">ten</span><span class="err">cy</span><span class="w"> </span><span class="err">===</span><span class="w"> </span><span class="err">u</span><span class="kc">n</span><span class="err">de</span><span class="kc">f</span><span class="err">i</span><span class="kc">ne</span><span class="err">d)</span>
 
-  withLatency.sort((a, b) =&gt; Number(a._latency) - Number(b._latency))
+<span class="err"> </span><span class="w"> </span><span class="err">wi</span><span class="kc">t</span><span class="err">hLa</span><span class="kc">ten</span><span class="err">cy.sor</span><span class="kc">t</span><span class="err">((a</span><span class="p">,</span><span class="w"> </span><span class="err">b)</span><span class="w"> </span><span class="err">=&gt;</span><span class="w"> </span><span class="err">Number(a._la</span><span class="kc">ten</span><span class="err">cy)</span><span class="w"> </span><span class="mi">-</span><span class="w"> </span><span class="err">Number(b._la</span><span class="kc">ten</span><span class="err">cy))</span>
 
-  return [...withLatency, ...withoutLatency]
-}
-</code></pre>
+<span class="err"> </span><span class="w"> </span><span class="err">re</span><span class="kc">turn</span><span class="w"> </span><span class="p">[</span><span class="err">...wi</span><span class="kc">t</span><span class="err">hLa</span><span class="kc">ten</span><span class="err">cy</span><span class="p">,</span><span class="w"> </span><span class="err">...wi</span><span class="kc">t</span><span class="err">hou</span><span class="kc">t</span><span class="err">La</span><span class="kc">ten</span><span class="err">cy</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
 
 <h3 id="_6">节点筛选脚本</h3>
-<pre class="codehilite"><code class="language-json">function operator(proxies) {
-  const topn = 30; // 你想筛选前 多少 个节点
+<div class="codehilite"><pre><span></span><code><span class="kc">fun</span><span class="err">c</span><span class="kc">t</span><span class="err">io</span><span class="kc">n</span><span class="w"> </span><span class="err">opera</span><span class="kc">t</span><span class="err">or(proxies)</span><span class="w"> </span><span class="p">{</span>
+<span class="err"> </span><span class="w"> </span><span class="err">co</span><span class="kc">nst</span><span class="w"> </span><span class="kc">t</span><span class="err">op</span><span class="kc">n</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="mi">30</span><span class="err">;</span><span class="w"> </span><span class="c1">// 你想筛选前 多少 个节点</span>
 
-  return proxies.slice(0, topn);
-}
-</code></pre>
+<span class="err"> </span><span class="w"> </span><span class="err">re</span><span class="kc">turn</span><span class="w"> </span><span class="err">proxies.slice(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kc">t</span><span class="err">op</span><span class="kc">n</span><span class="err">);</span>
+<span class="p">}</span>
+</code></pre></div>
 
 <h1 id="subconverter-rs-">四、部署subconverter-rs--有问题</h1>
-<pre class="codehilite"><code>https://leafy-frangollo-61d72d.netlify.app/links        ----老王的订阅获取点
-</code></pre>
+<div class="codehilite"><pre><span></span><code>https://leafy-frangollo-61d72d.netlify.app/links        ----老王的订阅获取点
+</code></pre></div>
 
 <h2 id="1_4">1、地址</h2>
-<pre class="codehilite"><code class="language-json">https://github.com/lonelam/subconverter-rs
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//github.com/lonelam/subconverter-rs</span>
+</code></pre></div>
 
 <h2 id="2-rswasm">2、容器地址-一键部署rs/wasm版前后端</h2>
-<pre class="codehilite"><code class="language-json">curl -sSL https://raw.githubusercontent.com/lonelam/subconverter-rs/main/scripts/setup_and_run_subconverter.sh | bash
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">curl</span><span class="w"> </span><span class="mi">-</span><span class="err">sSL</span><span class="w"> </span><span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//raw.githubusercontent.com/lonelam/subconverter-rs/main/scripts/setup_and_run_subconverter.sh | bash</span>
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-json">docker pull lonelam/subconverter-rs
-docker run -d -p 25500:25500 lonelam/subconverter-rs
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">docker</span><span class="w"> </span><span class="err">pull</span><span class="w"> </span><span class="err">lo</span><span class="kc">nela</span><span class="err">m/subco</span><span class="kc">n</span><span class="err">ver</span><span class="kc">ter</span><span class="mi">-</span><span class="err">rs</span>
+<span class="err">docker</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="mi">-</span><span class="err">d</span><span class="w"> </span><span class="mi">-</span><span class="err">p</span><span class="w"> </span><span class="mi">25500</span><span class="p">:</span><span class="mi">25500</span><span class="w"> </span><span class="err">lo</span><span class="kc">nela</span><span class="err">m/subco</span><span class="kc">n</span><span class="err">ver</span><span class="kc">ter</span><span class="mi">-</span><span class="err">rs</span>
+</code></pre></div>
 
 <h1 id="v2raya">五、部署V2rayA</h1>
 <h2 id="1_5">1、地址</h2>
-<pre class="codehilite"><code class="language-json">https://v2raya.org/docs/prologue/installation/docker/
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//v2raya.org/docs/prologue/installation/docker/</span>
+</code></pre></div>
 
 <h2 id="2_3">2、容器地址</h2>
-<pre class="codehilite"><code class="language-json">docker run -d \
-  --name v2raya \
-  --restart always \
-  -e V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray \
-  -e V2RAYA_LOG_FILE=/tmp/v2raya.log \
-  -p 2017:2017 \
-  -p 20170-20172:20170-20172 \
-  -v /data/service/v2ray/v2raya:/etc/v2raya \
-  mzz2017/v2raya
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">docker</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="mi">-</span><span class="err">d</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">--</span><span class="kc">na</span><span class="err">me</span><span class="w"> </span><span class="err">v</span><span class="mi">2</span><span class="err">raya</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">--</span><span class="err">res</span><span class="kc">tart</span><span class="w"> </span><span class="err">always</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mf">-e</span><span class="w"> </span><span class="err">V</span><span class="mi">2</span><span class="err">RAYA_V</span><span class="mi">2</span><span class="err">RAY_BIN=/usr/local/bi</span><span class="kc">n</span><span class="err">/v</span><span class="mi">2</span><span class="err">ray</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mf">-e</span><span class="w"> </span><span class="err">V</span><span class="mi">2</span><span class="err">RAYA_LOG_FILE=/</span><span class="kc">t</span><span class="err">mp/v</span><span class="mi">2</span><span class="err">raya.log</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">-</span><span class="err">p</span><span class="w"> </span><span class="mi">2017</span><span class="p">:</span><span class="mi">2017</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">-</span><span class="err">p</span><span class="w"> </span><span class="mi">20170-20172</span><span class="p">:</span><span class="mi">20170-20172</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/v</span><span class="mi">2</span><span class="err">ray/v</span><span class="mi">2</span><span class="err">raya</span><span class="p">:</span><span class="err">/e</span><span class="kc">t</span><span class="err">c/v</span><span class="mi">2</span><span class="err">raya</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="err">mzz</span><span class="mi">2017</span><span class="err">/v</span><span class="mi">2</span><span class="err">raya</span>
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-json">version: '3.8' 
-services:
-  v2raya:
-    image: mzz2017/v2raya
-    restart: always
-    container_name: v2raya
-    network_mode: host 
-    privileged: true
-    environment:
-      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
-      - V2RAYA_LOG_FILE=/tmp/v2raya.log
-    cap_add:  
-      - NET_ADMIN
-      - SYS_MODULE
-    ports:
-      - &quot;2017:2017&quot;
-      - 20170-20172:20170-20172
-    volumes:
-      - /data/service/v2ray:/etc/v2raya
+<div class="codehilite"><pre><span></span><code><span class="err">versio</span><span class="kc">n</span><span class="p">:</span><span class="w"> </span><span class="err">&#39;</span><span class="mf">3.8</span><span class="err">&#39;</span><span class="w"> </span>
+<span class="err">services</span><span class="p">:</span>
+<span class="w">  </span><span class="err">v</span><span class="mi">2</span><span class="err">raya</span><span class="p">:</span>
+<span class="w">    </span><span class="err">image</span><span class="p">:</span><span class="w"> </span><span class="err">mzz</span><span class="mi">2017</span><span class="err">/v</span><span class="mi">2</span><span class="err">raya</span>
+<span class="w">    </span><span class="err">res</span><span class="kc">tart</span><span class="p">:</span><span class="w"> </span><span class="err">always</span>
+<span class="w">    </span><span class="err">co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ner</span><span class="err">_</span><span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="err">v</span><span class="mi">2</span><span class="err">raya</span>
+<span class="w">    </span><span class="kc">net</span><span class="err">work_mode</span><span class="p">:</span><span class="w"> </span><span class="err">hos</span><span class="kc">t</span><span class="w"> </span>
+<span class="w">    </span><span class="err">privileged</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="err">e</span><span class="kc">n</span><span class="err">viro</span><span class="kc">n</span><span class="err">me</span><span class="kc">nt</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">V</span><span class="mi">2</span><span class="err">RAYA_V</span><span class="mi">2</span><span class="err">RAY_BIN=/usr/local/bi</span><span class="kc">n</span><span class="err">/v</span><span class="mi">2</span><span class="err">ray</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">V</span><span class="mi">2</span><span class="err">RAYA_LOG_FILE=/</span><span class="kc">t</span><span class="err">mp/v</span><span class="mi">2</span><span class="err">raya.log</span>
+<span class="w">    </span><span class="err">cap_add</span><span class="p">:</span><span class="w">  </span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">NET_ADMIN</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">SYS_MODULE</span>
+<span class="w">    </span><span class="err">por</span><span class="kc">ts</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="s2">&quot;2017:2017&quot;</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="mi">20170-20172</span><span class="p">:</span><span class="mi">20170-20172</span>
+<span class="w">    </span><span class="err">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/v</span><span class="mi">2</span><span class="err">ray</span><span class="p">:</span><span class="err">/e</span><span class="kc">t</span><span class="err">c/v</span><span class="mi">2</span><span class="err">raya</span>
 
 
 
-version: &quot;3&quot;
-services:
-  v2raya:
-    image: mzz2017/v2raya
-    container_name: v2raya
-    restart: always
-    environment:
-      - V2RAYA_V2RAY_BIN=/usr/local/bin/v2ray
-      - V2RAYA_LOG_FILE=/tmp/v2raya.log
-    ports:
-      - 2017:2017
-      - 20170-20172:20170-20172
-    volumes:
-      - /data/service/v2ray/v2raya:/etc/v2raya
-</code></pre>
+<span class="err">versio</span><span class="kc">n</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3&quot;</span>
+<span class="err">services</span><span class="p">:</span>
+<span class="w">  </span><span class="err">v</span><span class="mi">2</span><span class="err">raya</span><span class="p">:</span>
+<span class="w">    </span><span class="err">image</span><span class="p">:</span><span class="w"> </span><span class="err">mzz</span><span class="mi">2017</span><span class="err">/v</span><span class="mi">2</span><span class="err">raya</span>
+<span class="w">    </span><span class="err">co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ner</span><span class="err">_</span><span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="err">v</span><span class="mi">2</span><span class="err">raya</span>
+<span class="w">    </span><span class="err">res</span><span class="kc">tart</span><span class="p">:</span><span class="w"> </span><span class="err">always</span>
+<span class="w">    </span><span class="err">e</span><span class="kc">n</span><span class="err">viro</span><span class="kc">n</span><span class="err">me</span><span class="kc">nt</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">V</span><span class="mi">2</span><span class="err">RAYA_V</span><span class="mi">2</span><span class="err">RAY_BIN=/usr/local/bi</span><span class="kc">n</span><span class="err">/v</span><span class="mi">2</span><span class="err">ray</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">V</span><span class="mi">2</span><span class="err">RAYA_LOG_FILE=/</span><span class="kc">t</span><span class="err">mp/v</span><span class="mi">2</span><span class="err">raya.log</span>
+<span class="w">    </span><span class="err">por</span><span class="kc">ts</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="mi">2017</span><span class="p">:</span><span class="mi">2017</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="mi">20170-20172</span><span class="p">:</span><span class="mi">20170-20172</span>
+<span class="w">    </span><span class="err">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/v</span><span class="mi">2</span><span class="err">ray/v</span><span class="mi">2</span><span class="err">raya</span><span class="p">:</span><span class="err">/e</span><span class="kc">t</span><span class="err">c/v</span><span class="mi">2</span><span class="err">raya</span>
+</code></pre></div>
 
 <h2 id="3_3">3、配置</h2>
 <p>a.导入订阅、选择节点。</p>
@@ -367,33 +372,33 @@ services:
 <h2 id="4quark-auto-save-x">4、与quark-auto-save-x协作</h2>
 <h1 id="cloud-saver">六、部署Cloud Saver</h1>
 <h2 id="1_6">1、地址</h2>
-<pre class="codehilite"><code class="language-json">https://github.com/jiangrui1994/CloudSaver
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//github.com/jiangrui1994/CloudSaver</span>
+</code></pre></div>
 
 <h2 id="2_4">2、创建容器</h2>
-<pre class="codehilite"><code class="language-json">docker run -d --name cloudsaver \
-  -p 8008:8008 \
-  -v /root/cloudsaver/data:/app/data \
-  -v /root/cloudsaver/config:/app/config \
-  jiangrui1994/cloudsaver
+<div class="codehilite"><pre><span></span><code><span class="err">docker</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="mi">-</span><span class="err">d</span><span class="w"> </span><span class="mi">--</span><span class="kc">na</span><span class="err">me</span><span class="w"> </span><span class="err">cloudsaver</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">-</span><span class="err">p</span><span class="w"> </span><span class="mi">8008</span><span class="p">:</span><span class="mi">8008</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/cloudsaver/da</span><span class="kc">ta</span><span class="p">:</span><span class="err">/app/da</span><span class="kc">ta</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/cloudsaver/co</span><span class="kc">nf</span><span class="err">ig</span><span class="p">:</span><span class="err">/app/co</span><span class="kc">nf</span><span class="err">ig</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="err">jia</span><span class="kc">n</span><span class="err">grui</span><span class="mi">1994</span><span class="err">/cloudsaver</span>
 
 
-version: &quot;3&quot;
-services:
-  cloudsaver:
-    image: jiangrui1994/cloudsaver:latest
-    container_name: cloud-saver
-    ports:
-      - 8008:8008
-    volumes:
-      - /data/service/cloudsaver/data:/app/data
-      - /data/service/cloudsaver/config:/app/config
-    restart: unless-stopped
-</code></pre>
+<span class="err">versio</span><span class="kc">n</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3&quot;</span>
+<span class="err">services</span><span class="p">:</span>
+<span class="w">  </span><span class="err">cloudsaver</span><span class="p">:</span>
+<span class="w">    </span><span class="err">image</span><span class="p">:</span><span class="w"> </span><span class="err">jia</span><span class="kc">n</span><span class="err">grui</span><span class="mi">1994</span><span class="err">/cloudsaver</span><span class="p">:</span><span class="err">la</span><span class="kc">test</span>
+<span class="w">    </span><span class="err">co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ner</span><span class="err">_</span><span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="err">cloud</span><span class="mi">-</span><span class="err">saver</span>
+<span class="w">    </span><span class="err">por</span><span class="kc">ts</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="mi">8008</span><span class="p">:</span><span class="mi">8008</span>
+<span class="w">    </span><span class="err">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/cloudsaver/da</span><span class="kc">ta</span><span class="p">:</span><span class="err">/app/da</span><span class="kc">ta</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/cloudsaver/co</span><span class="kc">nf</span><span class="err">ig</span><span class="p">:</span><span class="err">/app/co</span><span class="kc">nf</span><span class="err">ig</span>
+<span class="w">    </span><span class="err">res</span><span class="kc">tart</span><span class="p">:</span><span class="w"> </span><span class="err">u</span><span class="kc">nless</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">opped</span>
+</code></pre></div>
 
 <h2 id="3_4">3、配置</h2>
-<pre class="codehilite"><code>https://www.yuque.com/xiaoruihenbangde/ggogn3/ga6gaaiy5fsyw62l?#《CloudSaver部署与使用常见问题》 密码：me16
-</code></pre>
+<div class="codehilite"><pre><span></span><code>https://www.yuque.com/xiaoruihenbangde/ggogn3/ga6gaaiy5fsyw62l?#《CloudSaver部署与使用常见问题》 密码：me16
+</code></pre></div>
 
 <p>首次需要注册，管理员注册码为230713，普通用户注册码为9527。成功后可修改。</p>
 <p>a.进入找到频道配置，赋值json，在项目上设置-批量导入。</p>
@@ -402,25 +407,25 @@ services:
 <p>将IP和服务端口填到quark-auto-save-x上，输入用户名和密码。</p>
 <h1 id="_7">七、一键部署宝塔</h1>
 <h2 id="1_7">1、地址</h2>
-<pre class="codehilite"><code class="language-json">https://www.bt.cn/new/download.html
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//www.bt.cn/new/download.html</span>
+</code></pre></div>
 
 <h2 id="2_5">2、一键部署命令</h2>
-<pre class="codehilite"><code>if [ -f /usr/bin/curl ];then curl -sSO https://download.bt.cn/install/install_panel.sh;else wget -O install_panel.sh https://download.bt.cn/install/install_panel.sh;fi;bash install_panel.sh ed8484bec
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="o">-</span><span class="n">f</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">curl</span><span class="w"> </span><span class="p">];</span><span class="n">then</span><span class="w"> </span><span class="n">curl</span><span class="w"> </span><span class="o">-</span><span class="n">sSO</span><span class="w"> </span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">download</span><span class="o">.</span><span class="n">bt</span><span class="o">.</span><span class="n">cn</span><span class="o">/</span><span class="n">install</span><span class="o">/</span><span class="n">install_panel</span><span class="o">.</span><span class="n">sh</span><span class="p">;</span><span class="k">else</span><span class="w"> </span><span class="n">wget</span><span class="w"> </span><span class="o">-</span><span class="n">O</span><span class="w"> </span><span class="n">install_panel</span><span class="o">.</span><span class="n">sh</span><span class="w"> </span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">download</span><span class="o">.</span><span class="n">bt</span><span class="o">.</span><span class="n">cn</span><span class="o">/</span><span class="n">install</span><span class="o">/</span><span class="n">install_panel</span><span class="o">.</span><span class="n">sh</span><span class="p">;</span><span class="n">fi</span><span class="p">;</span><span class="n">bash</span><span class="w"> </span><span class="n">install_panel</span><span class="o">.</span><span class="n">sh</span><span class="w"> </span><span class="n">ed8484bec</span>
+</code></pre></div>
 
 <h2 id="3_5">3、命令</h2>
 <h3 id="a">a.查看宝塔用户名密码</h3>
-<pre class="codehilite"><code>/etc/init.d/bt default
+<div class="codehilite"><pre><span></span><code>/etc/init.d/bt default
 
 外网ipv4面板地址: https://121.43.199.222:27639/4e71ce57
 内网面板地址:     https://172.21.254.252:27639/4e71ce57
 username: AnRan
 password: ********
-</code></pre>
+</code></pre></div>
 
 <h3 id="b">b.查看宝塔面板</h3>
-<pre class="codehilite"><code>bt
+<div class="codehilite"><pre><span></span><code>bt
 
 ==================================宝塔面板命令行====================================
 (1) 重启面板服务                  (8) 改面板端口                                   |
@@ -439,91 +444,93 @@ password: ********
 (30) 取消访问UA验证               (32) 开启/关闭【80、443】端口访问面板            |
 (0) 取消                                                                           |
 ====================================================================================
-</code></pre>
+</code></pre></div>
 
 <h1 id="smartstrm">八、部署SmartStrm</h1>
 <h1 id="_8"></h1>
-<pre class="codehilite"><code class="language-json">https://github.com/Cp0204/SmartStrm
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="err">h</span><span class="kc">tt</span><span class="err">ps</span><span class="p">:</span><span class="c1">//github.com/Cp0204/SmartStrm</span>
+</code></pre></div>
 
 <h2 id="1_8">1、拉取镜像</h2>
-<pre class="codehilite"><code>docker pull registry.cn-shenzhen.aliyuncs.com/cp0204/quark-auto-save:latest
+<div class="codehilite"><pre><span></span><code><span class="n">docker</span><span class="w"> </span><span class="n">pull</span><span class="w"> </span><span class="n">registry</span><span class="p">.</span><span class="n">cn</span><span class="o">-</span><span class="n">shenzhen</span><span class="p">.</span><span class="n">aliyuncs</span><span class="p">.</span><span class="n">com</span><span class="o">/</span><span class="n">cp0204</span><span class="o">/</span><span class="n">quark</span><span class="o">-</span><span class="n">auto</span><span class="o">-</span><span class="nl">save:</span><span class="n">latest</span>
 
-docker pull x1ao4/quark-auto-save-x:latest
-</code></pre>
+<span class="n">docker</span><span class="w"> </span><span class="n">pull</span><span class="w"> </span><span class="n">x1ao4</span><span class="o">/</span><span class="n">quark</span><span class="o">-</span><span class="n">auto</span><span class="o">-</span><span class="n">save</span><span class="o">-</span><span class="nl">x:</span><span class="n">latest</span>
+</code></pre></div>
 
 <h2 id="2_6">2、启动镜像</h2>
-<pre class="codehilite"><code class="language-json">docker run -d \
-  --name smartstrm \
-  --restart unless-stopped \
-  --network host \
-  -p 8024:8024
-  -v /root/smartstrm/config:/app/config \  # 挂载配置目录
-  -v /root/smartstrm/logs:/app/logs \  # 挂载日志目录，可选
-  -v /root/smartstrm/strm:/strm \  # 挂载 STRM 生成目录
-  -e PORT=8024 \  # 管理端口，可选
-  -e ADMIN_USERNAME=admin \  # 管理用户名
-  -e ADMIN_PASSWORD=admin123 \  # 管理用户密码
-  -e LICENSE= \  # 许可证字符串（如有）
-  cp0204/smartstrm:latest
+<div class="codehilite"><pre><span></span><code><span class="err">docker</span><span class="w"> </span><span class="err">ru</span><span class="kc">n</span><span class="w"> </span><span class="mi">-</span><span class="err">d</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">--</span><span class="kc">na</span><span class="err">me</span><span class="w"> </span><span class="err">smar</span><span class="kc">tstr</span><span class="err">m</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">--</span><span class="err">res</span><span class="kc">tart</span><span class="w"> </span><span class="err">u</span><span class="kc">nless</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">opped</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">--</span><span class="kc">net</span><span class="err">work</span><span class="w"> </span><span class="err">hos</span><span class="kc">t</span><span class="w"> </span><span class="err">\</span>
+<span class="w">  </span><span class="mi">-</span><span class="err">p</span><span class="w"> </span><span class="mi">8024</span><span class="p">:</span><span class="mi">8024</span>
+<span class="w">  </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/smar</span><span class="kc">tstr</span><span class="err">m/co</span><span class="kc">nf</span><span class="err">ig</span><span class="p">:</span><span class="err">/app/co</span><span class="kc">nf</span><span class="err">ig</span><span class="w"> </span><span class="err">\</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="err">挂载配置目录</span>
+<span class="w">  </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/smar</span><span class="kc">tstr</span><span class="err">m/logs</span><span class="p">:</span><span class="err">/app/logs</span><span class="w"> </span><span class="err">\</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="err">挂载日志目录，可选</span>
+<span class="w">  </span><span class="mi">-</span><span class="err">v</span><span class="w"> </span><span class="err">/roo</span><span class="kc">t</span><span class="err">/smar</span><span class="kc">tstr</span><span class="err">m/s</span><span class="kc">tr</span><span class="err">m</span><span class="p">:</span><span class="err">/s</span><span class="kc">tr</span><span class="err">m</span><span class="w"> </span><span class="err">\</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="err">挂载</span><span class="w"> </span><span class="err">STRM</span><span class="w"> </span><span class="err">生成目录</span>
+<span class="w">  </span><span class="mf">-e</span><span class="w"> </span><span class="err">PORT=</span><span class="mi">8024</span><span class="w"> </span><span class="err">\</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="err">管理端口，可选</span>
+<span class="w">  </span><span class="mf">-e</span><span class="w"> </span><span class="err">ADMIN_USERNAME=admi</span><span class="kc">n</span><span class="w"> </span><span class="err">\</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="err">管理用户名</span>
+<span class="w">  </span><span class="mf">-e</span><span class="w"> </span><span class="err">ADMIN_PASSWORD=admi</span><span class="kc">n</span><span class="mi">123</span><span class="w"> </span><span class="err">\</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="err">管理用户密码</span>
+<span class="w">  </span><span class="mf">-e</span><span class="w"> </span><span class="err">LICENSE=</span><span class="w"> </span><span class="err">\</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="err">许可证字符串（如有）</span>
+<span class="w">  </span><span class="err">cp</span><span class="mi">0204</span><span class="err">/smar</span><span class="kc">tstr</span><span class="err">m</span><span class="p">:</span><span class="err">la</span><span class="kc">test</span>
 
 
-name: smartstrm
-services:
-  smartstrm:
-    image: cp0204/smartstrm:latest
-    container_name: smartstrm
-    restart: unless-stopped
-    network_mode: host
-    volumes:
-      - /data/service/smartstrm/config:/app/config # 挂载配置目录
-      - /data/service/smartstrm/logs:/app/logs # 挂载日志目录，可选
-      - /data/service/smartstrm/strm:/strm # 挂载 STRM 生成目录
-    environment:
-      - PORT=8024 # 管理端口，可选
-      - ADMIN_USERNAME=admin # 管理用户名
-      - ADMIN_PASSWORD=admin123 # 管理用户密码
-      - LICENSE= # 许可证字符串（如有）
-</code></pre>
+<span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="err">smar</span><span class="kc">tstr</span><span class="err">m</span>
+<span class="err">services</span><span class="p">:</span>
+<span class="w">  </span><span class="err">smar</span><span class="kc">tstr</span><span class="err">m</span><span class="p">:</span>
+<span class="w">    </span><span class="err">image</span><span class="p">:</span><span class="w"> </span><span class="err">cp</span><span class="mi">0204</span><span class="err">/smar</span><span class="kc">tstr</span><span class="err">m</span><span class="p">:</span><span class="err">la</span><span class="kc">test</span>
+<span class="w">    </span><span class="err">co</span><span class="kc">nta</span><span class="err">i</span><span class="kc">ner</span><span class="err">_</span><span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="err">smar</span><span class="kc">tstr</span><span class="err">m</span>
+<span class="w">    </span><span class="err">res</span><span class="kc">tart</span><span class="p">:</span><span class="w"> </span><span class="err">u</span><span class="kc">nless</span><span class="mi">-</span><span class="err">s</span><span class="kc">t</span><span class="err">opped</span>
+<span class="w">    </span><span class="kc">net</span><span class="err">work_mode</span><span class="p">:</span><span class="w"> </span><span class="err">hos</span><span class="kc">t</span>
+<span class="w">    </span><span class="err">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/smar</span><span class="kc">tstr</span><span class="err">m/co</span><span class="kc">nf</span><span class="err">ig</span><span class="p">:</span><span class="err">/app/co</span><span class="kc">nf</span><span class="err">ig</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">挂载配置目录</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/smar</span><span class="kc">tstr</span><span class="err">m/logs</span><span class="p">:</span><span class="err">/app/logs</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">挂载日志目录，可选</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">/da</span><span class="kc">ta</span><span class="err">/service/smar</span><span class="kc">tstr</span><span class="err">m/s</span><span class="kc">tr</span><span class="err">m</span><span class="p">:</span><span class="err">/s</span><span class="kc">tr</span><span class="err">m</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">挂载</span><span class="w"> </span><span class="err">STRM</span><span class="w"> </span><span class="err">生成目录</span>
+<span class="w">    </span><span class="err">e</span><span class="kc">n</span><span class="err">viro</span><span class="kc">n</span><span class="err">me</span><span class="kc">nt</span><span class="p">:</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">PORT=</span><span class="mi">8024</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">管理端口，可选</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">ADMIN_USERNAME=admi</span><span class="kc">n</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">管理用户名</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">ADMIN_PASSWORD=admi</span><span class="kc">n</span><span class="mi">123</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">管理用户密码</span>
+<span class="w">      </span><span class="mi">-</span><span class="w"> </span><span class="err">LICENSE=</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">许可证字符串（如有）</span>
+</code></pre></div>
 
 <h2 id="_9"></h2>
 <h1 id="rclone">九、部署rclone</h1>
-<pre class="codehilite"><code class="language-sh">rclone mount openList: Z: --network-mode --header &quot;Referer:https://pan.baidu.com/&quot; --header &quot;User-Agent:pan.baidu.com&quot; --file-perms 0777 --vfs-cache-mode full --vfs-fast-fingerprint --vfs-cache-max-size 10G --vfs-cache-max-age 168h --vfs-read-ahead 1G --buffer-size 512M --multi-thread-streams 32 --dir-cache-time 45s --log-level ERROR --cache-dir D:\RcloneCache
-</code></pre>
+<div class="codehilite"><pre><span></span><code>rclone<span class="w"> </span>mount<span class="w"> </span>openList:<span class="w"> </span>Z:<span class="w"> </span>--network-mode<span class="w"> </span>--header<span class="w"> </span><span class="s2">&quot;Referer:https://pan.baidu.com/&quot;</span><span class="w"> </span>--header<span class="w"> </span><span class="s2">&quot;User-Agent:pan.baidu.com&quot;</span><span class="w"> </span>--file-perms<span class="w"> </span><span class="m">0777</span><span class="w"> </span>--vfs-cache-mode<span class="w"> </span>full<span class="w"> </span>--vfs-fast-fingerprint<span class="w"> </span>--vfs-cache-max-size<span class="w"> </span>10G<span class="w"> </span>--vfs-cache-max-age<span class="w"> </span>168h<span class="w"> </span>--vfs-read-ahead<span class="w"> </span>1G<span class="w"> </span>--buffer-size<span class="w"> </span>512M<span class="w"> </span>--multi-thread-streams<span class="w"> </span><span class="m">32</span><span class="w"> </span>--dir-cache-time<span class="w"> </span>45s<span class="w"> </span>--log-level<span class="w"> </span>ERROR<span class="w"> </span>--cache-dir<span class="w"> </span>D:<span class="se">\R</span>cloneCache
+</code></pre></div>
 
 <h1 id="lxmusic-sync-server">十、部署lxmusic-sync-server</h1>
 <p>LX-Music落雪音乐播放器-数据同步的服务</p>
-<pre class="codehilite"><code class="language-sh">version: &quot;3.8&quot;
+<div class="codehilite"><pre><span></span><code>version:<span class="w"> </span><span class="s2">&quot;3.8&quot;</span>
 services:
-  lxmusicsyncserver:
-    image: woodchen/lxmusicsyncserver
-    container_name: lxmusicsyncserver
-    restart: always
-    ports:
-      - 19527:9527 # 左侧可改为你需要的自定义端口
-    volumes:
-      - /data/service/lxmusicsyncserver/logs:/server/logs # 左侧改为你自己的日志目录
-      - /data/service/lxmusicsyncserver/data:/server/data # 左侧改为你自己的数据目录
-    environment:
-      - TZ=Asia/Shanghai
-      - LX_USER_WANGYUMO=me20011119 # 连接码 ----- 一个密码群算一个用户
-      - LX_USER_admin=admin123.
-      - BIND_IP=0.0.0.0
-      - PORT=9527
-networks: {}
-</code></pre>
-
-<pre class="codehilite"><code>docker run -d --name=Dockge -p 5001:5001 -v /var/run/docker.sock:/var/run/docker.sock -v /volume1/docker/dockge/stacks:/opt/stacks -v /volume1/docker/dockge/data:/app/data -e DOCKGE_STACKS_DIR=/volume1/docker/dockge/stacks louislam/dockge:1
+<span class="w">  </span>lxmusicsyncserver:
+<span class="w">    </span>image:<span class="w"> </span>woodchen/lxmusicsyncserver
+<span class="w">    </span>container_name:<span class="w"> </span>lxmusicsyncserver
+<span class="w">    </span>restart:<span class="w"> </span>always
+<span class="w">    </span>ports:
+<span class="w">      </span>-<span class="w"> </span><span class="m">19527</span>:9527<span class="w"> </span><span class="c1"># 左侧可改为你需要的自定义端口</span>
+<span class="w">    </span>volumes:
+<span class="w">      </span>-<span class="w"> </span>/data/service/lxmusicsyncserver/logs:/server/logs<span class="w"> </span><span class="c1"># 左侧改为你自己的日志目录</span>
+<span class="w">      </span>-<span class="w"> </span>/data/service/lxmusicsyncserver/data:/server/data<span class="w"> </span><span class="c1"># 左侧改为你自己的数据目录</span>
+<span class="w">    </span>environment:
+<span class="w">      </span>-<span class="w"> </span><span class="nv">TZ</span><span class="o">=</span>Asia/Shanghai
+<span class="w">      </span>-<span class="w"> </span><span class="nv">LX_USER_WANGYUMO</span><span class="o">=</span>me20011119<span class="w"> </span><span class="c1"># 连接码 ----- 一个密码群算一个用户</span>
+<span class="w">      </span>-<span class="w"> </span><span class="nv">LX_USER_admin</span><span class="o">=</span>admin123.
+<span class="w">      </span>-<span class="w"> </span><span class="nv">BIND_IP</span><span class="o">=</span><span class="m">0</span>.0.0.0
+<span class="w">      </span>-<span class="w"> </span><span class="nv">PORT</span><span class="o">=</span><span class="m">9527</span>
+networks:<span class="w"> </span><span class="o">{}</span>
 </code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="n">docker</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="o">-</span><span class="n">d</span><span class="w"> </span><span class="o">--</span><span class="n">name</span><span class="o">=</span><span class="n">Dockge</span><span class="w"> </span><span class="o">-</span><span class="n">p</span><span class="w"> </span><span class="mi">5001</span><span class="p">:</span><span class="mi">5001</span><span class="w"> </span><span class="o">-</span><span class="n">v</span><span class="w"> </span><span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">run</span><span class="o">/</span><span class="n">docker</span><span class="o">.</span><span class="n">sock</span><span class="p">:</span><span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">run</span><span class="o">/</span><span class="n">docker</span><span class="o">.</span><span class="n">sock</span><span class="w"> </span><span class="o">-</span><span class="n">v</span><span class="w"> </span><span class="o">/</span><span class="n">volume1</span><span class="o">/</span><span class="n">docker</span><span class="o">/</span><span class="n">dockge</span><span class="o">/</span><span class="n">stacks</span><span class="p">:</span><span class="o">/</span><span class="n">opt</span><span class="o">/</span><span class="n">stacks</span><span class="w"> </span><span class="o">-</span><span class="n">v</span><span class="w"> </span><span class="o">/</span><span class="n">volume1</span><span class="o">/</span><span class="n">docker</span><span class="o">/</span><span class="n">dockge</span><span class="o">/</span><span class="n">data</span><span class="p">:</span><span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">data</span><span class="w"> </span><span class="o">-</span><span class="n">e</span><span class="w"> </span><span class="n">DOCKGE_STACKS_DIR</span><span class="o">=/</span><span class="n">volume1</span><span class="o">/</span><span class="n">docker</span><span class="o">/</span><span class="n">dockge</span><span class="o">/</span><span class="n">stacks</span><span class="w"> </span><span class="n">louislam</span><span class="o">/</span><span class="n">dockge</span><span class="p">:</span><span class="mi">1</span>
+</code></pre></div></div>
 <div class="article-footer">
-<a href="/my-blogs/" class="back-home">← 返回首页</a>
-<span class="article-category-badge" style="background:#27AE6020;color:#27AE60">💻 项目实战</span>
+<div class="article-footer-left"><a href="/my-blogs/articles/MySQL笔记.html" class="post-nav-link"><div class="post-nav-label">← 上一篇</div><div class="post-nav-title">MySQL笔记</div></a></div>
+<div class="article-footer-right"><a href="/my-blogs/articles/Redis笔记-教学版.html" class="post-nav-link"><div class="post-nav-label">下一篇 →</div><div class="post-nav-title">Redis笔记-教学版</div></a></div>
 </div>
 </article>
 </div>
 </main>
 <footer class="site-footer"><p>© 2025 AnRan的博客 · Built with ❤️</p></footer>
 </div>
+<button id="back-to-top" aria-label="返回顶部">🔝</button>
+<div id="searchOverlay" class="search-overlay"><div class="search-modal"><div class="search-header"><input type="text" id="searchInput" class="search-input" placeholder="搜索文章..." autofocus><button class="search-close" id="searchClose">&times;</button></div><div id="searchResults" class="search-results"></div></div></div>
 <script src="/my-blogs/js/theme.js"></script>
 </body>
 </html>

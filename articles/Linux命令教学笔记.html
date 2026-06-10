@@ -9,10 +9,14 @@
 <link rel="icon" href="/my-blogs/favicon.svg">
 </head>
 <body>
+<div id="reading-progress"></div>
 <div class="page-wrapper">
 <nav class="top-nav"><div class="nav-inner">
 <a href="/my-blogs/" class="nav-logo">AnRan的博客</a>
-<div class="nav-links"><a href="/my-blogs/">🏠 首页</a></div>
+<div class="nav-links">
+<button class="search-btn" id="searchBtn">🔍 <kbd>Ctrl+K</kbd></button>
+<a href="/my-blogs/">🏠 首页</a>
+</div>
 <button class="theme-toggle" id="themeToggle">🌙</button>
 </div></nav>
 <main class="article-page-layout">
@@ -124,6 +128,7 @@
 <div class="article-meta-top">
 <span class="article-category-badge" style="background:#E67E2220;color:#E67E22">🚀 运维部署</span>
 <span class="article-date">📅 2025-04-10</span>
+<span class="article-reading-time">🕒 37 分钟</span>
 </div>
 <h1 class="article-title">🐧 Linux命令教学笔记</h1>
 </header>
@@ -172,37 +177,37 @@
 <hr />
 <h2 id="3">3. 路径、文件与目录操作</h2>
 <h3 id="31">3.1 导航命令</h3>
-<pre class="codehilite"><code class="language-bash">pwd                  # 当前目录
-ls                   # 列目录
-ls -lah              # 详细+人类可读+显示隐藏文件
-cd /path             # 切目录
-cd ..                # 上一级
-cd ~                 # 家目录
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nb">pwd</span><span class="w">                  </span><span class="c1"># 当前目录</span>
+ls<span class="w">                   </span><span class="c1"># 列目录</span>
+ls<span class="w"> </span>-lah<span class="w">              </span><span class="c1"># 详细+人类可读+显示隐藏文件</span>
+<span class="nb">cd</span><span class="w"> </span>/path<span class="w">             </span><span class="c1"># 切目录</span>
+<span class="nb">cd</span><span class="w"> </span>..<span class="w">                </span><span class="c1"># 上一级</span>
+<span class="nb">cd</span><span class="w"> </span>~<span class="w">                 </span><span class="c1"># 家目录</span>
+</code></pre></div>
 
 <h3 id="32">3.2 文件与目录增删改</h3>
-<pre class="codehilite"><code class="language-bash">touch a.txt                  # 创建空文件/更新时间戳
-mkdir dir                    # 创建目录
-mkdir -p a/b/c               # 递归创建
-cp a.txt b.txt               # 复制文件
-cp -r dir1 dir2              # 复制目录
-mv old.txt new.txt           # 移动/重命名
-rm a.txt                     # 删除文件
-rm -r dir                    # 删除目录
-rm -rf dir                   # 强制递归删除（高危）
-rmdir empty_dir              # 删除空目录
-</code></pre>
+<div class="codehilite"><pre><span></span><code>touch<span class="w"> </span>a.txt<span class="w">                  </span><span class="c1"># 创建空文件/更新时间戳</span>
+mkdir<span class="w"> </span>dir<span class="w">                    </span><span class="c1"># 创建目录</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span>a/b/c<span class="w">               </span><span class="c1"># 递归创建</span>
+cp<span class="w"> </span>a.txt<span class="w"> </span>b.txt<span class="w">               </span><span class="c1"># 复制文件</span>
+cp<span class="w"> </span>-r<span class="w"> </span>dir1<span class="w"> </span>dir2<span class="w">              </span><span class="c1"># 复制目录</span>
+mv<span class="w"> </span>old.txt<span class="w"> </span>new.txt<span class="w">           </span><span class="c1"># 移动/重命名</span>
+rm<span class="w"> </span>a.txt<span class="w">                     </span><span class="c1"># 删除文件</span>
+rm<span class="w"> </span>-r<span class="w"> </span>dir<span class="w">                    </span><span class="c1"># 删除目录</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>dir<span class="w">                   </span><span class="c1"># 强制递归删除（高危）</span>
+rmdir<span class="w"> </span>empty_dir<span class="w">              </span><span class="c1"># 删除空目录</span>
+</code></pre></div>
 
 <h3 id="33">3.3 查看文件内容</h3>
-<pre class="codehilite"><code class="language-bash">cat file.txt                 # 全部输出
-tac file.txt                 # 倒序输出
-less file.txt                # 分页查看（推荐）
-head -n 20 file.txt          # 前20行
-tail -n 20 file.txt          # 后20行
-tail -f app.log              # 实时追踪日志
-nl file.txt                  # 带行号
-wc -lwm file.txt             # 行/词/字节统计
-</code></pre>
+<div class="codehilite"><pre><span></span><code>cat<span class="w"> </span>file.txt<span class="w">                 </span><span class="c1"># 全部输出</span>
+tac<span class="w"> </span>file.txt<span class="w">                 </span><span class="c1"># 倒序输出</span>
+less<span class="w"> </span>file.txt<span class="w">                </span><span class="c1"># 分页查看（推荐）</span>
+head<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>file.txt<span class="w">          </span><span class="c1"># 前20行</span>
+tail<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>file.txt<span class="w">          </span><span class="c1"># 后20行</span>
+tail<span class="w"> </span>-f<span class="w"> </span>app.log<span class="w">              </span><span class="c1"># 实时追踪日志</span>
+nl<span class="w"> </span>file.txt<span class="w">                  </span><span class="c1"># 带行号</span>
+wc<span class="w"> </span>-lwm<span class="w"> </span>file.txt<span class="w">             </span><span class="c1"># 行/词/字节统计</span>
+</code></pre></div>
 
 <hr />
 <h2 id="4">4. 通配符、重定向、管道</h2>
@@ -214,49 +219,49 @@ wc -lwm file.txt             # 行/词/字节统计
 <li><code>[0-9]</code> 范围</li>
 </ul>
 <h3 id="42">4.2 重定向</h3>
-<pre class="codehilite"><code class="language-bash">cmd &gt; out.txt          # 覆盖写入标准输出
-cmd &gt;&gt; out.txt         # 追加写入标准输出
-cmd 2&gt; err.txt         # 标准错误
-cmd &gt; all.txt 2&gt;&amp;1     # 输出+错误都写入
-cmd &lt; in.txt           # 输入重定向
-</code></pre>
+<div class="codehilite"><pre><span></span><code>cmd<span class="w"> </span>&gt;<span class="w"> </span>out.txt<span class="w">          </span><span class="c1"># 覆盖写入标准输出</span>
+cmd<span class="w"> </span>&gt;&gt;<span class="w"> </span>out.txt<span class="w">         </span><span class="c1"># 追加写入标准输出</span>
+cmd<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>err.txt<span class="w">         </span><span class="c1"># 标准错误</span>
+cmd<span class="w"> </span>&gt;<span class="w"> </span>all.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w">     </span><span class="c1"># 输出+错误都写入</span>
+cmd<span class="w"> </span>&lt;<span class="w"> </span><span class="k">in</span>.txt<span class="w">           </span><span class="c1"># 输入重定向</span>
+</code></pre></div>
 
 <h3 id="43">4.3 管道</h3>
-<pre class="codehilite"><code class="language-bash">cat access.log | grep 500 | wc -l
-</code></pre>
+<div class="codehilite"><pre><span></span><code>cat<span class="w"> </span>access.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">500</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</code></pre></div>
 
 <hr />
 <h2 id="5-grep-sed-awk">5. 文本处理三剑客：grep / sed / awk</h2>
 <h3 id="51-grep">5.1 grep（搜索）</h3>
-<pre class="codehilite"><code class="language-bash">grep &quot;error&quot; app.log
-grep -i &quot;error&quot; app.log           # 忽略大小写
-grep -r &quot;TODO&quot; .                  # 递归搜索
-grep -n &quot;main&quot; a.c                # 显示行号
-grep -E &quot;GET|POST&quot; access.log     # 扩展正则
-</code></pre>
+<div class="codehilite"><pre><span></span><code>grep<span class="w"> </span><span class="s2">&quot;error&quot;</span><span class="w"> </span>app.log
+grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;error&quot;</span><span class="w"> </span>app.log<span class="w">           </span><span class="c1"># 忽略大小写</span>
+grep<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;TODO&quot;</span><span class="w"> </span>.<span class="w">                  </span><span class="c1"># 递归搜索</span>
+grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;main&quot;</span><span class="w"> </span>a.c<span class="w">                </span><span class="c1"># 显示行号</span>
+grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;GET|POST&quot;</span><span class="w"> </span>access.log<span class="w">     </span><span class="c1"># 扩展正则</span>
+</code></pre></div>
 
 <h3 id="52-sed">5.2 sed（流编辑）</h3>
-<pre class="codehilite"><code class="language-bash">sed 's/old/new/g' file.txt
-sed -n '1,10p' file.txt
-sed -i 's/127.0.0.1/0.0.0.0/g' config.ini
-</code></pre>
+<div class="codehilite"><pre><span></span><code>sed<span class="w"> </span><span class="s1">&#39;s/old/new/g&#39;</span><span class="w"> </span>file.txt
+sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;1,10p&#39;</span><span class="w"> </span>file.txt
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;s/127.0.0.1/0.0.0.0/g&#39;</span><span class="w"> </span>config.ini
+</code></pre></div>
 
 <h3 id="53-awk">5.3 awk（列处理）</h3>
-<pre class="codehilite"><code class="language-bash">awk '{print $1,$3}' data.txt
-awk -F, '{print $1,$2}' users.csv
-awk '$3 &gt; 100 {print $0}' score.txt
-</code></pre>
+<div class="codehilite"><pre><span></span><code>awk<span class="w"> </span><span class="s1">&#39;{print $1,$3}&#39;</span><span class="w"> </span>data.txt
+awk<span class="w"> </span>-F,<span class="w"> </span><span class="s1">&#39;{print $1,$2}&#39;</span><span class="w"> </span>users.csv
+awk<span class="w"> </span><span class="s1">&#39;$3 &gt; 100 {print $0}&#39;</span><span class="w"> </span>score.txt
+</code></pre></div>
 
 <hr />
 <h2 id="6">6. 查找与定位</h2>
-<pre class="codehilite"><code class="language-bash">find . -name &quot;*.log&quot;
-find /var -type f -size +100M
-find . -mtime -7
-find . -type f -exec grep -H &quot;Exception&quot; {} \;
-locate nginx.conf
-whereis python
-which python3
-</code></pre>
+<div class="codehilite"><pre><span></span><code>find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.log&quot;</span>
+find<span class="w"> </span>/var<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-size<span class="w"> </span>+100M
+find<span class="w"> </span>.<span class="w"> </span>-mtime<span class="w"> </span>-7
+find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-exec<span class="w"> </span>grep<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Exception&quot;</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+locate<span class="w"> </span>nginx.conf
+whereis<span class="w"> </span>python
+which<span class="w"> </span>python3
+</code></pre></div>
 
 <hr />
 <h2 id="7">7. 权限与所有权（重点）</h2>
@@ -267,221 +272,221 @@ which python3
 <li>示例：<code>rwxr-xr--</code> -&gt; <code>754</code></li>
 </ul>
 <h3 id="72">7.2 常用命令</h3>
-<pre class="codehilite"><code class="language-bash">ls -l
-chmod 644 file.txt
-chmod -R 755 script_dir
-chown user:group file.txt
-chgrp dev file.txt
-umask 022
-</code></pre>
+<div class="codehilite"><pre><span></span><code>ls<span class="w"> </span>-l
+chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span>file.txt
+chmod<span class="w"> </span>-R<span class="w"> </span><span class="m">755</span><span class="w"> </span>script_dir
+chown<span class="w"> </span>user:group<span class="w"> </span>file.txt
+chgrp<span class="w"> </span>dev<span class="w"> </span>file.txt
+<span class="nb">umask</span><span class="w"> </span><span class="m">022</span>
+</code></pre></div>
 
 <h3 id="73">7.3 特殊权限</h3>
-<pre class="codehilite"><code class="language-bash">chmod u+s /path/to/bin   # SUID
-chmod g+s /path/to/dir   # SGID
-chmod +t /tmp/myshare    # Sticky bit
-</code></pre>
+<div class="codehilite"><pre><span></span><code>chmod<span class="w"> </span>u+s<span class="w"> </span>/path/to/bin<span class="w">   </span><span class="c1"># SUID</span>
+chmod<span class="w"> </span>g+s<span class="w"> </span>/path/to/dir<span class="w">   </span><span class="c1"># SGID</span>
+chmod<span class="w"> </span>+t<span class="w"> </span>/tmp/myshare<span class="w">    </span><span class="c1"># Sticky bit</span>
+</code></pre></div>
 
 <hr />
 <h2 id="8">8. 用户与组管理</h2>
-<pre class="codehilite"><code class="language-bash">whoami
+<div class="codehilite"><pre><span></span><code>whoami
 id
 who
 w
 passwd
-sudo -l
+sudo<span class="w"> </span>-l
 
-useradd -m alice
-usermod -aG sudo alice
-userdel -r alice
+useradd<span class="w"> </span>-m<span class="w"> </span>alice
+usermod<span class="w"> </span>-aG<span class="w"> </span>sudo<span class="w"> </span>alice
+userdel<span class="w"> </span>-r<span class="w"> </span>alice
 
-groupadd dev
-groupdel dev
-</code></pre>
+groupadd<span class="w"> </span>dev
+groupdel<span class="w"> </span>dev
+</code></pre></div>
 
 <hr />
 <h2 id="9">9. 进程与作业控制</h2>
 <h3 id="91">9.1 进程查看</h3>
-<pre class="codehilite"><code class="language-bash">ps aux
-ps -ef
+<div class="codehilite"><pre><span></span><code>ps<span class="w"> </span>aux
+ps<span class="w"> </span>-ef
 top
-htop            # 需安装
-pgrep nginx
-pidof sshd
-</code></pre>
+htop<span class="w">            </span><span class="c1"># 需安装</span>
+pgrep<span class="w"> </span>nginx
+pidof<span class="w"> </span>sshd
+</code></pre></div>
 
 <h3 id="92">9.2 进程控制</h3>
-<pre class="codehilite"><code class="language-bash">kill 1234
-kill -9 1234
-pkill -f &quot;python app.py&quot;
-nice -n 10 command
-renice 5 -p 1234
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nb">kill</span><span class="w"> </span><span class="m">1234</span>
+<span class="nb">kill</span><span class="w"> </span>-9<span class="w"> </span><span class="m">1234</span>
+pkill<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;python app.py&quot;</span>
+nice<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="nb">command</span>
+renice<span class="w"> </span><span class="m">5</span><span class="w"> </span>-p<span class="w"> </span><span class="m">1234</span>
+</code></pre></div>
 
 <h3 id="93">9.3 前后台任务</h3>
-<pre class="codehilite"><code class="language-bash">command &amp;
-jobs
-fg %1
-bg %1
-nohup command &gt; nohup.out 2&gt;&amp;1 &amp;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nb">command</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="nb">jobs</span>
+<span class="nb">fg</span><span class="w"> </span>%1
+<span class="nb">bg</span><span class="w"> </span>%1
+nohup<span class="w"> </span><span class="nb">command</span><span class="w"> </span>&gt;<span class="w"> </span>nohup.out<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
+</code></pre></div>
 
 <hr />
 <h2 id="10-systemd">10. systemd 与服务管理</h2>
-<pre class="codehilite"><code class="language-bash">systemctl status nginx
-systemctl start nginx
-systemctl stop nginx
-systemctl restart nginx
-systemctl enable nginx
-systemctl disable nginx
-systemctl daemon-reload
+<div class="codehilite"><pre><span></span><code>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
+systemctl<span class="w"> </span>start<span class="w"> </span>nginx
+systemctl<span class="w"> </span>stop<span class="w"> </span>nginx
+systemctl<span class="w"> </span>restart<span class="w"> </span>nginx
+systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>nginx
+systemctl<span class="w"> </span>disable<span class="w"> </span>nginx
+systemctl<span class="w"> </span>daemon-reload
 
-journalctl -u nginx
-journalctl -xe
-journalctl --since &quot;2026-02-01&quot;
-</code></pre>
+journalctl<span class="w"> </span>-u<span class="w"> </span>nginx
+journalctl<span class="w"> </span>-xe
+journalctl<span class="w"> </span>--since<span class="w"> </span><span class="s2">&quot;2026-02-01&quot;</span>
+</code></pre></div>
 
 <hr />
 <h2 id="11_1">11. 软件包管理</h2>
 <h3 id="111-aptubuntudebian">11.1 apt（Ubuntu/Debian）</h3>
-<pre class="codehilite"><code class="language-bash">sudo apt update
-sudo apt upgrade -y
-sudo apt install nginx -y
-sudo apt remove nginx -y
-sudo apt purge nginx -y
-sudo apt autoremove -y
-apt search redis
-apt show redis
-</code></pre>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nginx<span class="w"> </span>-y
+sudo<span class="w"> </span>apt<span class="w"> </span>remove<span class="w"> </span>nginx<span class="w"> </span>-y
+sudo<span class="w"> </span>apt<span class="w"> </span>purge<span class="w"> </span>nginx<span class="w"> </span>-y
+sudo<span class="w"> </span>apt<span class="w"> </span>autoremove<span class="w"> </span>-y
+apt<span class="w"> </span>search<span class="w"> </span>redis
+apt<span class="w"> </span>show<span class="w"> </span>redis
+</code></pre></div>
 
 <h3 id="112-yumdnfrhelfedora">11.2 yum/dnf（RHEL/Fedora）</h3>
-<pre class="codehilite"><code class="language-bash">sudo dnf check-update
-sudo dnf install nginx -y
-sudo dnf remove nginx -y
-sudo dnf info nginx
-</code></pre>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>dnf<span class="w"> </span>check-update
+sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>nginx<span class="w"> </span>-y
+sudo<span class="w"> </span>dnf<span class="w"> </span>remove<span class="w"> </span>nginx<span class="w"> </span>-y
+sudo<span class="w"> </span>dnf<span class="w"> </span>info<span class="w"> </span>nginx
+</code></pre></div>
 
 <h3 id="113">11.3 其他</h3>
-<pre class="codehilite"><code class="language-bash">sudo pacman -Syu
-sudo zypper refresh
-sudo snap install code --classic
-</code></pre>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>pacman<span class="w"> </span>-Syu
+sudo<span class="w"> </span>zypper<span class="w"> </span>refresh
+sudo<span class="w"> </span>snap<span class="w"> </span>install<span class="w"> </span>code<span class="w"> </span>--classic
+</code></pre></div>
 
 <hr />
 <h2 id="12">12. 网络管理与排障</h2>
 <h3 id="121">12.1 网络基础</h3>
-<pre class="codehilite"><code class="language-bash">ip a
-ip r
-ip link
+<div class="codehilite"><pre><span></span><code>ip<span class="w"> </span>a
+ip<span class="w"> </span>r
+ip<span class="w"> </span>link
 hostname
 hostnamectl
-</code></pre>
+</code></pre></div>
 
 <h3 id="122">12.2 连通性与端口</h3>
-<pre class="codehilite"><code class="language-bash">ping 8.8.8.8
-traceroute example.com
-tracepath example.com
-ss -tulpen
-netstat -tulnp      # 老工具，部分系统可能无
-lsof -i :8080
-</code></pre>
+<div class="codehilite"><pre><span></span><code>ping<span class="w"> </span><span class="m">8</span>.8.8.8
+traceroute<span class="w"> </span>example.com
+tracepath<span class="w"> </span>example.com
+ss<span class="w"> </span>-tulpen
+netstat<span class="w"> </span>-tulnp<span class="w">      </span><span class="c1"># 老工具，部分系统可能无</span>
+lsof<span class="w"> </span>-i<span class="w"> </span>:8080
+</code></pre></div>
 
 <h3 id="123-dns-http">12.3 DNS 与 HTTP 测试</h3>
-<pre class="codehilite"><code class="language-bash">nslookup example.com
-dig example.com +short
-curl -I https://example.com
-curl -L -o file.zip https://example.com/file.zip
-wget https://example.com/file.tar.gz
-</code></pre>
+<div class="codehilite"><pre><span></span><code>nslookup<span class="w"> </span>example.com
+dig<span class="w"> </span>example.com<span class="w"> </span>+short
+curl<span class="w"> </span>-I<span class="w"> </span>https://example.com
+curl<span class="w"> </span>-L<span class="w"> </span>-o<span class="w"> </span>file.zip<span class="w"> </span>https://example.com/file.zip
+wget<span class="w"> </span>https://example.com/file.tar.gz
+</code></pre></div>
 
 <h3 id="124">12.4 防火墙</h3>
-<pre class="codehilite"><code class="language-bash">sudo ufw status
-sudo ufw allow 22/tcp
-sudo ufw enable
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">22</span>/tcp
+sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
 
-sudo firewall-cmd --state
-sudo firewall-cmd --add-service=http --permanent
-sudo firewall-cmd --reload
-</code></pre>
+sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--state
+sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--add-service<span class="o">=</span>http<span class="w"> </span>--permanent
+sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--reload
+</code></pre></div>
 
 <hr />
 <h2 id="13-ssh">13. SSH 与远程操作</h2>
-<pre class="codehilite"><code class="language-bash">ssh user@host
-ssh -p 2222 user@host
-scp file.txt user@host:/tmp/
-scp -r dir user@host:/tmp/
-rsync -avz ./dir/ user@host:/data/dir/
-</code></pre>
+<div class="codehilite"><pre><span></span><code>ssh<span class="w"> </span>user@host
+ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>user@host
+scp<span class="w"> </span>file.txt<span class="w"> </span>user@host:/tmp/
+scp<span class="w"> </span>-r<span class="w"> </span>dir<span class="w"> </span>user@host:/tmp/
+rsync<span class="w"> </span>-avz<span class="w"> </span>./dir/<span class="w"> </span>user@host:/data/dir/
+</code></pre></div>
 
 <h3 id="131-ssh">13.1 SSH 密钥</h3>
-<pre class="codehilite"><code class="language-bash">ssh-keygen -t ed25519 -C &quot;you@example.com&quot;
-ssh-copy-id user@host
-</code></pre>
+<div class="codehilite"><pre><span></span><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">&quot;you@example.com&quot;</span>
+ssh-copy-id<span class="w"> </span>user@host
+</code></pre></div>
 
 <hr />
 <h2 id="14">14. 磁盘、分区与文件系统</h2>
-<pre class="codehilite"><code class="language-bash">lsblk
+<div class="codehilite"><pre><span></span><code>lsblk
 blkid
-df -h
-du -sh *
-du -h --max-depth=1 /var
-fdisk -l
-mount /dev/sdb1 /mnt/data
-umount /mnt/data
-</code></pre>
+df<span class="w"> </span>-h
+du<span class="w"> </span>-sh<span class="w"> </span>*
+du<span class="w"> </span>-h<span class="w"> </span>--max-depth<span class="o">=</span><span class="m">1</span><span class="w"> </span>/var
+fdisk<span class="w"> </span>-l
+mount<span class="w"> </span>/dev/sdb1<span class="w"> </span>/mnt/data
+umount<span class="w"> </span>/mnt/data
+</code></pre></div>
 
 <h3 id="141">14.1 文件系统与配额（示意）</h3>
-<pre class="codehilite"><code class="language-bash">mkfs.ext4 /dev/sdb1
-tune2fs -l /dev/sdb1
-</code></pre>
+<div class="codehilite"><pre><span></span><code>mkfs.ext4<span class="w"> </span>/dev/sdb1
+tune2fs<span class="w"> </span>-l<span class="w"> </span>/dev/sdb1
+</code></pre></div>
 
 <h3 id="142-lvm">14.2 LVM（常见）</h3>
-<pre class="codehilite"><code class="language-bash">pvcreate /dev/sdb
-vgcreate vg_data /dev/sdb
-lvcreate -n lv_app -L 20G vg_data
-mkfs.xfs /dev/vg_data/lv_app
-</code></pre>
+<div class="codehilite"><pre><span></span><code>pvcreate<span class="w"> </span>/dev/sdb
+vgcreate<span class="w"> </span>vg_data<span class="w"> </span>/dev/sdb
+lvcreate<span class="w"> </span>-n<span class="w"> </span>lv_app<span class="w"> </span>-L<span class="w"> </span>20G<span class="w"> </span>vg_data
+mkfs.xfs<span class="w"> </span>/dev/vg_data/lv_app
+</code></pre></div>
 
 <hr />
 <h2 id="15">15. 压缩与归档</h2>
-<pre class="codehilite"><code class="language-bash">tar -czvf backup.tar.gz /data
-tar -xzvf backup.tar.gz -C /restore
-tar -cJvf backup.tar.xz /data
-gzip file
-gunzip file.gz
-zip -r a.zip dir
-unzip a.zip
-</code></pre>
+<div class="codehilite"><pre><span></span><code>tar<span class="w"> </span>-czvf<span class="w"> </span>backup.tar.gz<span class="w"> </span>/data
+tar<span class="w"> </span>-xzvf<span class="w"> </span>backup.tar.gz<span class="w"> </span>-C<span class="w"> </span>/restore
+tar<span class="w"> </span>-cJvf<span class="w"> </span>backup.tar.xz<span class="w"> </span>/data
+gzip<span class="w"> </span>file
+gunzip<span class="w"> </span>file.gz
+zip<span class="w"> </span>-r<span class="w"> </span>a.zip<span class="w"> </span>dir
+unzip<span class="w"> </span>a.zip
+</code></pre></div>
 
 <hr />
 <h2 id="16">16. 时间、计划任务与定时执行</h2>
-<pre class="codehilite"><code class="language-bash">date
+<div class="codehilite"><pre><span></span><code>date
 timedatectl
 cal
 hwclock
-</code></pre>
+</code></pre></div>
 
 <h3 id="161-cron">16.1 cron</h3>
-<pre class="codehilite"><code class="language-bash">crontab -e
-crontab -l
-</code></pre>
+<div class="codehilite"><pre><span></span><code>crontab<span class="w"> </span>-e
+crontab<span class="w"> </span>-l
+</code></pre></div>
 
 <p>示例（每天凌晨 2 点备份）：</p>
-<pre class="codehilite"><code class="language-cron">0 2 * * * /usr/local/bin/backup.sh &gt;&gt; /var/log/backup.log 2&gt;&amp;1
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="mf">0</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">/</span><span class="nb">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">backup</span><span class="mf">.</span><span class="n">sh</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">/</span><span class="n">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">backup</span><span class="mf">.</span><span class="nb">log</span><span class="w"> </span><span class="mf">2</span><span class="o">&gt;</span><span class="err">&amp;</span><span class="mf">1</span>
+</code></pre></div>
 
 <h3 id="162">16.2 一次性任务</h3>
-<pre class="codehilite"><code class="language-bash">at now + 10 minutes
+<div class="codehilite"><pre><span></span><code>at<span class="w"> </span>now<span class="w"> </span>+<span class="w"> </span><span class="m">10</span><span class="w"> </span>minutes
 atq
-atrm 1
-</code></pre>
+atrm<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
 
 <hr />
 <h2 id="17">17. 日志管理</h2>
-<pre class="codehilite"><code class="language-bash">journalctl -b
-journalctl -u sshd --since &quot;1 hour ago&quot;
-tail -f /var/log/syslog
-tail -f /var/log/messages
-</code></pre>
+<div class="codehilite"><pre><span></span><code>journalctl<span class="w"> </span>-b
+journalctl<span class="w"> </span>-u<span class="w"> </span>sshd<span class="w"> </span>--since<span class="w"> </span><span class="s2">&quot;1 hour ago&quot;</span>
+tail<span class="w"> </span>-f<span class="w"> </span>/var/log/syslog
+tail<span class="w"> </span>-f<span class="w"> </span>/var/log/messages
+</code></pre></div>
 
 <h3 id="171-logrotate">17.1 logrotate（概念）</h3>
 <ul>
@@ -491,63 +496,63 @@ tail -f /var/log/messages
 <hr />
 <h2 id="18-shell-bash">18. Shell 脚本基础（Bash）</h2>
 <h3 id="181">18.1 最小脚本</h3>
-<pre class="codehilite"><code class="language-bash">#!/usr/bin/env bash
-set -euo pipefail
-echo &quot;Hello Linux&quot;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Hello Linux&quot;</span>
+</code></pre></div>
 
 <h3 id="182">18.2 变量与参数</h3>
-<pre class="codehilite"><code class="language-bash">name=&quot;linux&quot;
-echo &quot;$name&quot;
-echo &quot;$1&quot;         # 第1个参数
-echo &quot;$#&quot;         # 参数个数
-echo &quot;$@&quot;         # 全部参数
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nv">name</span><span class="o">=</span><span class="s2">&quot;linux&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$name</span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$1</span><span class="s2">&quot;</span><span class="w">         </span><span class="c1"># 第1个参数</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$#</span><span class="s2">&quot;</span><span class="w">         </span><span class="c1"># 参数个数</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$@</span><span class="s2">&quot;</span><span class="w">         </span><span class="c1"># 全部参数</span>
+</code></pre></div>
 
 <h3 id="183">18.3 条件判断</h3>
-<pre class="codehilite"><code class="language-bash">if [[ -f /etc/passwd ]]; then
-  echo &quot;exists&quot;
-else
-  echo &quot;not found&quot;
-fi
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-f<span class="w"> </span>/etc/passwd<span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;exists&quot;</span>
+<span class="k">else</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;not found&quot;</span>
+<span class="k">fi</span>
+</code></pre></div>
 
 <h3 id="184">18.4 循环</h3>
-<pre class="codehilite"><code class="language-bash">for i in {1..5}; do
-  echo &quot;$i&quot;
-done
+<div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">1</span>..5<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$i</span><span class="s2">&quot;</span>
+<span class="k">done</span>
 
-while read -r line; do
-  echo &quot;$line&quot;
-done &lt; input.txt
-</code></pre>
+<span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>line<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$line</span><span class="s2">&quot;</span>
+<span class="k">done</span><span class="w"> </span>&lt;<span class="w"> </span>input.txt
+</code></pre></div>
 
 <h3 id="185">18.5 函数</h3>
-<pre class="codehilite"><code class="language-bash">log_info() {
-  echo &quot;[INFO] $*&quot;
-}
-log_info &quot;start...&quot;
-</code></pre>
+<div class="codehilite"><pre><span></span><code>log_info<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;[INFO] </span><span class="nv">$*</span><span class="s2">&quot;</span>
+<span class="o">}</span>
+log_info<span class="w"> </span><span class="s2">&quot;start...&quot;</span>
+</code></pre></div>
 
 <hr />
 <h2 id="19">19. 性能分析与系统观测</h2>
-<pre class="codehilite"><code class="language-bash">uptime
-free -h
-vmstat 1 5
-iostat -x 1 3      # 需安装 sysstat
-mpstat -P ALL 1 3  # 需安装 sysstat
-sar -n DEV 1 3     # 需安装 sysstat
-dmesg | tail -n 50
-</code></pre>
+<div class="codehilite"><pre><span></span><code>uptime
+free<span class="w"> </span>-h
+vmstat<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">5</span>
+iostat<span class="w"> </span>-x<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">3</span><span class="w">      </span><span class="c1"># 需安装 sysstat</span>
+mpstat<span class="w"> </span>-P<span class="w"> </span>ALL<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">3</span><span class="w">  </span><span class="c1"># 需安装 sysstat</span>
+sar<span class="w"> </span>-n<span class="w"> </span>DEV<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">3</span><span class="w">     </span><span class="c1"># 需安装 sysstat</span>
+dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span>
+</code></pre></div>
 
 <hr />
 <h2 id="20">20. 安全基础（必会）</h2>
-<pre class="codehilite"><code class="language-bash">sudo -V
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>-V
 visudo
-getenforce         # SELinux 状态
+getenforce<span class="w">         </span><span class="c1"># SELinux 状态</span>
 sestatus
-aa-status          # AppArmor 状态（Ubuntu 常见）
-</code></pre>
+aa-status<span class="w">          </span><span class="c1"># AppArmor 状态（Ubuntu 常见）</span>
+</code></pre></div>
 
 <p>安全建议：<br />
 - 禁用 root 远程登录，使用普通用户 + <code>sudo</code><br />
@@ -567,36 +572,36 @@ aa-status          # AppArmor 状态（Ubuntu 常见）
 </ol>
 <hr />
 <h2 id="22">22. 高频命令速查表</h2>
-<pre class="codehilite"><code class="language-bash"># 文件
-ls -lah
-cp -r src dst
-mv a b
-rm -rf dir
+<div class="codehilite"><pre><span></span><code><span class="c1"># 文件</span>
+ls<span class="w"> </span>-lah
+cp<span class="w"> </span>-r<span class="w"> </span>src<span class="w"> </span>dst
+mv<span class="w"> </span>a<span class="w"> </span>b
+rm<span class="w"> </span>-rf<span class="w"> </span>dir
 
-# 文本
-grep -R &quot;keyword&quot; .
-sed -i 's/a/b/g' file
-awk -F, '{print $1}' data.csv
+<span class="c1"># 文本</span>
+grep<span class="w"> </span>-R<span class="w"> </span><span class="s2">&quot;keyword&quot;</span><span class="w"> </span>.
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;s/a/b/g&#39;</span><span class="w"> </span>file
+awk<span class="w"> </span>-F,<span class="w"> </span><span class="s1">&#39;{print $1}&#39;</span><span class="w"> </span>data.csv
 
-# 查找
-find . -name &quot;*.sh&quot;
-find /var/log -type f -mtime -1
+<span class="c1"># 查找</span>
+find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.sh&quot;</span>
+find<span class="w"> </span>/var/log<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-mtime<span class="w"> </span>-1
 
-# 进程
-ps -ef | grep nginx
-pkill -f &quot;python app.py&quot;
+<span class="c1"># 进程</span>
+ps<span class="w"> </span>-ef<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>nginx
+pkill<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;python app.py&quot;</span>
 
-# 网络
-ip a
-ss -tulpen
-curl -I https://example.com
+<span class="c1"># 网络</span>
+ip<span class="w"> </span>a
+ss<span class="w"> </span>-tulpen
+curl<span class="w"> </span>-I<span class="w"> </span>https://example.com
 
-# 系统
-df -h
-du -sh *
-free -h
+<span class="c1"># 系统</span>
+df<span class="w"> </span>-h
+du<span class="w"> </span>-sh<span class="w"> </span>*
+free<span class="w"> </span>-h
 top
-</code></pre>
+</code></pre></div>
 
 <hr />
 <h2 id="23">23. 教学建议（怎么用这份笔记）</h2>
@@ -630,11 +635,11 @@ top
 </ul>
 <hr />
 <h2 id="a">附录 A：危险命令清单（谨慎）</h2>
-<pre class="codehilite"><code class="language-bash">rm -rf /
-chmod -R 777 /
-dd if=/dev/zero of=/dev/sda
-mkfs.ext4 /dev/sda
-</code></pre>
+<div class="codehilite"><pre><span></span><code>rm<span class="w"> </span>-rf<span class="w"> </span>/
+chmod<span class="w"> </span>-R<span class="w"> </span><span class="m">777</span><span class="w"> </span>/
+dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/zero<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/sda
+mkfs.ext4<span class="w"> </span>/dev/sda
+</code></pre></div>
 
 <blockquote>
 <p>所有高危命令先确认环境（测试机/生产机）、路径、设备名，再执行。</p>
@@ -650,14 +655,16 @@ mkfs.ext4 /dev/sda
 <p>结语：Linux 学习的关键不是“记住全部命令”，而是“用文档+man 快速定位并组合命令解决问题”。</p>
 </blockquote></div>
 <div class="article-footer">
-<a href="/my-blogs/" class="back-home">← 返回首页</a>
-<span class="article-category-badge" style="background:#E67E2220;color:#E67E22">🚀 运维部署</span>
+<div class="article-footer-left"></div>
+<div class="article-footer-right"><a href="/my-blogs/articles/MQ笔记.html" class="post-nav-link"><div class="post-nav-label">下一篇 →</div><div class="post-nav-title">MQ笔记</div></a></div>
 </div>
 </article>
 </div>
 </main>
 <footer class="site-footer"><p>© 2025 AnRan的博客 · Built with ❤️</p></footer>
 </div>
+<button id="back-to-top" aria-label="返回顶部">🔝</button>
+<div id="searchOverlay" class="search-overlay"><div class="search-modal"><div class="search-header"><input type="text" id="searchInput" class="search-input" placeholder="搜索文章..." autofocus><button class="search-close" id="searchClose">&times;</button></div><div id="searchResults" class="search-results"></div></div></div>
 <script src="/my-blogs/js/theme.js"></script>
 </body>
 </html>

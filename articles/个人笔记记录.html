@@ -9,10 +9,14 @@
 <link rel="icon" href="/my-blogs/favicon.svg">
 </head>
 <body>
+<div id="reading-progress"></div>
 <div class="page-wrapper">
 <nav class="top-nav"><div class="nav-inner">
 <a href="/my-blogs/" class="nav-logo">AnRan的博客</a>
-<div class="nav-links"><a href="/my-blogs/">🏠 首页</a></div>
+<div class="nav-links">
+<button class="search-btn" id="searchBtn">🔍 <kbd>Ctrl+K</kbd></button>
+<a href="/my-blogs/">🏠 首页</a>
+</div>
 <button class="theme-toggle" id="themeToggle">🌙</button>
 </div></nav>
 <main class="article-page-layout">
@@ -33,27 +37,30 @@
 <div class="article-meta-top">
 <span class="article-category-badge" style="background:#8E44AD20;color:#8E44AD">📝 编程随笔</span>
 <span class="article-date">📅 2025-04-01</span>
+<span class="article-reading-time">🕒 1 分钟</span>
 </div>
 <h1 class="article-title">📓 个人笔记记录</h1>
 </header>
 <div class="article-body markdown-body"><h1 id="1root">1、临时root</h1>
 <p>进入fastboot</p>
-<pre class="codehilite"><code>fastboot oem set-gpu-preemption 0 androidboot.selinux=permissive
-</code></pre>
+<div class="codehilite"><pre><span></span><code>fastboot oem set-gpu-preemption 0 androidboot.selinux=permissive
+</code></pre></div>
 
-<pre class="codehilite"><code>fastboot continue
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nv">fastboot</span><span class="w"> </span><span class="k">continue</span>
+</code></pre></div>
 
 <p>https://github.com/any-listen/any-listen/blob/main/docs/README_zh.md</p></div>
 <div class="article-footer">
-<a href="/my-blogs/" class="back-home">← 返回首页</a>
-<span class="article-category-badge" style="background:#8E44AD20;color:#8E44AD">📝 编程随笔</span>
+<div class="article-footer-left"><a href="/my-blogs/articles/Study-project.html" class="post-nav-link"><div class="post-nav-label">← 上一篇</div><div class="post-nav-title">Study project</div></a></div>
+<div class="article-footer-right"><a href="/my-blogs/articles/功能记录.html" class="post-nav-link"><div class="post-nav-label">下一篇 →</div><div class="post-nav-title">功能记录</div></a></div>
 </div>
 </article>
 </div>
 </main>
 <footer class="site-footer"><p>© 2025 AnRan的博客 · Built with ❤️</p></footer>
 </div>
+<button id="back-to-top" aria-label="返回顶部">🔝</button>
+<div id="searchOverlay" class="search-overlay"><div class="search-modal"><div class="search-header"><input type="text" id="searchInput" class="search-input" placeholder="搜索文章..." autofocus><button class="search-close" id="searchClose">&times;</button></div><div id="searchResults" class="search-results"></div></div></div>
 <script src="/my-blogs/js/theme.js"></script>
 </body>
 </html>

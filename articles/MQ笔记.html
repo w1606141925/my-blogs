@@ -9,10 +9,14 @@
 <link rel="icon" href="/my-blogs/favicon.svg">
 </head>
 <body>
+<div id="reading-progress"></div>
 <div class="page-wrapper">
 <nav class="top-nav"><div class="nav-inner">
 <a href="/my-blogs/" class="nav-logo">AnRan的博客</a>
-<div class="nav-links"><a href="/my-blogs/">🏠 首页</a></div>
+<div class="nav-links">
+<button class="search-btn" id="searchBtn">🔍 <kbd>Ctrl+K</kbd></button>
+<a href="/my-blogs/">🏠 首页</a>
+</div>
 <button class="theme-toggle" id="themeToggle">🌙</button>
 </div></nav>
 <main class="article-page-layout">
@@ -55,6 +59,7 @@
 <div class="article-meta-top">
 <span class="article-category-badge" style="background:#4A90D920;color:#4A90D9">🗄️ 数据库技术</span>
 <span class="article-date">📅 2025-05-20</span>
+<span class="article-reading-time">🕒 20 分钟</span>
 </div>
 <h1 class="article-title">📨 MQ笔记</h1>
 </header>
@@ -67,85 +72,85 @@
 <p>本笔记先讲 RabbitMQ（Spring Boot 业务项目最常见），最后附 Kafka 最小模板。</p>
 <h2 id="2-rabbitmq">2. RabbitMQ 集成</h2>
 <h3 id="21">2.1 引入依赖</h3>
-<pre class="codehilite"><code class="language-xml">&lt;dependencies&gt;
-  &lt;dependency&gt;
-    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
-    &lt;artifactId&gt;spring-boot-starter-amqp&lt;/artifactId&gt;
-  &lt;/dependency&gt;
-&lt;/dependencies&gt;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nt">&lt;dependencies&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">    </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-starter-amqp<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;/dependencies&gt;</span>
+</code></pre></div>
 
 <h3 id="22-applicationyml">2.2 application.yml</h3>
-<pre class="codehilite"><code class="language-yaml">spring:
-  rabbitmq:
-    host: 127.0.0.1
-    port: 5672
-    username: guest
-    password: guest
-    virtual-host: /
-    listener:
-      simple:
-        acknowledge-mode: manual
-        prefetch: 20
-        retry:
-          enabled: true
-          max-attempts: 3
-          initial-interval: 1s
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nt">spring</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rabbitmq</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
+<span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5672</span>
+<span class="w">    </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">guest</span>
+<span class="w">    </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">guest</span>
+<span class="w">    </span><span class="nt">virtual-host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/</span>
+<span class="w">    </span><span class="nt">listener</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">simple</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">acknowledge-mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">manual</span>
+<span class="w">        </span><span class="nt">prefetch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
+<span class="w">        </span><span class="nt">retry</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">          </span><span class="nt">max-attempts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">          </span><span class="nt">initial-interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1s</span>
+</code></pre></div>
 
 <h3 id="23">2.3 声明交换机、队列、绑定</h3>
-<pre class="codehilite"><code class="language-java">@Configuration
-public class RabbitConfig {
-  public static final String EXCHANGE = &quot;order.exchange&quot;;
-  public static final String QUEUE = &quot;order.create.queue&quot;;
-  public static final String ROUTING_KEY = &quot;order.create&quot;;
+<div class="codehilite"><pre><span></span><code><span class="nd">@Configuration</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">RabbitConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">EXCHANGE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;order.exchange&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">QUEUE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;order.create.queue&quot;</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">ROUTING_KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;order.create&quot;</span><span class="p">;</span>
 
-  @Bean
-  public DirectExchange orderExchange() {
-    return new DirectExchange(EXCHANGE, true, false);
-  }
+<span class="w">  </span><span class="nd">@Bean</span>
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">DirectExchange</span><span class="w"> </span><span class="nf">orderExchange</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DirectExchange</span><span class="p">(</span><span class="n">EXCHANGE</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
 
-  @Bean
-  public Queue orderQueue() {
-    return QueueBuilder.durable(QUEUE).build();
-  }
+<span class="w">  </span><span class="nd">@Bean</span>
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">Queue</span><span class="w"> </span><span class="nf">orderQueue</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">QueueBuilder</span><span class="p">.</span><span class="na">durable</span><span class="p">(</span><span class="n">QUEUE</span><span class="p">).</span><span class="na">build</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
 
-  @Bean
-  public Binding orderBinding() {
-    return BindingBuilder.bind(orderQueue()).to(orderExchange()).with(ROUTING_KEY);
-  }
-}
-</code></pre>
+<span class="w">  </span><span class="nd">@Bean</span>
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="n">Binding</span><span class="w"> </span><span class="nf">orderBinding</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">BindingBuilder</span><span class="p">.</span><span class="na">bind</span><span class="p">(</span><span class="n">orderQueue</span><span class="p">()).</span><span class="na">to</span><span class="p">(</span><span class="n">orderExchange</span><span class="p">()).</span><span class="na">with</span><span class="p">(</span><span class="n">ROUTING_KEY</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
 <h3 id="24">2.4 生产者发送消息</h3>
-<pre class="codehilite"><code class="language-java">@Service
-@RequiredArgsConstructor
-public class OrderProducer {
-  private final RabbitTemplate rabbitTemplate;
+<div class="codehilite"><pre><span></span><code><span class="nd">@Service</span>
+<span class="nd">@RequiredArgsConstructor</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">OrderProducer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">RabbitTemplate</span><span class="w"> </span><span class="n">rabbitTemplate</span><span class="p">;</span>
 
-  public void sendCreateOrder(OrderEvent event) {
-    rabbitTemplate.convertAndSend(RabbitConfig.EXCHANGE, RabbitConfig.ROUTING_KEY, event);
-  }
-}
-</code></pre>
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">sendCreateOrder</span><span class="p">(</span><span class="n">OrderEvent</span><span class="w"> </span><span class="n">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rabbitTemplate</span><span class="p">.</span><span class="na">convertAndSend</span><span class="p">(</span><span class="n">RabbitConfig</span><span class="p">.</span><span class="na">EXCHANGE</span><span class="p">,</span><span class="w"> </span><span class="n">RabbitConfig</span><span class="p">.</span><span class="na">ROUTING_KEY</span><span class="p">,</span><span class="w"> </span><span class="n">event</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
 <h3 id="25-ack">2.5 消费者（手动 ACK）</h3>
-<pre class="codehilite"><code class="language-java">@Component
-public class OrderConsumer {
+<div class="codehilite"><pre><span></span><code><span class="nd">@Component</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">OrderConsumer</span><span class="w"> </span><span class="p">{</span>
 
-  @RabbitListener(queues = RabbitConfig.QUEUE)
-  public void onMessage(OrderEvent event, Channel channel, Message message) throws IOException {
-    long tag = message.getMessageProperties().getDeliveryTag();
-    try {
-      // 业务处理
-      channel.basicAck(tag, false);
-    } catch (Exception e) {
-      // false,false: 拒绝且不重回队列（可进入死信）
-      channel.basicNack(tag, false, false);
-    }
-  }
-}
-</code></pre>
+<span class="w">  </span><span class="nd">@RabbitListener</span><span class="p">(</span><span class="n">queues</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RabbitConfig</span><span class="p">.</span><span class="na">QUEUE</span><span class="p">)</span>
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">onMessage</span><span class="p">(</span><span class="n">OrderEvent</span><span class="w"> </span><span class="n">event</span><span class="p">,</span><span class="w"> </span><span class="n">Channel</span><span class="w"> </span><span class="n">channel</span><span class="p">,</span><span class="w"> </span><span class="n">Message</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">message</span><span class="p">.</span><span class="na">getMessageProperties</span><span class="p">().</span><span class="na">getDeliveryTag</span><span class="p">();</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// 业务处理</span>
+<span class="w">      </span><span class="n">channel</span><span class="p">.</span><span class="na">basicAck</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// false,false: 拒绝且不重回队列（可进入死信）</span>
+<span class="w">      </span><span class="n">channel</span><span class="p">.</span><span class="na">basicNack</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
 <h2 id="3">3. 常见实战能力</h2>
 <h3 id="31">3.1 消息可靠投递</h3>
@@ -189,40 +194,40 @@ public class OrderConsumer {
 </ol>
 <h2 id="5-kafka">5. Kafka 最小集成（可选）</h2>
 <h3 id="51">5.1 依赖</h3>
-<pre class="codehilite"><code class="language-xml">&lt;dependency&gt;
-  &lt;groupId&gt;org.springframework.kafka&lt;/groupId&gt;
-  &lt;artifactId&gt;spring-kafka&lt;/artifactId&gt;
-&lt;/dependency&gt;
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nt">&lt;dependency&gt;</span>
+<span class="w">  </span><span class="nt">&lt;groupId&gt;</span>org.springframework.kafka<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;artifactId&gt;</span>spring-kafka<span class="nt">&lt;/artifactId&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</code></pre></div>
 
 <h3 id="52">5.2 配置</h3>
-<pre class="codehilite"><code class="language-yaml">spring:
-  kafka:
-    bootstrap-servers: 127.0.0.1:9092
-    consumer:
-      group-id: demo-group
-      auto-offset-reset: earliest
-</code></pre>
+<div class="codehilite"><pre><span></span><code><span class="nt">spring</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">kafka</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">bootstrap-servers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1:9092</span>
+<span class="w">    </span><span class="nt">consumer</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">group-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">demo-group</span>
+<span class="w">      </span><span class="nt">auto-offset-reset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">earliest</span>
+</code></pre></div>
 
 <h3 id="53">5.3 发送/消费</h3>
-<pre class="codehilite"><code class="language-java">@Service
-@RequiredArgsConstructor
-public class KafkaProducer {
-  private final KafkaTemplate&lt;String, String&gt; kafkaTemplate;
+<div class="codehilite"><pre><span></span><code><span class="nd">@Service</span>
+<span class="nd">@RequiredArgsConstructor</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">KafkaProducer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">KafkaTemplate</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">kafkaTemplate</span><span class="p">;</span>
 
-  public void send(String msg) {
-    kafkaTemplate.send(&quot;demo-topic&quot;, msg);
-  }
-}
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">kafkaTemplate</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="s">&quot;demo-topic&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
 
-@Component
-public class KafkaConsumer {
-  @KafkaListener(topics = &quot;demo-topic&quot;, groupId = &quot;demo-group&quot;)
-  public void receive(String msg) {
-    // handle
-  }
-}
-</code></pre>
+<span class="nd">@Component</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">KafkaConsumer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nd">@KafkaListener</span><span class="p">(</span><span class="n">topics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;demo-topic&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">groupId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;demo-group&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">receive</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// handle</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
 <h2 id="6">6. 生产建议</h2>
 <ul>
@@ -232,14 +237,16 @@ public class KafkaConsumer {
 <li>出问题先止血（扩容/限流），再做根因分析。</li>
 </ul></div>
 <div class="article-footer">
-<a href="/my-blogs/" class="back-home">← 返回首页</a>
-<span class="article-category-badge" style="background:#4A90D920;color:#4A90D9">🗄️ 数据库技术</span>
+<div class="article-footer-left"><a href="/my-blogs/articles/Linux命令教学笔记.html" class="post-nav-link"><div class="post-nav-label">← 上一篇</div><div class="post-nav-title">Linux命令教学笔记</div></a></div>
+<div class="article-footer-right"><a href="/my-blogs/articles/MySQL笔记.html" class="post-nav-link"><div class="post-nav-label">下一篇 →</div><div class="post-nav-title">MySQL笔记</div></a></div>
 </div>
 </article>
 </div>
 </main>
 <footer class="site-footer"><p>© 2025 AnRan的博客 · Built with ❤️</p></footer>
 </div>
+<button id="back-to-top" aria-label="返回顶部">🔝</button>
+<div id="searchOverlay" class="search-overlay"><div class="search-modal"><div class="search-header"><input type="text" id="searchInput" class="search-input" placeholder="搜索文章..." autofocus><button class="search-close" id="searchClose">&times;</button></div><div id="searchResults" class="search-results"></div></div></div>
 <script src="/my-blogs/js/theme.js"></script>
 </body>
 </html>

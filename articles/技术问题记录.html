@@ -9,10 +9,14 @@
 <link rel="icon" href="/my-blogs/favicon.svg">
 </head>
 <body>
+<div id="reading-progress"></div>
 <div class="page-wrapper">
 <nav class="top-nav"><div class="nav-inner">
 <a href="/my-blogs/" class="nav-logo">AnRan的博客</a>
-<div class="nav-links"><a href="/my-blogs/">🏠 首页</a></div>
+<div class="nav-links">
+<button class="search-btn" id="searchBtn">🔍 <kbd>Ctrl+K</kbd></button>
+<a href="/my-blogs/">🏠 首页</a>
+</div>
 <button class="theme-toggle" id="themeToggle">🌙</button>
 </div></nav>
 <main class="article-page-layout">
@@ -53,6 +57,7 @@
 <div class="article-meta-top">
 <span class="article-category-badge" style="background:#8E44AD20;color:#8E44AD">📝 编程随笔</span>
 <span class="article-date">📅 2025-06-05</span>
+<span class="article-reading-time">🕒 20 分钟</span>
 </div>
 <h1 class="article-title">🔍 技术问题记录</h1>
 </header>
@@ -122,133 +127,135 @@
 <li>关键词：Spring Boot、动态数据源、事务、@Transactional、DynamicDataSourceContextHolder、切库失败、REQUIRES_NEW、@DS</li>
 <li>代码实现：</li>
 </ul>
-<pre class="codehilite"><code class="language-java">@Service
-public class SwitchDataSourceService {
+<div class="codehilite"><pre><span></span><code><span class="nd">@Service</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SwitchDataSourceService</span><span class="w"> </span><span class="p">{</span>
 
-    @Autowired
-    private SlaveQueryService slaveQueryService;
+<span class="w">    </span><span class="nd">@Autowired</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">SlaveQueryService</span><span class="w"> </span><span class="n">slaveQueryService</span><span class="p">;</span>
 
-    /**
-     * 正确示例：先切换数据源，再进入带事务的方法
-     */
-    public List&lt;Order&gt; queryFromSlave() {
-        DynamicDataSourceContextHolder.setDataSourceType(&quot;slave&quot;);
-        try {
-            return slaveQueryService.doQuery();
-        } finally {
-            DynamicDataSourceContextHolder.clearDataSourceType();
-        }
-    }
-}
-</code></pre>
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * 正确示例：先切换数据源，再进入带事务的方法</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Order</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">queryFromSlave</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DynamicDataSourceContextHolder</span><span class="p">.</span><span class="na">setDataSourceType</span><span class="p">(</span><span class="s">&quot;slave&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">slaveQueryService</span><span class="p">.</span><span class="na">doQuery</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">DynamicDataSourceContextHolder</span><span class="p">.</span><span class="na">clearDataSourceType</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-java">@Service
-public class SlaveQueryService {
+<div class="codehilite"><pre><span></span><code><span class="nd">@Service</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SlaveQueryService</span><span class="w"> </span><span class="p">{</span>
 
-    @Autowired
-    private OrderMapper orderMapper;
+<span class="w">    </span><span class="nd">@Autowired</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">OrderMapper</span><span class="w"> </span><span class="n">orderMapper</span><span class="p">;</span>
 
-    @Transactional(rollbackFor = Exception.class)
-    public List&lt;Order&gt; doQuery() {
-        return orderMapper.selectList();
-    }
-}
-</code></pre>
+<span class="w">    </span><span class="nd">@Transactional</span><span class="p">(</span><span class="n">rollbackFor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Exception</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Order</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">doQuery</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">orderMapper</span><span class="p">.</span><span class="na">selectList</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-java">@Service
-public class WrongExampleService {
+<div class="codehilite"><pre><span></span><code><span class="nd">@Service</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">WrongExampleService</span><span class="w"> </span><span class="p">{</span>
 
-    @Autowired
-    private OrderMapper orderMapper;
+<span class="w">    </span><span class="nd">@Autowired</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">OrderMapper</span><span class="w"> </span><span class="n">orderMapper</span><span class="p">;</span>
 
-    /**
-     * 错误示例：事务已经开启后再切库，通常不会生效
-     */
-    @Transactional(rollbackFor = Exception.class)
-    public List&lt;Order&gt; wrongQuery() {
-        DynamicDataSourceContextHolder.setDataSourceType(&quot;slave&quot;);
-        try {
-            return orderMapper.selectList();
-        } finally {
-            DynamicDataSourceContextHolder.clearDataSourceType();
-        }
-    }
-}
-</code></pre>
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * 错误示例：事务已经开启后再切库，通常不会生效</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nd">@Transactional</span><span class="p">(</span><span class="n">rollbackFor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Exception</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Order</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">wrongQuery</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DynamicDataSourceContextHolder</span><span class="p">.</span><span class="na">setDataSourceType</span><span class="p">(</span><span class="s">&quot;slave&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">orderMapper</span><span class="p">.</span><span class="na">selectList</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">DynamicDataSourceContextHolder</span><span class="p">.</span><span class="na">clearDataSourceType</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-java">@Service
-public class DsAnnotationService {
+<div class="codehilite"><pre><span></span><code><span class="nd">@Service</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">DsAnnotationService</span><span class="w"> </span><span class="p">{</span>
 
-    @Autowired
-    private OrderMapper orderMapper;
+<span class="w">    </span><span class="nd">@Autowired</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">OrderMapper</span><span class="w"> </span><span class="n">orderMapper</span><span class="p">;</span>
 
-    /**
-     * 推荐方式：使用 @DS，让切库先于事务生效
-     */
-    @DS(&quot;slave&quot;)
-    @Transactional(rollbackFor = Exception.class)
-    public List&lt;Order&gt; queryByDs() {
-        return orderMapper.selectList();
-    }
-}
-</code></pre>
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * 推荐方式：使用 @DS，让切库先于事务生效</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="nd">@DS</span><span class="p">(</span><span class="s">&quot;slave&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@Transactional</span><span class="p">(</span><span class="n">rollbackFor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Exception</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Order</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">queryByDs</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">orderMapper</span><span class="p">.</span><span class="na">selectList</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-java">@Service
-public class MultiDataSourceService {
+<div class="codehilite"><pre><span></span><code><span class="nd">@Service</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MultiDataSourceService</span><span class="w"> </span><span class="p">{</span>
 
-    @Autowired
-    private SlaveService slaveService;
+<span class="w">    </span><span class="nd">@Autowired</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">SlaveService</span><span class="w"> </span><span class="n">slaveService</span><span class="p">;</span>
 
-    @Autowired
-    private MasterService masterService;
+<span class="w">    </span><span class="nd">@Autowired</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">MasterService</span><span class="w"> </span><span class="n">masterService</span><span class="p">;</span>
 
-    public void execute() {
-        slaveService.querySlave();
-        masterService.saveMaster();
-    }
-}
-</code></pre>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">execute</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">slaveService</span><span class="p">.</span><span class="na">querySlave</span><span class="p">();</span>
+<span class="w">        </span><span class="n">masterService</span><span class="p">.</span><span class="na">saveMaster</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-java">@Service
-public class SlaveService {
+<div class="codehilite"><pre><span></span><code><span class="nd">@Service</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SlaveService</span><span class="w"> </span><span class="p">{</span>
 
-    @Autowired
-    private OrderMapper orderMapper;
+<span class="w">    </span><span class="nd">@Autowired</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">OrderMapper</span><span class="w"> </span><span class="n">orderMapper</span><span class="p">;</span>
 
-    @DS(&quot;slave&quot;)
-    @Transactional(propagation = Propagation.REQUIRES_NEW, rollbackFor = Exception.class)
-    public List&lt;Order&gt; querySlave() {
-        return orderMapper.selectList();
-    }
-}
-</code></pre>
+<span class="w">    </span><span class="nd">@DS</span><span class="p">(</span><span class="s">&quot;slave&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@Transactional</span><span class="p">(</span><span class="n">propagation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Propagation</span><span class="p">.</span><span class="na">REQUIRES_NEW</span><span class="p">,</span><span class="w"> </span><span class="n">rollbackFor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Exception</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Order</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">querySlave</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">orderMapper</span><span class="p">.</span><span class="na">selectList</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
-<pre class="codehilite"><code class="language-java">@Service
-public class MasterService {
+<div class="codehilite"><pre><span></span><code><span class="nd">@Service</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MasterService</span><span class="w"> </span><span class="p">{</span>
 
-    @Autowired
-    private OrderMapper orderMapper;
+<span class="w">    </span><span class="nd">@Autowired</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">OrderMapper</span><span class="w"> </span><span class="n">orderMapper</span><span class="p">;</span>
 
-    @DS(&quot;master&quot;)
-    @Transactional(propagation = Propagation.REQUIRES_NEW, rollbackFor = Exception.class)
-    public void saveMaster() {
-        orderMapper.insert(new Order());
-    }
-}
-</code></pre>
+<span class="w">    </span><span class="nd">@DS</span><span class="p">(</span><span class="s">&quot;master&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="nd">@Transactional</span><span class="p">(</span><span class="n">propagation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Propagation</span><span class="p">.</span><span class="na">REQUIRES_NEW</span><span class="p">,</span><span class="w"> </span><span class="n">rollbackFor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Exception</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">saveMaster</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">orderMapper</span><span class="p">.</span><span class="na">insert</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Order</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 
 <ul>
 <li>补充说明：<code>DynamicDataSourceContextHolder</code> 手工切换时，一定要用 <code>try/finally</code> 清理；如果同类方法内部直接调用，<code>@Transactional</code> 和 <code>@DS</code> 可能因 Spring AOP 代理失效而不生效，建议拆到不同 <code>Service</code> 中。</li>
 </ul></div>
 <div class="article-footer">
-<a href="/my-blogs/" class="back-home">← 返回首页</a>
-<span class="article-category-badge" style="background:#8E44AD20;color:#8E44AD">📝 编程随笔</span>
+<div class="article-footer-left"><a href="/my-blogs/articles/功能记录.html" class="post-nav-link"><div class="post-nav-label">← 上一篇</div><div class="post-nav-title">功能记录</div></a></div>
+<div class="article-footer-right"><a href="/my-blogs/articles/集群部署MongoDB和Kafka.html" class="post-nav-link"><div class="post-nav-label">下一篇 →</div><div class="post-nav-title">集群部署MongoDB和Kafka</div></a></div>
 </div>
 </article>
 </div>
 </main>
 <footer class="site-footer"><p>© 2025 AnRan的博客 · Built with ❤️</p></footer>
 </div>
+<button id="back-to-top" aria-label="返回顶部">🔝</button>
+<div id="searchOverlay" class="search-overlay"><div class="search-modal"><div class="search-header"><input type="text" id="searchInput" class="search-input" placeholder="搜索文章..." autofocus><button class="search-close" id="searchClose">&times;</button></div><div id="searchResults" class="search-results"></div></div></div>
 <script src="/my-blogs/js/theme.js"></script>
 </body>
 </html>
