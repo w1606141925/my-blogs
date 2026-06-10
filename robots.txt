@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cmhen.github.io/my-blogs/sitemap.xml

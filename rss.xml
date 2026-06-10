@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>AnRan的博客</title>
+    <link>https://cmhen.github.io/my-blogs</link>
+    <description>记录技术成长，分享知识点滴</description>
+    <language>zh-CN</language>
+    <item>
+      <title>Linux命令教学笔记</title>
+      <link>https://cmhen.github.io/my-blogs/articles/Linux命令教学笔记.html</link>
+      <guid>https://cmhen.github.io/my-blogs/articles/Linux命令教学笔记.html</guid>
+      <pubDate>2025-04-10</pubDate>
+      <description>Linux常用命令体系全覆盖，从入门到运维实战的系统化笔记</description>
+      <category>Linux</category><category>命令行</category><category>运维</category>
+    </item>
+    <item>
+      <title>MQ笔记</title>
+      <link>https://cmhen.github.io/my-blogs/articles/MQ笔记.html</link>
+      <guid>https://cmhen.github.io/my-blogs/articles/MQ笔记.html</guid>
+      <pubDate>2025-05-20</pubDate>
+      <description>RabbitMQ与Kafka消息队列集成教程，异步解耦与事件驱动实战</description>
+      <category>RabbitMQ</category><category>Kafka</category><category>消息队列</category><category>事件驱动</category>
+    </item>
+    <item>
+      <title>MySQL笔记</title>
+      <link>https://cmhen.github.io/my-blogs/articles/MySQL笔记.html</link>
+      <guid>https://cmhen.github.io/my-blogs/articles/MySQL笔记.html</guid>
+      <pubDate>2025-06-01</pubDate>
+      <description>MySQL + Spring Boot 集成教程，涵盖JPA和MyBatis-Plus实战用法</description>
+      <category>MySQL</category><category>Spring Boot</category><category>JPA</category><category>MyBatis</category>
+    </item>
+    <item>
+      <title>Personal project</title>
+      <link>https://cmhen.github.io/my-blogs/articles/Personal-project.html</link>
+      <guid>https://cmhen.github.io/my-blogs/articles/Personal-project.html</guid>
+      <pubDate>2025-03-01</pubDate>
+      <description>夸克自动转存、导航页、宝塔面板等个人项目搭建记录</description>
+      <category>个人项目</category><category>自动化</category><category>导航页</category><category>宝塔面板</category>
+    </item>
+    <item>
+      <title>Redis笔记-教学版</title>
+      <link>https://cmhen.github.io/my-blogs/articles/Redis笔记-教学版.html</link>
+      <guid>https://cmhen.github.io/my-blogs/articles/Redis笔记-教学版.html</guid>
+      <pubDate>2025-05-15</pubDate>
+      <description>Redis + Spring Boot 集成指南，缓存、分布式锁、集群等核心用法</description>
+      <category>Redis</category><category>Spring Boot</category><category>缓存</category><category>分布式锁</category>
+    </item>
+    <item>
+      <title>Study project</title>
+      <link>https://cmhen.github.io/my-blogs/articles/Study-project.html</link>
+      <guid>https://cmhen.github.io/my-blogs/articles/Study-project.html</guid>
+      <pubDate>2025-03-15</pubDate>
+      <description>搭建宝塔面板、Alist等常用服务的完整教程</description>
+      <category>学习项目</category><category>宝塔面板</category><category>Alist</category><category>部署</category>
+    </item>
+    <item>
+      <title>个人笔记记录</title>
+      <link>https://cmhen.github.io/my-blogs/articles/个人笔记记录.html</link>
+      <guid>https://cmhen.github.io/my-blogs/articles/个人笔记记录.html</guid>
+      <pubDate>2025-04-01</pubDate>
+      <description>临时root、Bug修复过程、实用工具等个人技术杂记</description>
+      <category>个人笔记</category><category>工具</category><category>经验记录</category>
+    </item>
+    <item>
+      <title>功能记录</title>
+      <link>https://cmhen.github.io/my-blogs/articles/功能记录.html</link>
+      <guid>https://cmhen.github.io/my-blogs/articles/功能记录.html</guid>
+      <pubDate>2025-05-01</pubDate>
+      <description>文件压缩、日期计算等实用功能代码片段记录</description>
+      <category>代码片段</category><category>工具函数</category><category>实用功能</category>
+    </item>
+    <item>
+      <title>技术问题记录</title>
+      <link>https://cmhen.github.io/my-blogs/articles/技术问题记录.html</link>
+      <guid>https://cmhen.github.io/my-blogs/articles/技术问题记录.html</guid>
+      <pubDate>2025-06-05</pubDate>
+      <description>日常开发与运维中遇到的技术问题及解决方案归档</description>
+      <category>故障排查</category><category>Bug</category><category>开发记录</category>
+    </item>
+    <item>
+      <title>集群部署MongoDB和Kafka</title>
+      <link>https://cmhen.github.io/my-blogs/articles/集群部署MongoDB和Kafka.html</link>
+      <guid>https://cmhen.github.io/my-blogs/articles/集群部署MongoDB和Kafka.html</guid>
+      <pubDate>2025-04-25</pubDate>
+      <description>Docker环境下三台服务器集群部署MongoDB与Kafka完整步骤</description>
+      <category>Docker</category><category>MongoDB</category><category>Kafka</category><category>集群部署</category>
+    </item>
+  </channel>
+</rss>
