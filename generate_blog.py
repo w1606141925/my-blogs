@@ -31,6 +31,31 @@ def md2text(md):
 def get_tags(fn):
     return ARTICLE_TAGS.get(fn, [])
 
+def music_player_html():
+    return '''<section class="music-player" id="musicPlayer" aria-label="音乐播放器">
+<button type="button" class="music-toggle" id="musicToggle" aria-label="打开音乐播放器" title="音乐播放器">♪</button>
+<div class="music-panel" id="musicPanel" aria-hidden="true">
+<div class="music-panel-header">
+<div><div class="music-title">音乐播放器</div><div class="music-subtitle">WebDAV 歌单</div></div>
+<button type="button" class="music-close" id="musicClose" aria-label="关闭音乐播放器">&times;</button>
+</div>
+<form class="music-config" id="musicConfig">
+<label>WebDAV 地址<input id="musicUrl" type="url" placeholder="https://example.com/dav/music/" autocomplete="url"></label>
+<div class="music-fields">
+<label>用户名<input id="musicUser" type="text" autocomplete="username"></label>
+<label>密码<input id="musicPass" type="password" autocomplete="current-password"></label>
+</div>
+<div class="music-actions">
+<button type="submit" class="music-primary">读取歌单</button>
+<button type="button" class="music-secondary" id="musicClear">清空配置</button>
+</div>
+</form>
+<div class="music-status" id="musicStatus">配置仅保存在当前浏览器。WebDAV 需要开启 CORS 才能读取。</div>
+<ol class="music-list" id="musicList"></ol>
+<audio class="music-audio" id="musicAudio" controls preload="none"></audio>
+</div>
+</section>'''
+
 
 def gen_article(fn, md, cat, prev_a=None, next_a=None, search_json='[]'):
     hc, toc = md2html(md)
@@ -114,6 +139,7 @@ def gen_article(fn, md, cat, prev_a=None, next_a=None, search_json='[]'):
 </main>
 <footer class="site-footer"><p>© 2025 {bt} · Built with ❤️</p></footer>
 </div>
+{music_player_html()}
 <button id="back-to-top" aria-label="返回顶部">🔝</button>
 <div id="searchOverlay" class="search-overlay"><div class="search-modal"><div class="search-header"><input type="text" id="searchInput" class="search-input" placeholder="搜索文章..." autofocus><button class="search-close" id="searchClose">&times;</button></div><div id="searchResults" class="search-results"></div></div></div>
 <script id="searchData" type="application/json">{search_json}</script>
@@ -192,6 +218,7 @@ def gen_homepage(articles, search_json='[]'):
 </main>
 <footer class="site-footer"><p>© 2025 {bt} · 记录让技术更有温度</p></footer>
 </div>
+{music_player_html()}
 <button id="back-to-top" aria-label="返回顶部">🔝</button>
 <div id="searchOverlay" class="search-overlay"><div class="search-modal"><div class="search-header"><input type="text" id="searchInput" class="search-input" placeholder="搜索文章..." autofocus><button class="search-close" id="searchClose">&times;</button></div><div id="searchResults" class="search-results"></div></div></div>
 <script id="searchData" type="application/json">{search_json}</script>
@@ -289,6 +316,7 @@ def gen_404(search_json='[]'):
 </main>
 <footer class="site-footer"><p>© 2025 {bt} · 记录让技术更有温度</p></footer>
 </div>
+{music_player_html()}
 <button id="back-to-top" aria-label="返回顶部">🔝</button>
 <div id="searchOverlay" class="search-overlay"><div class="search-modal"><div class="search-header"><input type="text" id="searchInput" class="search-input" placeholder="搜索文章..." autofocus><button class="search-close" id="searchClose">&times;</button></div><div id="searchResults" class="search-results"></div></div></div>
 <script id="searchData" type="application/json">{search_json}</script>
@@ -665,6 +693,57 @@ code, pre { font-family: 'JetBrains Mono', monospace; }
 
 .site-footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); color: var(--text3); font-size: 13px; margin-top: auto; }
 
+.music-player { position: fixed; left: 24px; bottom: 24px; z-index: 1001; pointer-events: none; }
+.music-toggle {
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--card); color: var(--accent); box-shadow: var(--shadow-lg);
+  font-size: 24px; font-weight: 800; cursor: pointer; pointer-events: auto;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--t);
+}
+.music-toggle:hover { transform: translateY(-2px) rotate(8deg); border-color: var(--accent); background: var(--accent-light); }
+.music-panel {
+  position: absolute; left: 0; bottom: 60px; width: min(380px, calc(100vw - 32px));
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xl); overflow: hidden; pointer-events: auto;
+  opacity: 0; transform: translateY(10px) scale(0.98);
+  transition: opacity var(--t), transform var(--t); visibility: hidden;
+}
+.music-panel.open { opacity: 1; transform: translateY(0) scale(1); visibility: visible; }
+.music-panel-header { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--bg); }
+.music-title { font-size: 15px; font-weight: 800; color: var(--text); }
+.music-subtitle { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.music-close { width: 32px; height: 32px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--card); color: var(--text3); font-size: 20px; cursor: pointer; transition: all var(--t-fast); }
+.music-close:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.music-config { display: grid; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border-light); }
+.music-config label { display: grid; gap: 5px; font-size: 12px; font-weight: 700; color: var(--text3); }
+.music-config input {
+  width: 100%; min-height: 36px; border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: var(--bg2); color: var(--text); padding: 7px 10px; font-family: inherit; outline: none;
+}
+.music-config input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+.music-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.music-actions { display: flex; gap: 8px; }
+.music-primary, .music-secondary {
+  min-height: 36px; border-radius: var(--r-sm); padding: 7px 12px; font-size: 13px;
+  font-family: inherit; font-weight: 800; cursor: pointer; transition: all var(--t-fast);
+}
+.music-primary { border: 1px solid var(--accent); background: var(--accent); color: var(--text-inv); }
+.music-secondary { border: 1px solid var(--border); background: var(--bg); color: var(--text2); }
+.music-primary:hover, .music-secondary:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.music-status { padding: 10px 16px; color: var(--text3); font-size: 12px; line-height: 1.5; border-bottom: 1px solid var(--border-light); }
+.music-list { max-height: 220px; overflow-y: auto; padding: 8px; list-style: none; }
+.music-empty { padding: 18px 10px; color: var(--text3); font-size: 13px; text-align: center; }
+.music-track {
+  width: 100%; display: flex; align-items: center; gap: 8px; text-align: left;
+  border: none; background: transparent; color: var(--text2); padding: 8px 10px;
+  border-radius: var(--r-sm); font-family: inherit; cursor: pointer; transition: all var(--t-fast);
+}
+.music-track:hover, .music-track.is-active { background: var(--accent-light); color: var(--accent); }
+.music-track-index { flex: 0 0 24px; color: var(--text3); font-size: 12px; }
+.music-track-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; }
+.music-audio { width: 100%; display: block; padding: 10px 12px 14px; }
+
 #back-to-top { position: fixed; bottom: 32px; right: 32px; z-index: 999; width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); color: var(--text2); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); transition: all var(--t); opacity: 0; transform: translateY(12px); pointer-events: none; }
 #back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
 #back-to-top:hover { background: var(--accent); color: var(--text-inv); border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
@@ -730,6 +809,9 @@ code, pre { font-family: 'JetBrains Mono', monospace; }
   .articles-container { padding: 24px 16px 48px; }
   .cat-tabs { padding: 8px 16px; } .tag-filter-inner { padding: 10px 16px; } .nav-inner { padding: 0 16px; }
   .search-modal { max-width: 100%; margin: 0 8px; }
+  .music-player { left: 16px; bottom: 16px; }
+  .music-panel { width: calc(100vw - 32px); bottom: 58px; }
+  .music-fields { grid-template-columns: 1fr; }
   #back-to-top { bottom: 20px; right: 20px; width: 40px; height: 40px; }
 }
 @media (max-width: 480px) {
@@ -897,6 +979,212 @@ JS_STRING = """
     });
   }
   initSearch();
+  function initWebdavMusic() {
+    var panel = document.getElementById("musicPanel");
+    var toggle = document.getElementById("musicToggle");
+    var close = document.getElementById("musicClose");
+    var form = document.getElementById("musicConfig");
+    var clear = document.getElementById("musicClear");
+    var list = document.getElementById("musicList");
+    var audio = document.getElementById("musicAudio");
+    var status = document.getElementById("musicStatus");
+    var urlInput = document.getElementById("musicUrl");
+    var userInput = document.getElementById("musicUser");
+    var passInput = document.getElementById("musicPass");
+    if (!panel || !toggle || !form || !list || !audio) return;
+    var MUSIC_KEY = "anran-blog-webdav-music";
+    var tracks = [];
+    var activeIndex = -1;
+    var objectUrl = "";
+    function setStatus(text) { if (status) status.textContent = text; }
+    function openPanel() { panel.classList.add("open"); panel.setAttribute("aria-hidden", "false"); }
+    function closePanel() { panel.classList.remove("open"); panel.setAttribute("aria-hidden", "true"); }
+    function normalizeDir(url) { return url.endsWith("/") ? url : url + "/"; }
+    function getConfig() {
+      return {
+        url: normalizeDir((urlInput.value || "").trim()),
+        user: (userInput.value || "").trim(),
+        pass: passInput.value || ""
+      };
+    }
+    function authHeaders(cfg) {
+      var headers = {};
+      if (cfg.user || cfg.pass) {
+        headers.Authorization = "Basic " + btoa(unescape(encodeURIComponent(cfg.user + ":" + cfg.pass)));
+      }
+      return headers;
+    }
+    function saveConfig(cfg) {
+      localStorage.setItem(MUSIC_KEY, JSON.stringify(cfg));
+    }
+    function loadConfig() {
+      try {
+        var cfg = JSON.parse(localStorage.getItem(MUSIC_KEY) || "{}");
+        if (cfg.url) urlInput.value = cfg.url;
+        if (cfg.user) userInput.value = cfg.user;
+        if (cfg.pass) passInput.value = cfg.pass;
+        if (cfg.url) setStatus("已读取本地配置，点击“读取歌单”加载音乐。");
+      } catch(e) {}
+    }
+    function firstByName(el, name) {
+      return el.getElementsByTagNameNS("*", name)[0] || el.getElementsByTagName(name)[0];
+    }
+    function filenameFromHref(href) {
+      var clean = href.split("?")[0].replace(/\/$/, "");
+      var part = clean.split("/").pop() || "未知曲目";
+      try { return decodeURIComponent(part); } catch(e) { return part; }
+    }
+    function hrefToUrl(baseDir, href) {
+      var base = new URL(baseDir);
+      if (/^https?:\/\//i.test(href)) return href;
+      if (href.charAt(0) === "/") return new URL(href, base.origin).href;
+      return new URL(href, baseDir).href;
+    }
+    function webdavToPublicUrl(url) {
+      try {
+        var u = new URL(url);
+        u.pathname = u.pathname.replace(/^\/dav\//, "/d/");
+        return u.href;
+      } catch(e) {
+        return url;
+      }
+    }
+    function describeFetchError(err) {
+      if (!err || err.name !== "TypeError") return err && err.message ? err.message : "播放失败";
+      if (location.protocol === "https:" && /^http:\/\//i.test((tracks[activeIndex] || {}).url || "")) {
+        return "当前博客是 HTTPS，但音乐源是 HTTP，浏览器会拦截混合内容。请给 OpenList 配 HTTPS，或本地用 HTTP 预览。";
+      }
+      return "浏览器拦截了音频请求，常见原因是 WebDAV 音频 GET 没有允许跨域，或文件直链需要额外登录。";
+    }
+    async function fetchAudioViaProxy(track, cfg) {
+      var basePath = location.pathname.indexOf("/my-blogs/") === 0 ? "/my-blogs" : "";
+      var res = await fetch(basePath + "/music-proxy", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: track.url,
+          user: cfg.user,
+          pass: cfg.pass
+        })
+      });
+      if (!res.ok) throw new Error("代理播放失败：" + res.status + " " + res.statusText);
+      return await res.blob();
+    }
+    function renderTracks() {
+      if (!tracks.length) {
+        list.innerHTML = '<li class="music-empty">没有找到 mp3/flac/wav/ogg/m4a/aac 音频文件</li>';
+        return;
+      }
+      list.innerHTML = tracks.map(function(track, index) {
+        return '<li><button type="button" class="music-track' + (index === activeIndex ? ' is-active' : '') + '" data-index="' + index + '">' +
+          '<span class="music-track-index">' + String(index + 1).padStart(2, "0") + '</span>' +
+          '<span class="music-track-name">' + escapeHtml(track.name) + '</span></button></li>';
+      }).join("");
+    }
+    async function loadWebdav() {
+      var cfg = getConfig();
+      if (!cfg.url || cfg.url === "/") {
+        setStatus("请先填写 WebDAV 目录地址。");
+        return;
+      }
+      saveConfig(cfg);
+      setStatus("正在读取 WebDAV 歌单...");
+      list.innerHTML = "";
+      var headers = authHeaders(cfg);
+      headers.Depth = "1";
+      headers["Content-Type"] = "application/xml; charset=utf-8";
+      var res = await fetch(cfg.url, {
+        method: "PROPFIND",
+        headers: headers,
+        body: '<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:"><d:prop><d:displayname/><d:getcontenttype/></d:prop></d:propfind>'
+      });
+      if (!res.ok) throw new Error("WebDAV 读取失败：" + res.status + " " + res.statusText);
+      var text = await res.text();
+      var doc = new DOMParser().parseFromString(text, "application/xml");
+      var responses = Array.prototype.slice.call(doc.getElementsByTagNameNS("*", "response"));
+      var audioRe = /\.(mp3|flac|wav|ogg|m4a|aac)$/i;
+      tracks = responses.map(function(item) {
+        var hrefEl = firstByName(item, "href");
+        if (!hrefEl) return null;
+        var href = hrefEl.textContent || "";
+        var name = filenameFromHref(href);
+        if (!audioRe.test(name)) return null;
+        var url = hrefToUrl(cfg.url, href);
+        return { name: name, url: url, publicUrl: webdavToPublicUrl(url) };
+      }).filter(Boolean);
+      tracks.sort(function(a, b) { return a.name.localeCompare(b.name, "zh-CN"); });
+      activeIndex = -1;
+      renderTracks();
+      setStatus(tracks.length ? "已加载 " + tracks.length + " 首音乐。" : "目录里没有找到可播放音频。");
+    }
+    async function playTrack(index) {
+      var track = tracks[index];
+      if (!track) return;
+      activeIndex = index;
+      renderTracks();
+      setStatus("正在加载：" + track.name);
+      var cfg = getConfig();
+      try {
+        var res = await fetch(track.url, { headers: authHeaders(cfg), mode: "cors" });
+        if (!res.ok) throw new Error("音频读取失败：" + res.status + " " + res.statusText);
+        var blob = await res.blob();
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(blob);
+        audio.src = objectUrl;
+        audio.play().catch(function() {});
+        setStatus("正在播放：" + track.name);
+      } catch(err) {
+        try {
+          var proxiedBlob = await fetchAudioViaProxy(track, cfg);
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+          objectUrl = URL.createObjectURL(proxiedBlob);
+          audio.src = objectUrl;
+          audio.play().catch(function() {});
+          setStatus("正在播放：" + track.name + "（代理模式）");
+        } catch(proxyErr) {
+          if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = ""; }
+          audio.src = track.publicUrl;
+          audio.play().then(function() {
+            setStatus("正在播放：" + track.name + "（直链模式）");
+          }).catch(function() {
+            setStatus(describeFetchError(err) + " 如果不改 OpenList，请用项目里的 serve_blog.py 启动本地代理预览。");
+          });
+        }
+      }
+    }
+    toggle.addEventListener("click", function() {
+      if (panel.classList.contains("open")) closePanel(); else openPanel();
+    });
+    if (close) close.addEventListener("click", closePanel);
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      loadWebdav().catch(function(err) {
+        setStatus(err.message + "。请确认 WebDAV 地址、账号密码和 CORS 设置。");
+      });
+    });
+    if (clear) {
+      clear.addEventListener("click", function() {
+        localStorage.removeItem(MUSIC_KEY);
+        urlInput.value = ""; userInput.value = ""; passInput.value = "";
+        tracks = []; activeIndex = -1; audio.removeAttribute("src"); renderTracks();
+        setStatus("配置已清空。");
+      });
+    }
+    list.addEventListener("click", function(e) {
+      var btn = e.target.closest(".music-track");
+      if (!btn) return;
+      playTrack(Number(btn.getAttribute("data-index"))).catch(function(err) {
+        setStatus(err.message + "。");
+      });
+    });
+    audio.addEventListener("ended", function() {
+      if (activeIndex >= 0 && activeIndex + 1 < tracks.length) {
+        playTrack(activeIndex + 1).catch(function(err) { setStatus(err.message + "。"); });
+      }
+    });
+    loadConfig();
+  }
+  initWebdavMusic();
   function initTagFilters() {
     var filters = document.querySelectorAll(".tag-filter");
     var cards = document.querySelectorAll(".article-card");
